@@ -67,3 +67,14 @@
 ### Revision 1.2 — 2026-11-06 (superseded by revision 1.3)
 
 - Added authoritative document register, whole-project coverage, shared CLI/manifest/hash contracts, and expanded V1 task contracts `T020`–`T074`.
+
+## 2026-12-02 — ADR-010 Session 4 preparation
+
+- Reconciled informational ANALYZER-003 auto-fix and root-cause payloads for error
+  swallowing, test mirroring and global regressions.
+- Registered MODULE-002 unowned logic and SPINE-001 consumed-index integrity,
+  preserving existing stale/identity codes and heuristic warning semantics.
+- Defined schema-owned adapters, provenance, hermetic fuzzing and real local
+  container integration lifecycle with strict missing-evidence/cleanup gates.
+- Synchronized affected tasks, protocol and quality rules. Documentation only;
+  Session 5 final governance review and owner acceptance remain pending.

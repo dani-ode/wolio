@@ -73,6 +73,16 @@ runtime/supervision in M14 and gates T312. Legacy task filenames are retained.
 
 Historical decision sections explicitly marked superseded describe earlier
 choices only; they do not restore loops, runtime optional guards, C-glue imports
-or handwritten mocks. Session 4's fuller root-cause diagnostic/evidence design
-and Session 5's final cross-session governance review remain separate preparation
+or handwritten mocks. Session 4's diagnostic/evidence amendment is defined below;
+Session 5's final cross-session governance review remains separate preparation
 work. No owner freeze or implementation execution follows from this amendment.
+
+## 5. ADR-010 Session 4 verification amendment (2026-12-02)
+
+DIAGNOSTIC_SPEC owns root_cause fields, tiers, safe auto-fix ordering and new
+MODULE-002/SPINE-001 codes; EVIDENCE_MODEL owns their registry, provenance,
+required schema/integration stages and global regression aggregation. ADR-008,
+protocol transport, implementation boundaries, affected task contracts and quality
+gates are amended together. Historical reports/changelog entries remain historical.
+Session 5 reviews all baselines across sessions; no freeze or implementation is
+implied by this preparation.

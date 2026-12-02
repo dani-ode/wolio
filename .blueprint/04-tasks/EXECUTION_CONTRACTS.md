@@ -61,7 +61,9 @@ Every Rust work unit runs:
 Store compiler conformance fixtures under `tests/conformance/<family>/`, executed
 by host-side tests through the real frontend/runtime. Keep tests independent of
 network except explicitly marked Git integration tests with controlled local
-repositories; never require production credentials in CI.
+repositories and V3 Stage 2 local ephemeral database/HTTP sandboxes. Integration
+requires the EVIDENCE_MODEL lifecycle, pinned images and cleanup evidence; missing
+Docker/services never count as a pass. Never require production credentials in CI.
 
 ## 5. Readiness and report contract
 

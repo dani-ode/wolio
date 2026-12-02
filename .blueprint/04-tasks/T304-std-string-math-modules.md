@@ -28,7 +28,7 @@ interpreter and native LLVM backend.
 - **Explicit import & dependency rule (`crates/wolio-semantic::resolver`, `crates/wolio-semantic::effects`):**
   - Builtin `std::*` modules are never implicitly in scope. A module must declare `import std::string;` or `import std::math;` (failing with `WOLIO-RESOLVE-001` if referenced without import, or `WOLIO-FEATURE-001` if imported under `version = "1"` or `"2"`).
   - User modules cannot declare `module std` (`std` is a reserved keyword).
-  - Every `operation` calling a `std::string::*` or `std::math::*` operation must list it in `dependencies [...]` (e.g., `dependencies [std::string::trim, std::math::clamp];`), or fail with `WOLIO-DEPENDENCY-001` (and unused entries fail with `WOLIO-ANALYZER-003`).
+  - Every `operation` calling a `std::string::*` or `std::math::*` operation must list it in `dependencies [...]` (e.g., `dependencies [std::string::trim, std::math::clamp];`), or fail with `WOLIO-DEPENDENCY-001` (safely unused entries are auto-pruned with informational `WOLIO-ANALYZER-003`).
   - Pure `std::string::len`, `contains`, `starts_with`, `ends_with`, and `std::math::min`, `max` may also be called inside pure `predicate`/refinement expressions and optional fuzz `requires`/`ensures` clauses.
 - **`std::string` types and operations (`effects []`):**
   - `enum StringError { InvalidInt, OverflowInt, InvalidDecimal, OverflowDecimal }`
