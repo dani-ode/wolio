@@ -4,6 +4,13 @@
 Every capability of the Wolio language and AI construction system is assigned to
 exactly one non-colliding release baseline (`V1`, `V2`, or `V3`).
 
+The product priority is banking and fintech. The intended workflow removes
+routine manual review of generated implementation code, while release assurance
+remains limited to named obligations and recorded evidence. Services above an OS
+are a future systems direction; kernel, driver, and bare-metal targets are not
+claimed. Applications using AI services are separate from future tensor/GPU
+compilation, which is outside V1–V3.
+
 | Capability Area | Version & Milestone | Normative Authority | Acceptance Family / Gate |
 |---|---|---|---|
 | UTF-8 source, V1 grammar (incl. nominal `where` refinements), reserved V1/V2/V3 keywords, AST, JSON diagnostics, `init`/`check` | **V1** `M01` (`T001`–`T004`) | [CORE_V1.md](../02-specifications/language/CORE_V1.md), [INTERFACE_CONTRACTS.md](../02-specifications/INTERFACE_CONTRACTS.md) | `FRONT` |
@@ -25,7 +32,7 @@ exactly one non-colliding release baseline (`V1`, `V2`, or `V3`).
 | Industrial standard library (`std::string`, `std::collections`, `std::math`, `std::json`, `std::crypto`) & opaque `Secret<T>` (`WOLIO-SECURITY-001`) | **V3** `M13` (`T304`–`T307`) | [CORE_V3.md](../02-specifications/language/CORE_V3.md) | `V3-STD`, `V3-SECRET` |
 | Capability-gated external I/O (`std::time`, `std::fs`, `std::net`), Stage 1 Schema-Driven Fuzzing & Stage 2 Ephemeral Container Live Sandboxes (`WOLIO-EFFECT-002`, `WOLIO-ANALYZER-006`), linear `resource` & `transaction` rollback (`WOLIO-RESOURCE-001`), Sandboxed WASI Component Model FFI (`wit`, `[capabilities.wasi]`, `WOLIO-WASI-001`/`002`, `Wasi::Call`), fixed-width integers (`UInt8`..`Int32`), Process-Isolated Actor Model & Supervision Trees (`actor`, `spawn`, `send`, `ask`, `supervise`, `WOLIO-ACTOR-001`) | **V3** `M14` (`T308`–`T311`, `T316`–`T320`) | [CORE_V3.md](../02-specifications/language/CORE_V3.md), [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md) | `V3-IO`, `V3-TX`, `V3-FFI`, `V3-ACTOR` |
 | Adversarial property fuzzing (`property`, `wolio verify --fuzz`, `WOLIO-FUZZ-001`), Agent Protocol v3, full W01–W16 industrial evaluation & release | **V3** `M15` (`T312`–`T315`) | [CORE_V3.md](../02-specifications/language/CORE_V3.md), [BASELINE-V3.md](../BASELINE-V3.md) | `V3-FUZZ`, `V3-RELEASE` |
-| Unsafe code blocks (`unsafe`), raw pointers, manual memory management, in-source compiler suppression directives, unbounded `while (true)` loops, manual `bound`/`invariant` loop syntax, manual `with_mock` tables, IEEE-754 binary floats in business logic, implicit null/truthiness, inheritance, open trait hierarchies, shared-memory concurrency, async/await, locks/mutexes, macros, raw text/regex agent patches | **Permanently Excluded** | [BASELINE-V1.md](../BASELINE-V1.md), [CORE_V1.md](../02-specifications/language/CORE_V1.md), [CORE_V2.md](../02-specifications/language/CORE_V2.md), [CORE_V3.md](../02-specifications/language/CORE_V3.md), [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md) | Rejected by design (Zero-Unsafe Policy, ADR-009 & ADR-010) |
+| Unsafe code blocks (`unsafe`), raw pointers, manual memory management, in-source compiler suppression directives, unbounded `while (true)` loops, manual `bound`/`invariant` loop syntax, manual `with_mock` tables, IEEE-754 binary floats in V1–V3 monetary paths, implicit null/truthiness, inheritance, open trait hierarchies, shared-memory concurrency, async/await, locks/mutexes, macros, raw text/regex agent patches | **Excluded from V1–V3** | [BASELINE-V1.md](../BASELINE-V1.md), [CORE_V1.md](../02-specifications/language/CORE_V1.md), [CORE_V2.md](../02-specifications/language/CORE_V2.md), [CORE_V3.md](../02-specifications/language/CORE_V3.md), [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md), [ADR-011](../01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md) | Current language boundary; future numerical or systems extensions require an explicit target and semantic decision |
 
 ## Completion definitions
 

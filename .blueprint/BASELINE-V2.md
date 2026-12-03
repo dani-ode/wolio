@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V2.md`
 # Wolio V2 — Finite Streams, Collections, Pure Predicates, and Architecture Policy
 
-**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `1.6` (`[language] version = "2"`).
+**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `1.8` (`[language] version = "2"`).
 **Entry prerequisite:** Complete V1 (`M01`–`M07`) acceptance, or owner decision to advance after `M03`/`M04` trial + V1 Bug-Fix Gate (`M08`).
 
 ## 1. Purpose of V2
@@ -71,6 +71,14 @@ domain architectures without opening the door to AI workarounds:
 | `M11` — V2 Native Parity, Tooling & Algorithmic Benchmark | `T213`–`T216` | Lower finite streams, collections, bitwise ops, and `Decimal` to `VerifiedWolioIr` and textual LLVM IR (`.ll`); update `wolio fmt` and `wolio lsp` for V2; run 24-task algorithmic/collection benchmark (`W04`, `W07`, `W08`, 960 runs) | Interpreter/native differential parity on all V2 fixtures; published 960-run V2 comparative benchmark report |
 
 ## 4. Normative V2 documents
+
+V2 remains within the product and assurance boundary in
+[BASELINE-V1.md](BASELINE-V1.md): fintech is the immediate priority, userspace
+systems services are a future direction, kernel/driver/bare-metal support is not
+claimed, and AI application integration is distinct from tensor/GPU compilation.
+V2 inherits the scoped-obligation, protected policy/oracle, trusted-component,
+input-invalidation, and source/toolchain-release/deployment separation rules from
+V1.
 
 - Paradigm authority: [ADR-009](01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md)
 - Language grammar and semantics: [CORE_V2.md](02-specifications/language/CORE_V2.md)

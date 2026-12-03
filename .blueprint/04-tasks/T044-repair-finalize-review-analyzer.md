@@ -73,6 +73,9 @@ Out of scope (owner):
   imports/dependencies/private bindings produce informational evidence instead with zero in-source suppression (any bypass attempt triggers `WOLIO-ANALYZER-001`).
 - Compiler exports `.wolio/context-spine.json` on compilation and updates it deterministically; file size strictly conforms to the ≤ 2,000 token budget (LOCAL_PROTOCOL_V1, MUTATION_SCHEMA_V1).
 - `finalize` binds complete technical evidence to the published snapshot; any failed, missing, `not_run`, or required `unknown` obligation blocks `apply` and `finalize` without recording successful evidence (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1, EVIDENCE_MODEL).
+- Evidence binding names obligation scope, enforcer, policy/oracle, toolchain,
+  adapter and inputs; structurally checked IR/schema or an independent Critic is
+  not universal correctness proof. Deployment authority remains outside `finalize`.
 - `POST_REVIEW` records allow local build/test/finalize while `pending`, but block release artifacts and baseline acceptance until an owner records `accepted`. Agents cannot resolve their own review (`pending -> accepted` or `rejected`). `pending -> rejected` requires a fresh repair or revert plan against the current snapshot and never silently rolls back later work (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1).
 - Repair executes via MCTS search-tree exploration and transactional state rollback; when candidate branches fail, state rolls back cleanly without leaving dirty files or git pollution; upon exploration budget exhaustion, a semantic root-cause diagnostic tree is emitted (LOCAL_PROTOCOL_V1, ADR-010).
 
@@ -93,6 +96,7 @@ Rejection and failure:
 - [ ] Configured `forbidden_int_literals` / `forbidden_string_literals` (both raw literals, negative literals, and constant-folded pure expressions like `99 + 1`) fail with `WOLIO-ANALYZER-004` and block `apply`
 - [ ] Dead code (`WOLIO-LINT-002`), tautological contracts (`WOLIO-LINT-003`), naked magic literals (`WOLIO-LINT-004`), missing `intent` (`WOLIO-LINT-005`), and non-`Unit` discard (`WOLIO-LINT-006`) all fail as `error` diagnostics blocking `verify`
 - [ ] Agent self-review is rejected; `pending` or `rejected` review records block release eligibility and baseline acceptance
+- [ ] `finalize` rejects stale evidence after any bound input changes and does not imply toolchain release or application deployment approval
 - [ ] Rejected review disposition requires a new plan against the current snapshot rather than silent rollback
 - [ ] Exhaustion of the MCTS exploration budget stops cleanly and reports a structured semantic root-cause diagnostic tree
 

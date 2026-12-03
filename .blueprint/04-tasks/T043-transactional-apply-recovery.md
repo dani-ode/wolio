@@ -46,6 +46,10 @@ Out of scope (owner):
 - If the workspace snapshot or approval changed since `base_snapshot`, `apply`
   aborts with `WOLIO-STALE-001` without modifying any working-tree file
   (LOCAL_PROTOCOL_V1, EVIDENCE_MODEL).
+- Publication binds the complete evidence tuple: source/dependency closure,
+  manifest/lockfile, policy/oracle, schema/adapter, toolchain/runtime/backend,
+  test inputs and normalized snapshot. A changed member invalidates affected
+  evidence and approval; `apply` reruns the gate or aborts.
 - A write-ahead journal records old and new file content hashes, plan/diff
   provenance and publication steps. For `POST_REVIEW` plans, the pending review
   record under `.wolio-log/` is written atomically in the same recoverable
@@ -65,6 +69,7 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Concurrent user edits or changed base snapshot abort `apply` with `WOLIO-STALE-001` and preserve user edits intact
 - [ ] Failed verification (`check` or `test`) in staging aborts `apply` with diagnostics and leaves the workspace untouched
+- [ ] A bound policy/oracle, dependency, adapter, toolchain or test-input change after verification prevents relying on the old pass
 - [ ] Missing `POST_REVIEW` review record or consumed single-use approval blocks publication
 
 Completion:

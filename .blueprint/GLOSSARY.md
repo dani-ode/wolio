@@ -3,7 +3,11 @@
 
 - **Nominal Refinement Type (`type Name = Base where ...;`, V1+):** A distinct semantic nominal type (`PositiveInt`, `NonNegativeInt`, `NonEmptyString`, `SanitizedString`, V2 `NonEmptyList<T>`, or user `type T = Base where (v) => expr;`) whose invariant is verified statically on constants and via `R::try_from(val) -> Result<R, RefinementError>` at runtime boundaries without implicit coercion.
 - **Adversarial Dual-Agent Property Synthesis (V1+):** Verification model (ADR-010) separating the Generator Agent (implementation author) from the Critic Agent (property/adversarial attack author), replacing manual self-referential boolean proofs with Adversarial Property Fuzzing (`wolio verify --fuzz`).
-- **Context Spine (`.wolio/context-spine.json`, V1+):** Compiler-generated ≤ 2,000-token architectural digest containing all nominal/refinement types, public signatures, module dependencies, and actor state-machine protocols to eliminate multi-session Context Window Amnesia.
+- **Context Spine (`.wolio/`, V1+):** Compiler-generated technical context from
+  nominal/refinement types, public signatures, module dependencies, and actor
+  state-machine protocols. The owner direction uses an index plus per-module
+  details without a fixed token limit. It is a navigation aid; it does not
+  guarantee complete AI understanding or eliminate all context loss.
 - **Declaration identity (`sym_<sha256>`):** Deterministic SHA-256 identifier computed from `("wolio.symbol.v1", package_id, module, kind, name)`, independent of file paths, formatting, or byte offsets.
 - **Functional Stream Combinators (`Stream<T>`, V2):** Composable iteration pipelines (`map`, `filter`, `fold`, `chunk`, `paginate`, `zip`, `take`, `flat_map`) over finite sequences guaranteeing termination-by-construction with semantics-preserving scalar/SIMD lowering (replacing manual `bound`/`invariant` loops).
 - **Pure `predicate` (V2):** A total, effect-free, acyclic boolean declaration callable inside nominal refinement `where` constraints, stream filters, and optional `requires`/`ensures` clauses.

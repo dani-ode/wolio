@@ -5,6 +5,17 @@ This document defines the strict boundary rules between V1 ([CORE_V1.md](languag
 V2 ([CORE_V2.md](language/CORE_V2.md)), and V3 ([CORE_V3.md](language/CORE_V3.md)),
 aligned with [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md).
 
+## 0. Product scope boundary
+
+Banking and fintech applications are the immediate product priority. The intended
+industrial vibe-coding workflow does not require routine manual inspection of
+generated code, but its guarantees are limited to named obligations and evidence
+methods. Services running above a supported operating system are a future systems
+direction. Kernel, driver, and bare-metal targets are outside the V1–V3 claim.
+Using an AI service from an application is distinct from compiling tensor/GPU
+workloads; the latter requires a separate target, representation, determinism,
+and interop decision.
+
 ## 1. Upward compatibility rules
 
 1. **Reserved lexical space:** Every V2 and V3 keyword is reserved in the V1

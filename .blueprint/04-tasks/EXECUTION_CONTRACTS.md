@@ -80,3 +80,16 @@ Record implementation reports in `.execution/reports/Tnnn.md` and preparation
 reports in `.execution/reports/PREP-nnnn.md`: task ID, baseline identity, changed
 paths, implemented behavior, commands/exit results, fixture families, limitations,
 and follow-up.
+
+## Session 2 assurance and release rules
+
+Every task that produces evidence names the obligation scope, enforcing component,
+method, normalized snapshot, dependency closure, policy/oracle, toolchain,
+adapter, inputs, and status. Changed bound inputs invalidate dependent evidence;
+missing, failed, `not_run`, or required `unknown` records block the applicable
+task gate. Implementation agents cannot weaken or replace owner policy/oracles to
+obtain a pass. Source mutation acceptance, Wolio toolchain release, and financial
+application deployment are separate decisions; task completion or a compiler
+check never authorizes deployment. These rules extend EVIDENCE_MODEL,
+APPROVAL_MATRIX_V1, LOCAL_PROTOCOL_V1, and RELEASE_CRITERIA without adding a
+parallel evidence model or mandatory human code review.

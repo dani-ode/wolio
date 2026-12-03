@@ -3,6 +3,15 @@
 **Status:** Accepted as authoritative architectural baseline  
 **Date:** 2026-11-16
 
+> **Scope clarification (2026-12-03):** The routine workflow target is retained,
+> but the assurance and systems claims below are bounded by
+> [ADR-011](ADR-011-product-scope-and-assurance-boundaries.md). The compiler,
+> runtime, adapters, and evidence model enforce named obligations; they do not
+> establish universal correctness, complete AI understanding, or support for
+> kernel, driver, bare-metal, or tensor/GPU compilation. The earlier Context
+> Spine token-budget and awareness wording is a design aspiration pending the
+> dedicated Context Spine amendment; PREP-0009 is not normative by itself.
+
 ## Context
 
 Wolio was conceived as a programming language for **Industrial Vibe Coding**—a software engineering paradigm where human engineers specify intent and architecture, while autonomous AI agents generate, mutate, and maintain implementation code without human inspection of routine code lines.
@@ -131,7 +140,11 @@ To systematically prevent the multi-session "script akal-akalan" breakdown in la
   - Complete public operation signatures, effects, and capability requirements.
   - Directed module dependency graph and architecture boundary rules.
   - Actor state-machine message protocols and supervision hierarchies.
-- **Inference Guarantee:** An agent in Session 10 ingests only the 2,000-token Context Spine to obtain 100% architectural awareness of the global system without reading internal function bodies. Duplication of existing types, re-implementation of existing domain helpers, or creation of disjoint domain concepts is strictly prevented.
+- **Navigation boundary:** An agent in a later session can use generated context to
+  locate relevant declarations without loading every function body. The index does
+  not guarantee complete architectural awareness, correct AI interpretation, or
+  prevention of every duplicate concept; compiler and evidence gates remain the
+  enforcement mechanisms.
 
 #### 2. Zero-Tolerance Anti-Orphan Architecture
 - **Eradication of Stray Scripts:** In Python/TypeScript projects, agents frequently dump patch scripts (`fix_temp.py`, `utils_patch.js`, `debug_runner.py`) into directories to bypass structural tests.
@@ -151,7 +164,9 @@ To systematically prevent the multi-session "script akal-akalan" breakdown in la
 ## Consequences
 
 - **True Vibe Coding Realized:** Human engineers specify high-level schemas, intent, and macro-capability envelopes. The requirement for humans to review code diffs or micro-AST changes is completely eliminated.
-- **Permanent Elimination of Multi-Session Code Rot:** Multi-session agents operating over 50,000+ LOC codebases maintain global coherence via the 2,000-token Context Spine without suffering context window amnesia.
+- **Multi-session risk reduction:** Generated technical context and snapshot-bound
+  checks reduce known context-loss and orphaning risks. They do not eliminate code
+  rot or guarantee global coherence without required checks and evidence.
 - **Eradication of AI Workaround Pathologies:** Monkey patching, orphan scripts, error swallowing, test-literal mirroring, hallucinated mocks, and tautological contracts are blocked by compiler mechanics and structural type guarantees.
 - **Enterprise-Grade Fault Tolerance:** The combination of WASI component sandboxing, Actor supervision trees, and ephemeral container integration delivers resilient production software.
 - **Roadmap Alignment:** This ADR supersedes the manual contract, micro-approval, and static-only concurrency aspects of [ADR-007](ADR-007-deterministic-identity-and-gated-automation.md), [ADR-008](ADR-008-multi-version-anti-workaround-roadmap.md), and [ADR-009](ADR-009-unconventional-paradigm-unification.md), while preserving their immutable foundations (zero-unsafe, content-addressed determinism, and nominal branding).

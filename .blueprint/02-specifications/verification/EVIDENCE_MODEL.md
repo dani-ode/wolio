@@ -10,6 +10,29 @@ executions pass. Test success applies only to recorded inputs. Review cannot
 replace a failed language check. Reports preserve this distinction in JSON and
 human output.
 
+## Assurance record contract (Session 2 amendment)
+
+Every required record also identifies obligation scope, enforcer, normalized
+project snapshot, dependency closure, policy/oracle identity, toolchain, adapter,
+and input set. The owner policy/oracle is a protected input, not an implementation
+artifact. An agent cannot rewrite or weaken it to make a candidate pass; a change
+creates a new input and invalidates affected records. Critic evidence covers only
+its stated property and provenance. Structural schema validity is not a behavioral
+business oracle.
+
+Trusted components are explicit: compiler and semantic verifier for static
+obligations; runtime for mandatory guards and execution faults; schema/WASI/
+database/network adapters for their declared boundary; backend/code generator for
+the verified representation and observable behavior; and the owner-controlled
+policy/oracle source for business expectations. An IR shape check alone does not
+prove that compiler or backend transformations preserve behavior.
+
+Acceptance is keyed to the full applicable tuple `(source, dependency closure,
+manifest, lockfile, policy/oracle, schema/adapter, toolchain/runtime/backend,
+test/fuzz inputs, normalized snapshot)`. Any changed, missing, stale, or unknown
+member invalidates dependent evidence; old evidence is never a pass for a new
+tuple. A declaration or test existing in source does not show that its check ran.
+
 `check` runs syntax, resolution, types, contract well-formedness, errors,
 effects, and dependencies. `test` runs source tests with arithmetic/refinement boundary checks enabled.
 Optional requires/ensures run only in adversarial fuzz mode; ordinary tests do

@@ -1,7 +1,7 @@
 `.blueprint/DOCUMENT_AUTHORITY.md`
-# Document authority — revision 1.6
+# Document authority — revision 1.8
 
-This register is the entry point for the entire Wolio blueprint. Revision 1.6 is
+This register is the entry point for the entire Wolio blueprint. Revision 1.8 is
 a pre-implementation freeze candidate across the three-generation roadmap
 (`V1 -> V2 -> V3`), not owner acceptance or shipped software.
 
@@ -17,6 +17,7 @@ Those historical sections do not define executable task requirements.
 
 1. **Authority & Version Baselines:**
    - This register (`DOCUMENT_AUTHORITY.md`)
+   - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
    - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md): Vibe-Native Zero-Code Inspection Architecture (7 pillars, Context Spine, and anti-pathology mechanics).
    - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`, `T001`–`T074`)
    - [BASELINE-V2.md](BASELINE-V2.md): V2 scope (`M08`–`M11`, `T201`–`T216`)
@@ -51,7 +52,7 @@ Those historical sections do not define executable task requirements.
    - [CHANGELOG.md](CHANGELOG.md): Non-normative history of blueprint revisions.
    - [04-tasks/V1-TASKS.md](04-tasks/V1-TASKS.md), [04-tasks/V2-TASKS.md](04-tasks/V2-TASKS.md), and [04-tasks/V3-TASKS.md](04-tasks/V3-TASKS.md): Milestone task summary indexes (the respective `Tnnn-*.md` files are sole normative sources).
 
-## 3. Revision 1.6 governance
+## 3. Revision 1.6 inherited governance
 
 Revision 1.6 incorporates [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md),
 [ADR-009](01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md),
@@ -98,3 +99,31 @@ navigation keys where renaming would break links. This is documentation
 preparation only and does not imply owner baseline acceptance or implementation.
 The registry contains no T045; approval and mutation references resolve to T042
 and T044 as recorded in BASELINE-V1 and task-index.
+
+## 7. Revision 1.7 product-scope amendment (2026-12-03)
+
+[ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md)
+records the product boundary derived from the owner's foundation brief:
+banking/fintech is the immediate priority; routine generated-code review is not
+part of the intended workflow; every assurance claim is scoped to an obligation,
+enforcer, method, and evidence result; userspace services above an operating
+system are a future direction; kernel, driver, and bare-metal support are not
+claimed; and AI applications are distinct from future tensor/GPU compilation.
+This amendment does not change language, protocol, runtime, ABI, or task
+semantics. Context Spine schema and publication details remain for the dedicated
+Context Spine amendment.
+
+## 8. Revision 1.8 verification and release amendment (2026-12-03)
+
+The active verification and delivery rules require every assurance claim to name
+its obligation, enforcer, examination method, bound inputs and snapshot, and
+result. `CONTRACT_DESIGN` owns production enforcement versus optional fuzz-only
+clauses; `EVIDENCE_MODEL` owns provenance, invalidation, trusted components, and
+aggregate status; `APPROVAL_MATRIX_V1` and the local protocol own mutation
+authorization; and `RELEASE_CRITERIA` owns toolchain release gates. A structurally
+valid schema is not a business oracle, and a Critic is not universal proof. Agents
+cannot rewrite owner policy or an oracle to make a candidate pass. Missing, stale,
+failed, `not_run`, or `unknown` required evidence blocks its gate. Source-change
+acceptance, toolchain release, and financial application deployment are separate
+decisions; compiler checks do not grant deployment authority. Context Spine
+schema/publication details remain deferred to its dedicated amendment.

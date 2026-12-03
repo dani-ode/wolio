@@ -72,6 +72,13 @@ Release artifacts: Linux x86_64 `.tar.gz`, SHA-256 checksums, exact toolchain/lo
 metadata, license, and release notes. `install --locked --offline` never resolves
 new versions or accesses the network.
 
+Toolchain release evidence is bound to the source/dependency, manifest/lockfile,
+policy/oracle, adapter, compiler/runtime/backend and input snapshot. A changed
+member invalidates dependent evidence. Releasing the Wolio toolchain is separate
+from accepting a source mutation and from deploying a banking or fintech
+application; deployment remains an owner/operator decision outside compiler and
+release checks.
+
 Formatter (`wolio fmt`) parses and prints canonical syntax, preserves `//`
 comments, uses four-space indentation and LF, is idempotent, and verifies that
 all `sym_` declaration IDs and clause identities are unchanged after formatting.

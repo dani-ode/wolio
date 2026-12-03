@@ -53,6 +53,12 @@ and diagnostic wording.
 - `capabilities`: Array of macro-capability identifiers requested for this operation
   (validated against `wolio.toml` `[capabilities]`).
 
+The plan's policy/oracle identities and verification input snapshot are protected
+provenance, not editable implementation payloads. An agent cannot change them to
+make a candidate pass. A legitimate policy/oracle change is a separately
+authorized input mutation that invalidates prior evidence and requires recomputing
+impact, approvals, and release eligibility.
+
 ## 3. Plan Response Envelope
 
 The response to a successful `plan` invocation provides full semantic diff metadata,
@@ -269,6 +275,8 @@ Plans are rejected before staging with structured diagnostics on:
 4. Attempted escalation of external capabilities or breaking public API schema without
    valid `HUMAN_REQUIRED` owner approval tokens.
 5. In-source suppression directives or zero-unsafe invariant violations (`WOLIO-ANALYZER-001`).
+6. Weakening, substitution, or omission of a protected policy/oracle to make a
+   candidate appear to pass (`WOLIO-ANALYZER-001` or scope rejection).
 
 ## Session 3 refinement payload clarification
 

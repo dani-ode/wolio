@@ -187,6 +187,16 @@ deterministically from the AST diff according to `APPROVAL_MATRIX_V1.md`.
   review ledger record. Release packaging (`wolio release`) remains gated until an owner
   records `accepted`.
 
+Before `apply` or `finalize`, evidence is bound to the applicable source/dependency,
+manifest/lockfile, policy/oracle, schema/adapter, toolchain/runtime/backend, and
+input tuple. Any changed member yields stale or invalid evidence; it is not reused
+as a pass. The service preserves the owning policy/oracle and rejects mutations
+that weaken or replace it. Static, runtime-guard, test, and property-fuzz results
+remain separate. Optional fuzz-only clauses are not automatically installed as
+production guards, and a valid schema or Critic result does not certify business
+behavior. Mutation acceptance is distinct from toolchain release and financial
+application deployment; the protocol cannot grant deployment authorization.
+
 ## 8. Idempotency, Journaling, and Replay
 
 - Every request is logged in an append-only JSONL journal under `.wolio-log/`.

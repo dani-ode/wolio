@@ -1,11 +1,14 @@
 # Wolio V3 — WASI Components, Actors, Standard Library and Industrial Verification
 
-**Status:** planned baseline, revision `1.6`, amended 2026-12-03; owner acceptance pending.
+**Status:** planned baseline, revision `1.8`, amended 2026-12-03; owner acceptance pending.
 **Entry:** Complete V2 plus the V2 defect/performance gate M12.
 
 V1 establishes nominal refinements and optional adversarial contracts; V2 adds
 finite functional streams. V3 adds sandboxed WIT interop and isolated actor
 services without host pointers, shared mutable memory or async/await syntax.
+All V3 assurance and release claims inherit the scoped-obligation, protected
+policy/oracle, trusted-component, evidence-invalidation, and separate deployment
+authority rules of the earlier baselines.
 
 ## Delivery profiles
 
@@ -37,6 +40,11 @@ services without host pointers, shared mutable memory or async/await syntax.
   or quota increases require HUMAN_REQUIRED; internal changes stay AUTO.
 
 ## Authority
+
+V3 remains within the product and assurance boundary in
+[BASELINE-V1.md](BASELINE-V1.md): fintech is the immediate priority, userspace
+systems services are a future direction, kernel/driver/bare-metal support is not
+claimed, and AI application integration is distinct from tensor/GPU compilation.
 
 - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md)
 - [CORE_V3.md](02-specifications/language/CORE_V3.md)

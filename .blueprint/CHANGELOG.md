@@ -6,6 +6,30 @@
 
 ## Unreleased
 
+### Revision 1.8 — 2026-12-03 (Session 2 verification and release boundaries)
+
+- Added scoped assurance records: obligation, enforcer, method, provenance,
+  snapshot/input tuple, and explicit `pass`/`fail`/`not_run`/`unknown` handling.
+- Protected owner policy and verification oracles from implementation rewrites;
+  changed source, dependency, schema, adapter, toolchain, or input invalidates
+  dependent evidence.
+- Kept optional contract clauses as fuzz-only evidence and separated mutation
+  acceptance, Wolio toolchain release, and financial application deployment.
+- Recorded trusted compiler/verifier, runtime, adapter, backend, and policy/oracle
+  responsibilities; structural schema or IR validity is not business or semantic
+  preservation proof.
+
+### Revision 1.7 — 2026-12-03 (Session 1 foundation and product boundary)
+
+- Set banking and fintech as the immediate product priority and defined routine
+  generated-code review as outside the intended workflow.
+- Scoped assurance claims to named obligations, enforcement owners, methods, and
+  snapshot-bound evidence; removed the product promise of universal correctness.
+- Clarified that userspace services above an OS are a future systems direction,
+  while kernel/driver/bare-metal and tensor/GPU compilation are outside V1–V3.
+- Distinguished applications that call AI services from compilation of tensor/GPU
+  workloads. Recorded the decision in ADR-011; no language or task semantics changed.
+
 ### Revision 1.6 — 2026-12-03 (Session 5 reconciliation)
 
 - Reconciled BASELINE-V1/V2/V3, task-index, milestone summaries, and shared

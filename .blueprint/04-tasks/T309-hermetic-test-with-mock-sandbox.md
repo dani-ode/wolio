@@ -115,3 +115,8 @@ T312 adds property syntax/shrinking and consumes these adapters, not duplicate m
 
 Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
+
+Session 2 assurance boundary: policy/oracle provenance is owner-controlled and
+immutable for a candidate. Changing it, the schema closure, adapter, toolchain or
+input invalidates affected evidence; the agent cannot rewrite expectations to make
+a candidate pass. Schema validity is not business correctness.
