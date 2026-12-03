@@ -52,6 +52,30 @@ identity assignment (`M01` and standalone file checks). Sort by
 changed field meaning requires a major schema revision. No source secrets or
 full runtime values may appear in diagnostics.
 
+## Financial obligation evidence (Session 3 amendment)
+
+Financial records add a scoped `financial` object when applicable. It names the
+currency/policy identity, policy scale and rounding mode, conversion-rate
+provenance, ledger invariant, production enforcer, transaction adapter scope, and
+operation identity/retention rule. A per-value refinement or property-fuzz result
+cannot stand in for a cross-record ledger enforcer. Missing enforcer, policy,
+conversion provenance, or required valid cases is `unknown` and blocks the gate.
+
+Transaction adapters classify each attempt as exactly one of
+`rejected_before_commit`, `rolled_back`, `rollback_failed`, `committed`, or
+`commit_unknown`. A client timeout after a commit attempt records
+`commit_unknown` until reconciliation evidence resolves the durable state; it is
+not converted to a payment failure. Rollback failure is `fail` or `unknown`
+according to whether the adapter established the resulting state, never `pass`.
+Retries bind to the operation identity, namespace, retention interval, and the
+same source/dependency/policy/adapter tuple. Actor restart and crash recovery
+records do not claim cancellation or exactly-once external effects.
+
+Persisted-data evidence records schema ID/version, canonical encoding hash, and
+the declared migration/replay rule. A stable field name without those bindings is
+insufficient for replay compatibility; language, protocol, runtime ABI, and
+persisted-data versions remain separate compatibility scopes.
+
 ## Diagnostic code registry (V1 active + V2/V3 reserved)
 
 | Code | Version | Phase / Owner | Meaning |

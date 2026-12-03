@@ -173,6 +173,28 @@ operation Transfer(db: resource DbHandle, from: AccountId, to: AccountId, amount
   - `old(expr)` inside `ensures` captures the entry snapshot of a pure inspector before the body runs.
   - `transaction (handle) { ... }` captures a checkpoint (`tx_begin`); `Result::Ok` commits (`tx_commit`), whereas `Result::Err` or any fault rolls back (`tx_rollback`) before returning or surfacing the fault. Optional `ensures` and `old` snapshots run only in adversarial fuzz verification, after commit/rollback; they do not control production transaction atomicity.
 
+### Financial transaction and failure boundary
+
+`transaction(handle)` is valid only for a resource adapter that declares its
+checkpoint, commit, and rollback scope. Rollback covers that adapter state; it
+does not undo a network, filesystem, clock, WASI, or actor-send effect. Such
+effects are rejected in a transaction unless a future adapter explicitly declares
+deferred or compensating behavior. A rollback failure is surfaced as a distinct
+adapter failure and cannot be reported as a successful commit.
+
+Applications classify outcomes as `rejected_before_commit`, `rolled_back`,
+`rollback_failed`, `committed`, or `commit_unknown`. A timeout or lost response
+after a commit attempt is `commit_unknown` until an adapter or ledger
+reconciliation resolves it; timeout is not payment failure. Retry/deduplication
+requires an application-defined operation identity, namespace, and retention
+interval recorded by the durable adapter. Actor restart does not cancel an
+external effect, resend a message, or provide exactly-once delivery.
+
+Persisted records and replay require a schema identifier/version, canonical
+encoding hash, and explicit migration/replay rule. Field-name stability alone is
+not a migration guarantee; language, protocol, runtime ABI, and persisted-data
+compatibility are separate scopes.
+
 ## 7. Adversarial property fuzzing (`property` and `wolio verify --fuzz`)
 
 ```wol

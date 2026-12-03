@@ -6,6 +6,17 @@
 
 ## Unreleased
 
+### Revision 1.9 — 2026-12-03 (Session 3 financial semantics and failure boundaries)
+
+- Added ADR-012 and synchronized the financial boundary across Decimal, contracts,
+  resource transactions, evidence, persisted replay, and actor recovery.
+- Kept Decimal unitless at fixed scale 6; currency identity, policy scale,
+  conversion provenance, rounding, ledger enforcement, retry identity, and schema
+  migration remain explicit application/adapter inputs.
+- Distinguished rejected, rolled-back, rollback-failed, committed, and
+  commit-unknown outcomes. Direct external effects are rejected inside a
+  transaction by default; no exactly-once or universal rollback claim was added.
+
 ### Revision 1.8 — 2026-12-03 (Session 2 verification and release boundaries)
 
 - Added scoped assurance records: obligation, enforcer, method, provenance,

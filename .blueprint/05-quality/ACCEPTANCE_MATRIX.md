@@ -92,6 +92,22 @@ responsible owner and evidence result:
 | Fuzz samples pass while a required production invariant has no production enforcer | Keep the obligation `unknown` and block the gate; fuzz is not promoted to a runtime guard | `T030` / `T032` |
 | IR is structurally valid but a compiler/backend transform changes observable behavior | Reject parity/preservation gate and retain the original fault/effect evidence | `T050`–`T053` |
 
+## Session 3 financial acceptance designs
+
+These scenarios are design requirements, not executed tests. Each result is tied
+to the named owner and evidence method; no scenario grants deployment authority.
+
+| Scenario | Allowed result and required enforcement | Primary owner/evidence |
+|---|---|---|
+| Transfer with explicit currency, scale, and rounding policy | Currency-bearing nominal value and policy are explicit; `Decimal` arithmetic uses the selected `RoundingMode`; adapter records policy provenance | T205 / T308; static + runtime_guard + policy-bound evidence |
+| Ledger debit/credit batch | Commit only when the named database/adapter constraint or mandatory runtime guard proves the batch invariant; individual refinements/fuzz pass alone remain `unknown` | T311 + application policy; runtime_guard/adapter + property_fuzz as supporting evidence |
+| Insufficient funds before commit | `rejected_before_commit`; resource state is unchanged and the domain error is declared | T310/T311; runtime_guard + test |
+| Duplicate request | Same operation identity, namespace, and retention scope resolves to the prior durable result without a second posting; missing identity policy blocks the gate | T311 + adapter; adapter/runtime evidence |
+| Timeout after commit or crash before response | `commit_unknown` until reconciliation; retry queries/reuses the same identity and does not assume payment failure | T311/T320 + adapter policy; replay/reconciliation evidence |
+| Rollback failure | Distinct `rollback_failed` and fail/unknown gate; never report successful rollback or payment success | T311; runtime/adapter evidence |
+| External network/filesystem/WASI/actor-send effect in a transaction | Reject by default; only a separately declared deferred/compensating adapter may participate | T308/T311/T320; static effect evidence |
+| Persisted schema change | Reader/replay accepts only declared schema ID/version and canonical encoding hash or runs an explicit reviewed migration; stable field names alone are insufficient | T309/T311 + adapter; schema/replay evidence |
+
 ## Session 4 diagnostic and sandbox gates
 
 | Family / owner | Additional required fixtures |

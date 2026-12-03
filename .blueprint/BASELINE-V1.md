@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V1.md`
 # Wolio V1 — Freeze Baseline
 
-**Status:** freeze candidate, 2026-12-03. Design revision: `1.8`.
+**Status:** freeze candidate, 2026-12-03. Design revision: `1.9`.
 
 Read [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md) for the complete active-document
 register and [PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md) for how V1
@@ -94,6 +94,8 @@ transactions, WASI components, actors, and contract fuzzing belong to [BASELINE-
   [APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md).
 - Package manager:
   [PACKAGE_MANAGER_SPEC.md](02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md).
+- Financial semantics and failure boundaries inherited across profiles:
+  [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md).
 - Standalone task contracts (`T001`–`T074`):
   [task-index.md](04-tasks/task-index.md) and [V1-TASKS.md](04-tasks/V1-TASKS.md).
 - Toolchain, architecture edges, and delivery gates:

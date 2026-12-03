@@ -1,7 +1,7 @@
 `.blueprint/DOCUMENT_AUTHORITY.md`
-# Document authority — revision 1.8
+# Document authority — revision 1.9
 
-This register is the entry point for the entire Wolio blueprint. Revision 1.8 is
+This register is the entry point for the entire Wolio blueprint. Revision 1.9 is
 a pre-implementation freeze candidate across the three-generation roadmap
 (`V1 -> V2 -> V3`), not owner acceptance or shipped software.
 
@@ -18,6 +18,7 @@ Those historical sections do not define executable task requirements.
 1. **Authority & Version Baselines:**
    - This register (`DOCUMENT_AUTHORITY.md`)
    - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
+   - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
    - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md): Vibe-Native Zero-Code Inspection Architecture (7 pillars, Context Spine, and anti-pathology mechanics).
    - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`, `T001`–`T074`)
    - [BASELINE-V2.md](BASELINE-V2.md): V2 scope (`M08`–`M11`, `T201`–`T216`)
@@ -127,3 +128,19 @@ failed, `not_run`, or `unknown` required evidence blocks its gate. Source-change
 acceptance, toolchain release, and financial application deployment are separate
 decisions; compiler checks do not grant deployment authority. Context Spine
 schema/publication details remain deferred to its dedicated amendment.
+
+## 9. Revision 1.9 financial semantics amendment (2026-12-03)
+
+[ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
+defines the minimum financial boundary for the fintech priority. `Decimal` remains
+unitless fixed-scale 6; currency identity, domain scale, conversion rates and
+rounding policy are explicit application/library or adapter inputs. Ledger balance
+requires a named production enforcer. Resource transactions roll back only within
+the supporting adapter scope; direct network/filesystem/clock/WASI/actor-send
+effects are rejected inside a transaction by default. Commit, rollback and
+connection-loss outcomes are distinct, retry requires an operation identity and
+retention scope, actor restart makes no exactly-once claim, and persisted replay
+requires versioned schema/encoding rules. No new keyword, universal money type,
+outbox service, or automatic data migration is introduced. Affected baselines,
+contracts, acceptance, and evidence rules are synchronized below; owner acceptance
+and implementation remain separate.

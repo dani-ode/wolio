@@ -1,12 +1,13 @@
 # Baseline acceptance
 
-Revision 1.8, 2026-12-03: **READY FOR OWNER REVIEW — NOT YET FROZEN**.
+Revision 1.9, 2026-12-03: **READY FOR OWNER REVIEW — NOT YET FROZEN**.
 
 The pending revision includes ADR-010 Sessions 1–5, ADR-011 product boundaries,
 and the Session 2 scoped assurance/release amendment: autonomy protocols, nominal
 refinements, optional fuzz-only contracts, finite streams, WASI/WIT and actor
 supervision (T320), protected policy/oracle provenance, complete evidence input
-binding, and separate source acceptance/toolchain release/deployment decisions.
+binding, and separate source acceptance/toolchain release/deployment decisions,
+plus the Session 3 financial semantics and failure-boundary amendment in ADR-012.
 See the PREP reports for documentation checks. Owner review remains pending; this
 edit does not record a freeze, acceptance decision or implementation evidence.
 
@@ -14,7 +15,7 @@ Acceptance record to complete after owner review:
 
 - Decision: pending
 - Owner/date: pending
-- Design revision: 1.8
+- Design revision: 1.9
 - Reviewed documentation commit/hash: pending
 - Exceptions/amendments: pending
 

@@ -48,6 +48,9 @@ C-glue/mock implementation instructions are replaced by this contract.
   Reject legacy `with_mock` with `WOLIO-ANALYZER-006`.
 - Refinement checks run in both stages. Optional requires/ensures run only in
   adversarial fuzz mode; schema mocks never certify behavior of a live service.
+- Persisted fixtures and replay inputs must bind schema ID/version, canonical
+  encoding hash, and an explicit migration/replay rule. Stable field names alone
+  do not authorize replay; unsupported or missing versions are `unknown`/blocked.
 - T310 adds resource adapter acquisition and T318 adds real WASI component execution;
   this task owns test-environment isolation and lifecycle only.
 

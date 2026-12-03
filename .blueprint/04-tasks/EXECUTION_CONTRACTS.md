@@ -93,3 +93,19 @@ application deployment are separate decisions; task completion or a compiler
 check never authorizes deployment. These rules extend EVIDENCE_MODEL,
 APPROVAL_MATRIX_V1, LOCAL_PROTOCOL_V1, and RELEASE_CRITERIA without adding a
 parallel evidence model or mandatory human code review.
+
+## Session 3 financial execution rules
+
+Financial task evidence must identify currency/policy inputs, the production
+enforcer for any cross-record ledger invariant, and the resource adapter's
+transaction scope. `Decimal` remains unitless fixed-scale 6 with explicit
+rounding. Transaction outcomes distinguish rejection, rollback, rollback failure,
+commit, and commit unknown; a timeout after a commit attempt is not payment
+failure. Direct external effects are rejected inside a transaction unless a
+future adapter declares deferred/compensating behavior. Retry claims bind an
+operation identity, namespace, and retention interval; actor restart and crash
+recovery do not imply cancellation or exactly-once effects. Persisted replay binds
+schema ID/version, canonical encoding hash, and an explicit migration rule.
+Missing policy, enforcer, adapter capability, or replay evidence is unknown and
+blocks the relevant gate. These are documentation rules only until the owning
+tasks become ready; no task status changes follow from them.

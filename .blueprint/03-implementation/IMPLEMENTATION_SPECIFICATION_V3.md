@@ -73,6 +73,20 @@ Tooling extensions in V3:
 - `Resource::acquire::<T>(config)` acquires resource handles in `main`, authorized adapters, and `with sandbox(...)` integration tests.
 - Strict linear non-aliasing, `modifies [handle]`, entry `old(expr)` snapshots, and atomic `transaction (handle) { ... }` rollback on `Result::Err` or fault.
 
+Financial adapter boundary (T310/T311): the runtime exposes checkpoint/commit/
+rollback only for adapters that declare that scope. It rejects direct network,
+filesystem, clock, WASI, and actor-send effects in a transaction unless a future
+adapter declares deferred or compensating behavior. It reports commit outcome as
+`rejected_before_commit`, `rolled_back`, `rollback_failed`, `committed`, or
+`commit_unknown`; a lost response after commit is not rewritten as failure.
+Retry/deduplication state is owned by the durable adapter and must bind an
+operation identity, namespace, and retention interval. No runtime-wide exactly-
+once or external-effect rollback guarantee is provided.
+
+Persisted replay adapters consume schema ID/version, canonical encoding hash, and
+an explicit migration/replay rule. They reject unsupported versions and do not
+infer safety from stable field names.
+
 ### 3.6 Adversarial Property Fuzzer & Shrinker (`WOLIO-FUZZ-001`, `T312`)
 - Seeded with `0x574F4C494F33` XOR symbol hash; tests Critic-synthesized `property` specs + schema-derived + boundary + SplitMix64 PRNG inputs (256 valid cases) and shrinks counterexamples deterministically.
 

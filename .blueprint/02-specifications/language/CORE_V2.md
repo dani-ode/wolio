@@ -116,7 +116,21 @@ V2 adds the following builtin types to V1's `Bool`, `Int`, `String`, `Unit`,
     - `Decimal::div_round(a: Decimal, b: Decimal, mode: RoundingMode) -> Decimal`
     (division by zero faults with `WOLIO-RUNTIME-001`; inexact remainders are resolved
     strictly according to `mode`).
-- **Checked bitwise operations (`Int` and `UInt`):**
+
+### Financial value boundary
+
+`Decimal` is a unitless signed value with fixed scale 6; it does not carry a
+currency, jurisdiction, minor-unit policy, exchange rate, or ledger meaning.
+Applications and libraries may define nominal wrappers/records containing a
+currency identifier and an explicit policy scale in `0..=6`, then call
+`mul_round`/`div_round` with the selected `RoundingMode`. There is no implicit
+conversion between currencies or between policy scales. A conversion must be an
+explicit operation with application/adapter supplied rate and provenance; no
+universal currency table is part of V2.
+
+### Checked bitwise operations (`Int` and `UInt`)
+
+Functional checked bitwise primitives for systems and bitfield calculations:
   Functional checked primitives for systems and bitfield calculations:
   - `bit_and(a: T, b: T) -> T`
   - `bit_or(a: T, b: T) -> T`

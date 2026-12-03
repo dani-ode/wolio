@@ -1,6 +1,6 @@
 # Wolio V3 — WASI Components, Actors, Standard Library and Industrial Verification
 
-**Status:** planned baseline, revision `1.8`, amended 2026-12-03; owner acceptance pending.
+**Status:** planned baseline, revision `1.9`, amended 2026-12-03; owner acceptance pending.
 **Entry:** Complete V2 plus the V2 defect/performance gate M12.
 
 V1 establishes nominal refinements and optional adversarial contracts; V2 adds
@@ -33,7 +33,10 @@ authority rules of the earlier baselines.
 - `Secret<T>` stays opaque. Untrusted data requires checked refinement construction;
   an optional ensures clause cannot confer trusted provenance.
 - `modifies` and linear ownership are static obligations. Transaction rollback on
-  Err/fault is unconditional. Optional ensures/old snapshots run only in fuzz mode.
+  Err/fault is unconditional within the supporting resource adapter scope; direct
+  network/filesystem/clock/WASI/actor-send effects are rejected inside a transaction
+  by default. Optional ensures/old snapshots run only in fuzz mode. Commit-unknown,
+  rollback-failure, retry identity, and persisted-schema rules follow ADR-012.
 - Tests use `with schema(...)` or `with sandbox(...)`; handwritten with_mock is
   rejected. Live integration is allowed only inside configured ephemeral sandboxes.
 - Only external capability escalation, breaking external public schema changes,
@@ -66,3 +69,8 @@ lifecycle; T312 adds full property fuzzing. Missing required evidence blocks the
 gate. T309 owns schema-derived hermetic tests and ephemeral live sandboxes;
 T316–T319 own the WASI/WIT component path; T320 owns actor runtime and
 supervision. No owner acceptance or implementation execution is asserted.
+
+Financial transaction and recovery boundaries are defined by
+[ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md),
+`CONTRACT_DESIGN`, and the T310/T311/T320 contracts. This does not add a universal
+money type, outbox, idempotency service, or automatic persisted-data migration.

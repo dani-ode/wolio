@@ -236,3 +236,20 @@ credentials and ephemeral port assignments are runtime bindings recorded only in
 redacted form, never literal production credentials in the manifest. Missing image
 or Docker runtime produces not_run evidence; invalid configuration exits 2.
 Explicit integration invocation does not authorize new external capabilities.
+
+## Financial and persisted-data compatibility (Session 3 amendment)
+
+`Decimal` has no currency identity. A currency-bearing nominal wrapper or record
+must carry the application policy identifier, permitted scale, and explicit
+rounding mode; conversions must name their rate/provenance. These values are
+manifest/policy inputs where they affect verification and are included in the
+evidence snapshot. No implicit conversion or stable-ABI/data-migration claim is
+derived from a field name.
+
+Persisted records and replay inputs bind a schema ID, schema version, canonical
+encoding/profile hash, and an explicit migration or replay rule. A change to any
+of those inputs invalidates dependent evidence and compatibility claims. Language
+version, protocol schema version, runtime ABI version, and persisted-data schema
+version are independent axes; an adapter must reject unsupported combinations or
+return an explicit unknown/compatibility error. Automatic migration is outside
+the current roadmap.

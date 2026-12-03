@@ -158,6 +158,21 @@ evidence only; they are not silently promoted to production guards, and no claim
 assumes every property is statically provable. A required invariant without a
 named enforcer is `unknown` and blocks its gate.
 
+For financial workloads, a per-value refinement (including a currency-bearing
+nominal wrapper) does not establish a cross-record ledger invariant. A transfer or
+ledger batch that claims debit/credit balance must name a production database or
+adapter constraint, or a mandatory runtime guard executed before commit. The
+owner/application supplies currency set, jurisdiction, scale, conversion-rate,
+rounding, retry, and retention policy; the compiler does not infer a universal
+policy. Decimal scale and explicit rounding remain the V2 language rules.
+
+Transaction evidence must distinguish `rejected_before_commit`, `rolled_back`,
+`rollback_failed`, `committed`, and `commit_unknown`. Network/filesystem/WASI and
+actor-send effects are not rollback obligations of a resource transaction unless
+their adapter explicitly declares a deferred or compensating protocol. Retry
+claims require an operation identity, namespace, and validity interval; a crash or
+actor restart does not imply cancellation or exactly-once external effects.
+
 Acceptance design includes negative cases: an agent weakens an oracle, substitutes
 a policy, reuses a snapshot-bound proof after an input changes, or passes fuzz
 samples while violating a production invariant. The owning policy or verifier

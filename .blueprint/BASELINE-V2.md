@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V2.md`
 # Wolio V2 — Finite Streams, Collections, Pure Predicates, and Architecture Policy
 
-**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `1.8` (`[language] version = "2"`).
+**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `1.9` (`[language] version = "2"`).
 **Entry prerequisite:** Complete V1 (`M01`–`M07`) acceptance, or owner decision to advance after `M03`/`M04` trial + V1 Bug-Fix Gate (`M08`).
 
 ## 1. Purpose of V2
@@ -31,6 +31,9 @@ domain architectures without opening the door to AI workarounds:
    strictly trap on unrepresentable fractional remainders, while explicit financial
    builtins `Decimal::mul_round(a, b, RoundingMode)` and `Decimal::div_round(a, b, RoundingMode)`
    provide audited rounding modes (`HalfEven`, `HalfUp`, `Floor`, `Ceil`, `Truncate`).
+   `Decimal` is unitless: currency identity, domain scale, conversion rates, and
+   ledger balancing are explicit application/library or adapter obligations, not
+   implicit language semantics.
 5. **Checked Bitwise Operations for Systems Programming:** Add functional bitwise
    primitives for `Int` and `UInt`: `bit_and`, `bit_or`, `bit_xor`, `bit_shl`, `bit_shr`,
    `bit_not`. Shift amounts are strictly controlled (`0 <= n < 64`) with zero silent
@@ -98,3 +101,7 @@ lifecycle; T312 adds full property fuzzing. Missing required evidence blocks the
 gate. T204/T206/T213 are the only V2 stream surface; no loop-invariant verifier
 is required or permitted. No owner acceptance or implementation execution is
 asserted.
+
+The financial boundary in [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
+applies to V2 `Decimal`: no implicit currency, conversion, or rounding policy is
+introduced, and ledger invariants remain application/adapter obligations.

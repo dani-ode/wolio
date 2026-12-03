@@ -1,15 +1,24 @@
 # Current state
 
-2026-12-03: [PREP-0011](reports/PREP-0011.md) completes Session 2's verification
-and release-boundary amendment. The active blueprint is revision 1.8: banking and
+2026-12-03: [PREP-0012](reports/PREP-0012.md) completes Session 3's financial
+semantics and failure-boundary amendment. The active blueprint is revision 1.9:
+banking and
 fintech are the immediate priority; routine manual review of generated code is not
 the intended workflow; assurance claims are scoped to named obligations and
 evidence; userspace services above an OS are a future direction; kernel, driver,
-bare-metal, and tensor/GPU compilation are not claimed. Language/runtime/task
-semantics remain unchanged. Evidence now binds policy/oracle, dependency,
+bare-metal, and tensor/GPU compilation are not claimed. Existing language versions
+and syntax remain intact while the financial boundary is amended. Evidence now binds policy/oracle, dependency,
 toolchain, adapter, input and snapshot provenance; mutation acceptance, toolchain
-release, and financial deployment remain separate. Context Spine schema details are
+release, and financial deployment remain separate. Financial values remain unitless
+`Decimal` plus explicit currency/policy inputs; ledger balance needs a production
+enforcer; transaction outcomes distinguish rollback and commit uncertainty;
+retry/deduplication and persisted replay require explicit identity/version rules.
+Context Spine schema details are
 deferred to the dedicated amendment. Owner baseline acceptance remains pending.
+
+2026-12-03: [PREP-0011](reports/PREP-0011.md) completes Session 2's verification
+and release-boundary amendment. It is superseded as the current handoff by
+PREP-0012, while its assurance decisions remain active.
 
 2026-12-03: [PREP-0010](reports/PREP-0010.md) completes Session 1's foundation
 and product-boundary amendment. It is superseded as the current handoff by
@@ -19,7 +28,7 @@ PREP-0011, while its product scope decisions remain active.
 Spine direction: automatically generated technical facts, a root index with
 per-module detail files, and no fixed 2,000-token limit. It supersedes the broader
 business/session-context proposal in [PREP-0008](reports/PREP-0008.md). These are
-non-normative design records; revision 1.8 has not been owner-accepted and no compiler
+non-normative design records; revision 1.9 has not been owner-accepted and no compiler
 implementation or owner baseline acceptance is asserted.
 
 2026-12-02: documentation preparation only. ADR-010 Session 4 defines semantic
@@ -30,7 +39,7 @@ The report is [PREP-0006](reports/PREP-0006.md); task status is exclusively in
 [task-status.md](task-status.md).
 
 Owner baseline acceptance remains pending in `baseline-acceptance.md`, updated to
-identify revision 1.8 without recording acceptance.
+identify revision 1.9 without recording acceptance.
 There is no Cargo workspace, compiler,
 interpreter, executable conformance suite or measured benchmark. Documentation
 checks do not constitute compiler/runtime validation. No T001 execution follows.
@@ -78,5 +87,5 @@ Revision 1.5 (`PREP-0004`) completed:
   deadlock resolution (`Resource::acquire::<T>(...)` / `Resource::mock::<T>()`), and expanded M14 with
   tasks `T316`–`T319` (19 total V3 tasks).
 
-Next: owner review/acceptance of the Revision 1.8 baseline in
+Next: owner review/acceptance of the Revision 1.9 baseline in
 `.execution/baseline-acceptance.md`, then `T001`.
