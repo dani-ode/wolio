@@ -19,8 +19,7 @@ arithmetic and nominal refinement checks. A host Rust panic is an internal compi
 
 `M05` lowers the same checked semantics into typed SSA-like IR with explicit
 blocks, branches, calls, constructors, tags, arithmetic guards, nominal
-refinement boundary checks, and fuzz-only optional contract checks (plus V2 vectorized
-stream regions and V3 WASI component / Actor supervision regions). The IR
+refinement boundary checks, and fuzz-only optional contract checks (plus V2 structured finite-stream regions and V3 WASI component / Actor supervision regions). The IR
 verifier rejects ill-typed edges and missing terminators. Only the
 verifier may construct the opaque `VerifiedWolioIr` input accepted by codegen. It
 binds immutable IR to the snapshot and completed static checks; transformed IR
@@ -30,8 +29,13 @@ release builds. `run` and
 `wolio-codegen` emits verified textual LLVM IR (`.ll`) and compiles to native
 binaries via the pinned `clang` toolchain (linking with `libwolio_runtime.a`),
 ensuring hermetic reproducibility without Cargo `llvm-sys` FFI build failures.
-LLVM optimization must preserve faults and guards; differential fixtures
-comparing interpreter and native execution are the release gate. Immutable heap
+LLVM/clang is a backend target, not the language semantic authority. Backend target
+capabilities and unsupported features are explicit; no meaning-changing fallback is
+allowed. Every transform must preserve effects, faults, refinement checks, evaluation
+order, and observable behavior. Structural IR validation, differential/equivalence
+fixtures, and semantic-preservation proofs are separate evidence methods. Differential
+fixtures comparing interpreter and native execution are the release gate for the
+selected target. Immutable heap
 values use reference counting initially (with copy-on-write optimization for
 `List`/`Map` in V3 `M12`); no pointer identity is exposed.
 
@@ -93,3 +97,14 @@ production/interpreter/native execution always retains nominal refinement and
 arithmetic checks. Stream callbacks are pure and acyclic; reject effectful calls
 with WOLIO-CONTRACT-001. SIMD/fusion is optional and must preserve source order,
 short-circuiting and first-fault behavior; scalar lowering is the fallback.
+
+
+## 5. Systems and AI extension boundary
+
+The semantic model remains independent of LLVM and MLIR. Structured operations such
+as finite streams retain their source order, effect/fault/refinement obligations,
+and first-fault behavior until lowering accounts for them. Runtime/ABI adapters must
+state ownership, lifetime, release/drop, errors, target capability, and quotas;
+cleanup or quota failures are observable evidence. Current WASI/WIT interop does not
+provide native OS or GPU access. A future tensor/numeric path requires a concrete
+workload, target, representation, conversions, determinism, and acceptance owner.

@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V2.md`
 # Wolio V2 — Finite Streams, Collections, Pure Predicates, and Architecture Policy
 
-**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `1.9` (`[language] version = "2"`).
+**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `2.0` (`[language] version = "2"`).
 **Entry prerequisite:** Complete V1 (`M01`–`M07`) acceptance, or owner decision to advance after `M03`/`M04` trial + V1 Bug-Fix Gate (`M08`).
 
 ## 1. Purpose of V2
@@ -25,7 +25,8 @@ domain architectures without opening the door to AI workarounds:
    canonical-order `Map<K, V>`, and canonical `Set<T>` with unambiguous generic turbofish
    constructor syntax (`List::empty::<T>()`, `Map::empty::<K, V>()`, `Set::empty::<T>()`)
    or declaration-target type inference, resolving Pratt parser `<` comparison ambiguities.
-   Collections are pure, immutable, and content-addressed.
+   Collections are pure and immutable with deterministic value ordering; physical
+   layout and allocator strategy remain implementation details.
 4. **Exact Financial Decimal Arithmetic & Explicit Rounding:** Add 128-bit fixed-scale
    `Decimal` (scale `10^6`, zero IEEE-754 float drift). Standard `*` and `/` operators
    strictly trap on unrepresentable fractional remainders, while explicit financial
@@ -45,11 +46,13 @@ domain architectures without opening the door to AI workarounds:
    agent protocol (`protocol_version: 2`) to create/delete modules and imports while
    statically enforcing module dependency allow/deny rules (`WOLIO-ARCH-001`) so AI
    can never import infrastructure from domain modules.
-8. **Consolidated 14-Crate Toolchain & Pure Rust Codegen:** Implement all V2 compiler
+8. **Consolidated 14-Crate Toolchain & Checked Backend Boundary:** Implement all V2 compiler
    middle-end extensions inside `crates/wolio-semantic` (submodules `resolver`, `types`,
-   `graph`, `contracts`, `effects`, `analyzer`), lower finite streams to verified IR
-   regions in `crates/wolio-ir`, and emit textual LLVM IR (`.ll`) compiled hermetically
-   via pinned `clang` in `crates/wolio-codegen`.
+   `graph`, `contracts`, `effects`, `analyzer`), preserve finite stream semantics in
+   checked IR regions in `crates/wolio-ir`, and use textual LLVM IR (`.ll`) as the
+   current backend representation compiled hermetically via pinned `clang` in
+   `crates/wolio-codegen`. LLVM is not the language semantic authority; MLIR is not
+   a dependency.
 9. **Full Algorithmic Comparative Benchmark Matrix (`T215`):** Execute a full 24-task
    × 10-seed × 4-language (960 runs) comparative evaluation across Wolio V2, Go, Rust,
    and TypeScript, evaluating streams, collections, Decimal, and architecture rules.
@@ -88,6 +91,15 @@ V1.
 - Implementation architecture and crate extensions: [IMPLEMENTATION_SPECIFICATION_V2.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md)
 - Standalone task contracts (`T201`–`T216`): [task-index.md](04-tasks/task-index.md) and [V2-TASKS.md](04-tasks/V2-TASKS.md)
 
+
+## Session 4 systems and AI boundary
+
+[ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+requires the semantic model and checked IR to remain independent of LLVM/MLIR.
+Stream order, effects, faults, refinements, short-circuiting and first-fault
+behavior remain obligations through lowering. Optional fusion/SIMD and scalar
+lowering are implementation strategies only when preservation evidence passes.
+Tensor/GPU semantics are not present in the V2 scalar IR.
 
 ## Session 5 reconciliation
 

@@ -1,7 +1,7 @@
 `.blueprint/03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md`
 # Wolio implementation specification V3 (`M12`–`M15`)
 
-Status: revision 1.5 freeze candidate (aligned with ADR-010). This document is the
+Status: revision 2.0 freeze candidate (aligned with ADR-010). This document is the
 authoritative crate-level implementation specification for Wolio V3
 (`[language] version = "3"`, milestones `M12`–`M15`, tasks `T301`–`T320`). It extends
 [IMPLEMENTATION_SPECIFICATION_V1.md](IMPLEMENTATION_SPECIFICATION_V1.md) and
@@ -24,7 +24,7 @@ source (.wol) + wolio.toml ([language] version = "1" | "2" | "3", [architecture]
   -> wolio-verify (executes V2 BUG-* regressions; Stage 1 Hermetic Schema-Driven Fuzzing from OpenAPI/JSON Schema/Protobuf/WIT; Stage 2 Ephemeral Container Live Sandboxes via Testcontainers/Docker; Adversarial Dual-Agent Property Fuzzer & shrinker seeded with 0x574F4C494F33 emitting WOLIO-FUZZ-001)
   -> wolio-runtime (executes CoW refcounted List<T>/Map<K,V>, std::* ops, redacted Secret<T>, Resource::acquire handles, embedded WASI Component Model runtime sandbox, Process-Isolated Actor scheduler & Erlang-style supervision trees, old(expr) snapshots, and atomic transaction rollback adapters)
   -> wolio-ir (lowers CoW last-use collection ops, fixed-width scalars to i8/i16/i32, std::* intrinsics, WASI Canonical ABI component call regions, Actor spawn/send/ask/supervise regions, old(expr) snapshots, and TransactionRegion rollback blocks to VerifiedWolioIr)
-  -> wolio-codegen (lowers V3 VerifiedWolioIr to verified textual LLVM IR .ll with native i8/i16/i32 mappings, links embedded WASI runtime, Actor runtime, and C ABI via pinned clang)
+  -> wolio-codegen (lowers V3 VerifiedWolioIr to verified textual LLVM IR .ll with native i8/i16/i32 mappings, links embedded WASI runtime, Actor runtime, and the internal runtime ABI via pinned clang; component imports never become arbitrary native library imports)
 ```
 
 Tooling extensions in V3:
@@ -54,7 +54,7 @@ Tooling extensions in V3:
 ## 3. Core V3 representation and runtime ABI invariants
 
 ### 3.1 Copy-on-Write (CoW) reference-counting optimization for `List<T>` and `Map<K, V>` (`T302`)
-- Pure immutable value semantics with in-place mutation when `rc == 1` (`Arc::make_mut` in interpreter; atomic `rc` in C ABI). Zero-leak invariant verified via `live_allocations == 0`.
+- Pure immutable value semantics with CoW/refcounting as an implementation strategy. The strategy must satisfy ownership, lifetime, release/drop and leak evidence; it does not promise a physical layout, hard-real-time latency, or bounded allocation cost.
 
 ### 3.2 Industrial standard library (`std::*`) (`T304`, `T305`, `T307`, `T308`)
 - Pure (`std::string`, `std::collections`, `std::math`, `std::json`), cryptographic (`std::crypto`), and capability-gated I/O (`std::time`, `std::fs`, `std::net`, `std::env`) modules requiring explicit `import std::<module>;` and `dependencies [...]` declarations.
@@ -96,12 +96,23 @@ infer safety from stable field names.
 - WIT `resource` handles enforce Wolio linearity and auto-invoke `[resource-drop]` at scope exit (`WOLIO-WASI-002`).
 
 ### 3.8 Fixed-Width Integer Scalar Types (`UInt8`..`UInt32`, `Int8`..`Int32`) (`T317`, `T319`)
-- Native WIT (`u8`..`u32`, `s8`..`s32`) and LLVM (`i8`, `i16`, `i32`) scalar mapping with checked arithmetic/bitwise ops (`WOLIO-RUNTIME-001`) and explicit non-truncating conversions.
+- WIT (`u8`..`u32`, `s8`..`s32`) and the selected native backend (`i8`, `i16`, `i32`) scalar mapping with checked arithmetic/bitwise ops (`WOLIO-RUNTIME-001`) and explicit non-truncating conversions.
 
 ### 3.9 Process-Isolated Actor Model & Supervision Trees (`WOLIO-ACTOR-001`, `T320`)
 - `actor` declarations maintain isolated private state, bounded FIFO mailboxes, and sequential `receive (curr, msg)` handlers.
 - Typed `spawn`, `send`, `ask`, and `Actor::reply` enforce immutable message payloads and zero `async`/`await` coloring (`WOLIO-ACTOR-001`).
 - `supervise (strategy, max_restarts, window_ms)` provides deterministic fail-stop restart trees (`OneForOne`, `AllForOne`, `RestForOne`) and exports actor protocols to `.wolio/context-spine.json`.
+
+## Semantic/backend and adapter boundary
+
+The V3 semantic model is independent of LLVM and MLIR. Backends accept only
+`VerifiedWolioIr`, declare target capabilities, and reject unsupported targets or
+WIT shapes explicitly. Structural validation, interpreter/native equivalence, and
+semantic-preservation evidence are distinct. WIT/runtime adapters declare ownership,
+lifetime, release/drop, error mapping, quotas, and target capabilities; isolation
+does not prove component business correctness or eliminate all resource risks.
+Tensor/autodiff/GPU semantics are outside the scalar IR and require a future
+workload-specific representation and adapter decision.
 
 ## Session 3 execution-mode and lowering constraints
 

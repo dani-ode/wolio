@@ -1,11 +1,13 @@
 # Wolio V3 — WASI Components, Actors, Standard Library and Industrial Verification
 
-**Status:** planned baseline, revision `1.9`, amended 2026-12-03; owner acceptance pending.
+**Status:** planned baseline, revision `2.0`, amended 2026-12-03; owner acceptance pending.
 **Entry:** Complete V2 plus the V2 defect/performance gate M12.
 
 V1 establishes nominal refinements and optional adversarial contracts; V2 adds
 finite functional streams. V3 adds sandboxed WIT interop and isolated actor
-services without host pointers, shared mutable memory or async/await syntax.
+services without source-level raw pointers, shared mutable memory or async/await
+syntax. WIT isolation is a bounded adapter property, not a universal correctness
+or resource-safety guarantee.
 All V3 assurance and release claims inherit the scoped-obligation, protected
 policy/oracle, trusted-component, evidence-invalidation, and separate deployment
 authority rules of the earlier baselines.
@@ -40,7 +42,11 @@ authority rules of the earlier baselines.
 - Tests use `with schema(...)` or `with sandbox(...)`; handwritten with_mock is
   rejected. Live integration is allowed only inside configured ephemeral sandboxes.
 - Only external capability escalation, breaking external public schema changes,
-  or quota increases require HUMAN_REQUIRED; internal changes stay AUTO.
+  or quota increases require HUMAN_REQUIRED; internal changes stay AUTO. Runtime/ABI
+  and WIT adapters must declare ownership, lifetime, release/drop, error mapping,
+  target capabilities, and quotas. CoW/refcounting is an implementation strategy,
+  not a hard-real-time guarantee; native OS and GPU integration needs a separate
+  target/adapter decision.
 
 ## Authority
 
@@ -69,6 +75,11 @@ lifecycle; T312 adds full property fuzzing. Missing required evidence blocks the
 gate. T309 owns schema-derived hermetic tests and ephemeral live sandboxes;
 T316–T319 own the WASI/WIT component path; T320 owns actor runtime and
 supervision. No owner acceptance or implementation execution is asserted.
+
+The semantic/backend boundary in [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+applies to V3: `VerifiedWolioIr` shape checks, backend equivalence evidence, and
+semantic-preservation evidence are distinct; tensor/GPU semantics are not implied
+by scalar or WIT IR.
 
 Financial transaction and recovery boundaries are defined by
 [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md),

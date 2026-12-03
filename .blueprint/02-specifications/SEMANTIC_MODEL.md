@@ -52,7 +52,7 @@ In accordance with [ADR-009](../01-architecture/decisions/ADR-009-unconventional
 and [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md),
 Wolio eliminates shared-memory concurrency, raw threads, mutexes, and `async`/`await`
 across all versions. Pure operations declaring dependencies remain immutable and
-sequential in V1–V2 (with compiler-vectorized `Stream<T>` pipelines in V2), while
+sequential in V1–V2 (with ordered finite `Stream<T>` pipelines in V2), while
 V3 introduces **Process-Isolated Actors & Supervision Trees** communicating strictly
 through sequential bounded mailboxes and immutable typed messages.
 
@@ -73,3 +73,21 @@ Track typed `sends_to`, `supervises`, `imports_component` and `uses_schema` edge
 alongside ordinary calls/imports. Message cycles are legal; call/import cycles
 remain rejected. Public compatibility includes message/state/refinement/WIT
 schemas. Supervision scheduling is runtime evidence, not static DAG execution.
+
+
+## Semantic and representation boundary
+
+This model is the language semantic authority; it does not inherit meaning from
+LLVM, MLIR, a particular backend, or a runtime allocator. A `Stream<T>` node
+retains its finite source, element type, callback purity/dependencies, effect and
+fault set, source order, and short-circuit behavior until a checked lowering
+accounts for them. Tensor, autodiff, and GPU operations are not represented by
+the current scalar nodes.
+
+Value equality, canonical iteration, hashing, canonical serialization, and the
+determinism explicitly attached to each operation are observable contracts.
+Physical layout, allocator, pointer/address identity, CoW/refcount strategy,
+locality, and alignment are not semantic identity. Adapters and ABI boundaries
+must separately record ownership, lifetime, release/drop, target capability,
+quota, and error mapping. Structural graph/IR validation does not prove
+equivalence or semantic preservation; those are separate evidence methods.

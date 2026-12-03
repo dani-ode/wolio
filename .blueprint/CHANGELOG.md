@@ -6,7 +6,20 @@
 
 ## Unreleased
 
-### Revision 1.9 — 2026-12-03 (Session 3 financial semantics and failure boundaries)
+### Revision 2.0 — 2026-12-03 (Session 4 systems and AI extension boundaries)
+
+- Added ADR-013 and synchronized semantic/backend boundaries: Wolio meaning and
+  checked IR are independent of LLVM/MLIR; unsupported targets fail explicitly;
+  stream effects, faults, refinements, order and observables survive lowering.
+- Separated value equality, canonical iteration/hash/serialization and determinism
+  from physical layout, allocator, CoW/refcounting and locality.
+- Required runtime/ABI/WASI adapters to state ownership, lifetime, release/drop,
+  error mapping, capabilities and quotas; bounded WIT isolation does not prove
+  business correctness or hard-real-time behavior.
+- Kept Float, Tensor, autodiff, GPU backend, MLIR dependency, raw pointer and
+  unsafe source out of V1–V3; defined workload-triggered future evaluation only.
+
+## Revision 1.9 — 2026-12-03 (Session 3 financial semantics and failure boundaries)
 
 - Added ADR-012 and synchronized the financial boundary across Decimal, contracts,
   resource transactions, evidence, persisted replay, and actor recovery.

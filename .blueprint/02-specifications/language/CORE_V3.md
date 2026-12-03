@@ -220,8 +220,9 @@ property clamp_bounds for Clamp(x: NonNegativeInt) {
 
 ## 8. Sandboxed WASI Component Model FFI (WIT)
 
-Wolio replaces host C-glue FFI with the **WebAssembly System Interface (WASI) Component
-Model** governed by **Wasm Interface Types (WIT)**:
+Wolio uses the **WebAssembly System Interface (WASI) Component
+Model** as its current foreign interop boundary, governed by **Wasm Interface Types (WIT)**.
+This boundary is an adapter contract, not a claim that component behavior or all resource risks are safe:
 
 ```wol
 pub wit CsvParser = "vendor:csv/parser@1.1.0" {
@@ -250,11 +251,12 @@ pub wit CsvParser = "vendor:csv/parser@1.1.0" {
 - **Hermetic Linear-Memory Sandbox:**
   - Third-party packages (compiled from Rust, C/C++, Go, etc. to WASI components) run
     inside isolated WebAssembly component instances via the embedded WASI runtime.
-  - Host memory pointers are 100% inaccessible. Out-of-bounds linear-memory accesses or
+  - WIT components cannot receive Wolio host pointers through the defined ABI. Out-of-bounds linear-memory accesses or
     infinite loops inside foreign components trap at the Wasm sandbox boundary or
     exhaust `fuel_limit`/`max_memory_mb` and marshal deterministically into
     `Result::Err(WitError::Trap | WitError::FuelExhausted | WitError::MemoryLimit)` without
-    crashing the host runtime.
+    crashing the host runtime; business correctness and denial-of-service resistance remain
+    separate adapter/policy obligations.
 - **WIT Canonical ABI & Linear Resource Handles (`WOLIO-WASI-002`):**
   - Wolio scalar types, fixed-width integers (`UInt8`..`UInt32`, `Int8`..`Int32`), `String`,
     `Bytes`, `List<T>`, `Option<T>`, `Result<T, E>`, records, and closed enums marshal cleanly
@@ -430,6 +432,16 @@ resource parameters only for these snapshot inspections in fuzz evaluation;
 resource capture by ordinary stream callbacks is still forbidden. T310 owns this
 restricted inspector interface. The transfer signature assumes its domain types
 and schema accessors are declared by its fixture project.
+
+## 12. Semantic and backend boundary
+
+The CORE_V3 semantic model and WIT contracts do not depend on LLVM or MLIR.
+`VerifiedWolioIr` must preserve effects, faults, refinements, evaluation order,
+ownership/lifetime obligations, and observable results before code generation.
+Structural IR validation, interpreter/native differential testing, and any semantic
+preservation proof are separate evidence methods. Unsupported targets or WIT shapes
+fail explicitly; no backend may silently change meaning. The scalar IR does not
+represent tensor, autodiff, or GPU computation.
 
 ## Session 4 verification authority
 

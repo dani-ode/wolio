@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V1.md`
 # Wolio V1 — Freeze Baseline
 
-**Status:** freeze candidate, 2026-12-03. Design revision: `1.9`.
+**Status:** freeze candidate, 2026-12-03. Design revision: `2.0`.
 
 Read [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md) for the complete active-document
 register and [PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md) for how V1
@@ -56,6 +56,12 @@ mutation, release of the Wolio toolchain, and deployment of a banking or fintech
 application are separate decisions. A compiler check or `wolio release` result
 never grants production deployment authorization.
 
+The systems/AI boundary in [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+applies to the native profile: Wolio semantics and `VerifiedWolioIr` are independent
+of LLVM/MLIR, unsupported target capabilities fail explicitly, and structural IR
+validation is not semantic-preservation proof. Runtime/ABI ownership, lifetime,
+release/drop, errors, capabilities, and quotas are explicit adapter obligations.
+
 ## Delivery profiles (V1: M01–M07)
 
 | Profile | Delivery | Work units | Included | Exit evidence |
@@ -95,7 +101,8 @@ transactions, WASI components, actors, and contract fuzzing belong to [BASELINE-
 - Package manager:
   [PACKAGE_MANAGER_SPEC.md](02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md).
 - Financial semantics and failure boundaries inherited across profiles:
-  [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md).
+  [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
+  and [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md).
 - Standalone task contracts (`T001`–`T074`):
   [task-index.md](04-tasks/task-index.md) and [V1-TASKS.md](04-tasks/V1-TASKS.md).
 - Toolchain, architecture edges, and delivery gates:

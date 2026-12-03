@@ -20,7 +20,7 @@ passing tests.
 | `TRIAL` | Three runnable examples using nominal refinements, `init`/`check`/`run`/`test`/`inspect`/`impact`/`verify`, three change cycles | Wrong implementation passes types but fails Adversarial Property Fuzzing / `ensures`; documented limitations and raw pilot runs | `T034` |
 | `AGENT` | Typed AST mutation, raw-text rejection, `AUTO` and `POST_REVIEW` publication, Context Spine generation, Auto-Prune pass, MCTS state rollback, review record, replay, finalization | Breaking public contract or capability escalation without approval, tier bypass, self-review, stale/expired/revoked approval, traversal/symlinks (`WOLIO-SCOPE-001`), crash at publication steps, concurrent user edits (`WOLIO-STALE-001`), failed verify | `T040`–`T044` |
 | `ANALYZER` | Unconfigured literals pass, test/contract/`intent` exclusions, warning-only verification on `005`, Auto-Prune pass on `003` | Suppression bypass (`WOLIO-ANALYZER-001`), swallowed `Err` returning constant `Ok` (`002`), forbidden literal or constant-folded expression (`004`), identical arms or test-literal mirroring warning (`005`) | `T044` |
-| `NATIVE` | `VerifiedWolioIr` boundary, stable C ABI, release arithmetic/refinement guards, interpreter/native differential corpus, backend scope and parity evidence | Unverified/ill-typed IR, bad edges/terminators, matching faults and contract/refinement clauses, unsupported target, or structural IR accepted without transformation/parity evidence | `T050`–`T053` |
+| `NATIVE` | `VerifiedWolioIr` boundary, internal runtime ABI contract, release arithmetic/refinement guards, interpreter/native differential corpus, explicit target capability, and backend scope/parity evidence | Unverified/ill-typed IR, bad edges/terminators, matching faults and contract/refinement clauses, unsupported target, or structural IR accepted without transformation/parity evidence | `T050`–`T053` |
 | `BENCH` | Corpus/prompts/hashes/versions, 10 contract-and-protocol tasks across Wolio, Go, Rust, TS (5 seeds/task = 200 runs), paired bootstrap intervals | Timeouts/failures retained, no selective omission, no unsupported improvement claims (24-task algorithmic matrix evaluated in V2 `T215`) | `T060`–`T063` |
 | `PKG` | Deterministic graph, private Git helper, verified `~/.wolio/cache/`, `--locked --offline` install | Conflicting ranges/cycles, moved tags, altered bytes (`WOLIO-PACKAGE-INTEGRITY-001`), missing offline data, module collision, escaping symlinks/submodules | `T070`–`T071` |
 | `TOOL` | Format idempotence/comment/`sym_` preservation, LSP hover/definition/references/rename, clean Linux install | `fmt --check` changes nothing, stale editor version, unsaved buffer isolation, corrupt archive/checksum | `T072`–`T074` |
@@ -35,7 +35,7 @@ passing tests.
 | `V2-PRED` | V2 (`M10`) | Reusable pure `predicate` declarations callable in nominal refinement `where` clauses, `Stream` filters, and optional `requires`/`ensures`; cycle and operation-call rejection | `T209` |
 | `V2-ARCH` | V2 (`M10`) | `[architecture]` allow/deny module dependency rules; forbidden transitive import fails with `WOLIO-ARCH-001` | `T210` |
 | `V2-AGENT` | V2 (`M10`) | `protocol_version: 2` `create_module`, `delete_module`, `add_import`, `remove_import`, and V2 stream/predicate AST payloads | `T211`–`T212` |
-| `V2-NATIVE` / `V2-BENCH` | V2 (`M11`) | Native LLVM parity on vectorized fused streams/collections/Decimal; formatter/LSP V2 support; 24-task algorithmic benchmark | `T213`–`T216` |
+| `V2-NATIVE` / `V2-BENCH` | V2 (`M11`) | Native backend parity on checked finite streams/collections/Decimal (optional fusion/SIMD only when preservation evidence passes); formatter/LSP V2 support; 24-task algorithmic benchmark | `T213`–`T216` |
 | `V3-REGRESSION` | V3 (`M12`) | All V2 `BUG-*` fixtures pass; copy-on-write `List`/`Map` memory and latency benchmarks | `T301`–`T303` |
 | `V3-STD` / `V3-SECRET` | V3 (`M13`) | `std::string`, `std::collections`, `std::math`, `std::json`, `std::crypto`; `Secret<T>` leak/literal/format rejection & nominal refinement provenance (`WOLIO-SECURITY-001`) | `T304`–`T307` |
 | `V3-IO` / `V3-TX` / `V3-FFI` / `V3-ACTOR` | V3 (`M14`) | `std::time`/`fs`/`net`, Stage 1 Schema Fuzzing (`with schema(...)`) & Stage 2 Ephemeral Container Sandboxes (`with sandbox(...)`), unsandboxed I/O rejected (`WOLIO-EFFECT-002`), manual `with_mock` rejected (`WOLIO-ANALYZER-006`), linear `resource` acquisition & non-aliasing (`WOLIO-RESOURCE-001`), `modifies`/`old(...)`, `transaction` rollback, Sandboxed WASI Component Model FFI (`wit`, `[capabilities.wasi]`, `WOLIO-WASI-001`/`002`, `Wasi::Call`), fixed-width integers (`UInt8`..`Int32`), Process-Isolated Actors & Supervision Trees (`actor`, `spawn`, `send`, `ask`, `supervise` `OneForOne`/`AllForOne`/`RestForOne`, `WOLIO-ACTOR-001`), with policy/oracle/schema/adapter provenance and required-enforcer evidence | `T308`–`T311`, `T316`–`T320` |
@@ -122,3 +122,14 @@ to the named owner and evidence method; no scenario grants deployment authority.
 
 Required stages and status aggregation follow EVIDENCE_MODEL. A warning alone
 cannot reject code; a missing required check cannot be reported as pass.
+
+
+## 4. Systems and AI boundary acceptance
+
+For every native or WASI fixture, acceptance names the target capabilities, adapter
+ownership/lifetime/release rules, quota, error mapping, and input snapshot. A
+structurally valid IR fixture is accepted only as shape evidence; interpreter/native
+differential evidence and any semantic-preservation argument are recorded separately.
+Unsupported targets, WIT shapes, tensor/GPU operations, or meaning-changing fallback
+are rejected explicitly. Physical layout, allocator, CoW/refcount strategy, and
+SIMD choice are not language-level acceptance claims.

@@ -105,15 +105,15 @@ Wolio codifies the **Vibe-Native Zero-Code Inspection Architecture** through **S
 - **MCTS Exploration & Branch Rollbacks:** Agent repair utilizes a Monte Carlo Tree Search (MCTS) exploration tree over semantic AST mutation candidates. Failed mutation branches are rolled back cleanly to prior valid checkpoints without polluting git history or intermediate files.
 - **Mechanical Auto-Prune Pass:** Trivial compiler diagnostics (such as unused dependencies, redundant imports, or dead private bindings—formerly fatal under `WOLIO-ANALYZER-003`) are resolved automatically and deterministically by compiler AST rewrite passes, without rejecting mutation plans or wasting LLM inference cycles.
 
-#### Pillar 4: Structural Termination & Vectorized Streams (Replacing `for..in` Bound/Invariant)
+#### Pillar 4: Structural Termination & Representation-Preserving Streams (Replacing `for..in` Bound/Invariant)
 - **Elimination of Manual Loop Invariants:** Agents are no longer required to formulate explicit loop bounds (`bound expr`) and inductive loop invariants (`invariant expr`) for standard collections.
 - **Functional Stream Combinators:** Iteration is expressed exclusively through composable stream combinators (`map`, `filter`, `fold`, `chunk`, `paginate`, `zip`, `take`, `flatMap`) over finite sequences.
-- **Termination-by-Construction:** Every stream pipeline operating on a finite collection guarantees termination by structural construction. The compiler lowers stream combinators directly to vectorized SIMD loops in LLVM IR with zero recursion hazards.
+- **Termination-by-Construction:** Every stream pipeline operating on a finite collection guarantees termination by structural construction. A backend may fuse or vectorize a checked stream region only when it preserves order, effects, faults, refinements, short-circuiting, and first-fault behavior; scalar lowering remains valid.
 
 #### Pillar 5: Sandboxed WASI Component Model FFI (Replacing Zero-Unsafe C-Glue)
 - **WebAssembly Component Model (WIT):** Foreign library interop is standardized on the WebAssembly System Interface (WASI) Component Model using WebAssembly Interface Types (WIT).
-- **Hermetic Memory Isolation:** External libraries (Rust, C/C++, Go) compile to WASI components and execute within capability-sandboxed linear memory instances. Host address spaces and raw pointers are completely inaccessible.
-- **Zero Raw Pointer Hazards:** Host memory corruption, buffer overflows, and unsafe pointer aliasing from external C libraries are eliminated at the hardware/Wasm sandbox boundary.
+- **Hermetic Memory Isolation:** External libraries (Rust, C/C++, Go) compile to WASI components and execute within capability-sandboxed linear memory instances. The defined WIT boundary does not expose host pointers to components.
+- **Bounded WIT memory and handle checks reduce host-memory exposure; they do not prove component business correctness or eliminate every resource/denial-of-service risk.
 
 #### Pillar 6: Schema-Driven Fuzzing & Ephemeral Integration Sandboxes (Replacing Manual `with_mock`)
 - **Elimination of Hallucinated Mocks:** Agents are strictly forbidden from hand-authoring arbitrary mock objects or synthetic data tables (`with_mock`) inside test blocks.
@@ -171,3 +171,18 @@ To systematically prevent the multi-session "script akal-akalan" breakdown in la
 - **Enterprise-Grade Fault Tolerance:** The combination of WASI component sandboxing, Actor supervision trees, and ephemeral container integration delivers resilient production software.
 - **Roadmap Alignment:** This ADR supersedes the manual contract, micro-approval, and static-only concurrency aspects of [ADR-007](ADR-007-deterministic-identity-and-gated-automation.md), [ADR-008](ADR-008-multi-version-anti-workaround-roadmap.md), and [ADR-009](ADR-009-unconventional-paradigm-unification.md), while preserving their immutable foundations (zero-unsafe, content-addressed determinism, and nominal branding).
 
+
+
+### Session 4 semantic and target boundary
+
+The seven pillars do not make LLVM or MLIR the language semantic authority. The
+shared semantic model and `VerifiedWolioIr` define the checked contract; target
+backends declare capabilities and reject unsupported operations without silently
+changing program meaning. Structural IR validation, differential/equivalence
+testing, and semantic-preservation proof are distinct evidence methods. Value
+semantics and canonical iteration/hash/serialization are distinct from physical
+layout, allocator, CoW/refcounting, and locality. Runtime/ABI/WASI adapters own
+ownership, lifetime, release/drop, errors, quotas, and capability checks. Current
+interop is WASI/WIT only; native OS, GPU, tensor, and autodiff paths need explicit
+workloads, representations, targets, conversions, and owner decisions. MLIR is an
+evaluation option only when a concrete tensor-level workload justifies its cost.

@@ -1,7 +1,7 @@
 `.blueprint/03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md`
 # Wolio implementation specification V1 (`M01`–`M07`)
 
-Status: revision 1.4 freeze candidate. This document is the authoritative
+Status: revision 2.0 freeze candidate. This document is the authoritative
 reference for workspace crate boundaries, dependency direction, and compiler
 pipeline staging for Wolio V1 (`[language] version = "1"`, milestones `M01`–`M07`,
 tasks `T001`–`T074`). For V2 (`M08`–`M11`, `T201`–`T216`) and V3 (`M12`–`M15`,
@@ -66,7 +66,20 @@ Create crates only when their milestone begins (`T001` creates only the `M01` cr
 5. **Single semantic model:** CLI, interpreter, IR lowering, agent protocol,
    formatter, and LSP all consume the same `wolio-semantic` graph.
 
-## 4. Standard Conformance Fixture Header Format
+## 4. Semantic/backend boundary
+
+`wolio-semantic` defines program meaning independently of LLVM, MLIR, and the
+physical runtime representation. `VerifiedWolioIr` is a checked interchange
+boundary; only codegen consumes it, and codegen must not repair or reinterpret
+unsupported operations. Target capability checks fail explicitly. Structural IR
+validity proves shape/type obligations only. Differential/equivalence execution
+and semantic-preservation proofs are separate evidence methods. Transformations
+must preserve effects, faults, refinements, evaluation order, and observables.
+Runtime/ABI adapters own ownership, lifetime, release/drop, error mapping, target
+capabilities, and quotas. Unsupported target capabilities reject before codegen;
+no meaning-changing fallback is permitted.
+
+## 5. Standard Conformance Fixture Header Format
 
 Every test file under `tests/conformance/<family>/*.wol` must declare its execution
 mode and expectations via standard comment directives:
@@ -81,7 +94,7 @@ mode and expectations via standard comment directives:
 The test runner reads these headers to ensure reproducible, hermetic testing across
 all developer and AI coding environments.
 
-## Session 4 verification integration
+## 6. Session 4 verification integration
 
 Use the canonical DIAGNOSTIC_SPEC root_cause payload and EVIDENCE_MODEL gate;
 do not implement a parallel diagnostic/evidence model. `wolio-semantic` owns orphan resolution, analyzer hints and safe

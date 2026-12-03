@@ -13,7 +13,8 @@
 | PREP-0010 foundation and product-boundary amendment | DONE | reports/PREP-0010.md; documentation only; baseline acceptance pending |
 | PREP-0011 verification and release-boundary amendment | DONE | reports/PREP-0011.md; documentation only; baseline acceptance pending |
 | PREP-0012 financial semantics and failure-boundary amendment | DONE | reports/PREP-0012.md; documentation only; baseline acceptance pending |
-| T001 | BLOCKED | owner acceptance of the amended revision 1.9 baseline |
+| PREP-0013 systems/AI extension-boundary amendment | DONE | reports/PREP-0013.md; documentation only; baseline acceptance pending |
+| T001 | BLOCKED | owner acceptance of the amended revision 2.0 baseline |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
 | T004 | PLANNED | T003 |

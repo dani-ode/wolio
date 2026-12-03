@@ -1,7 +1,7 @@
 `.blueprint/DOCUMENT_AUTHORITY.md`
-# Document authority — revision 1.9
+# Document authority — revision 2.0
 
-This register is the entry point for the entire Wolio blueprint. Revision 1.9 is
+This register is the entry point for the entire Wolio blueprint. Revision 2.0 is
 a pre-implementation freeze candidate across the three-generation roadmap
 (`V1 -> V2 -> V3`), not owner acceptance or shipped software.
 
@@ -19,6 +19,7 @@ Those historical sections do not define executable task requirements.
    - This register (`DOCUMENT_AUTHORITY.md`)
    - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
    - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
+   - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
    - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md): Vibe-Native Zero-Code Inspection Architecture (7 pillars, Context Spine, and anti-pathology mechanics).
    - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`, `T001`–`T074`)
    - [BASELINE-V2.md](BASELINE-V2.md): V2 scope (`M08`–`M11`, `T201`–`T216`)
@@ -144,3 +145,24 @@ requires versioned schema/encoding rules. No new keyword, universal money type,
 outbox service, or automatic data migration is introduced. Affected baselines,
 contracts, acceptance, and evidence rules are synchronized below; owner acceptance
 and implementation remain separate.
+
+## 10. Revision 2.0 systems and AI extension amendment (2026-12-03)
+
+[ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+defines the active boundary for future systems and AI work. Wolio semantics and
+the checked IR are independent of LLVM and MLIR; backends accept only checked
+representations, declare target capabilities, and reject unsupported operations
+explicitly without a meaning-changing fallback. Finite streams retain order,
+effects, faults, refinement, and observable behavior until a lowering accounts
+for them. Value-level equality, canonical iteration/hash/serialization, and
+determinism are separated from physical layout and allocator strategy.
+
+Runtime and ABI adapters must state ownership, lifetime, release/drop, error,
+capability, and quota rules; CoW/reference counting are not hard-real-time
+guarantees. Financial numeric restrictions are versioned scope with an explicit
+future extension path, not a permanent ban on other numerics. Current interop is
+WASI/WIT only; native OS and GPU adapters require separate target decisions, and
+raw pointers/`unsafe` source are not introduced. MLIR remains a workload-triggered
+evaluation option, not a dependency. Affected baselines, implementation docs,
+acceptance rules, and task contracts are synchronized; no implementation or
+owner acceptance follows.

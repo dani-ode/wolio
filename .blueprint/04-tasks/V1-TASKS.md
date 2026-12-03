@@ -221,7 +221,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Acceptance families:** `NATIVE` (all); completes M05
 - **Self-contained contract:**
   - Expose `wolio build` CLI command in human and `--json` modes.
-  - Build automated differential test harness (`tests/native`) proving 100% output, fault category, and contract parity between interpreter and release-optimized native builds.
+  - Build automated differential test harness (`tests/native`) recording output, fault category, and contract parity between interpreter and release-optimized native builds for the recorded conformance snapshot.
 
 ---
 
