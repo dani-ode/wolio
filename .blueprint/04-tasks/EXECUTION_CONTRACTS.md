@@ -47,7 +47,10 @@ fix it in one documentation amendment.
   `.execution/reports/BUG-nnnn.md` and must add a permanent failing-then-passing
   regression fixture under `tests/conformance/regressions/BUG-nnnn/`.
 - IDs are never reused or renumbered. ADR-010 amends the existing feature contracts
-  (notably T206 and T316–T319) in place; legacy filenames remain navigation keys. Every behavior has exactly one
+(notably T044, T206, T309, and T316–T320) in place; legacy filenames remain navigation keys.
+T206 is the Functional Stream Combinator contract despite its historical filename;
+T309 is the schema/sandbox contract despite its historical mock filename; T316–T319
+are the WASI/WIT contracts despite their historical foreign/mock filenames. Every behavior has exactly one
   implementing task. When a later task needs an earlier task's analysis, it
   consumes that analysis instead of reimplementing it.
 

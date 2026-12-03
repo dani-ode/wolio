@@ -1,6 +1,6 @@
 # Wolio V3 — WASI Components, Actors, Standard Library and Industrial Verification
 
-**Status:** planned baseline, revision `1.5`, amended 2026-12-02; owner acceptance pending.
+**Status:** planned baseline, revision `1.6`, amended 2026-12-03; owner acceptance pending.
 **Entry:** Complete V2 plus the V2 defect/performance gate M12.
 
 V1 establishes nominal refinements and optional adversarial contracts; V2 adds
@@ -46,7 +46,7 @@ services without host pointers, shared mutable memory or async/await syntax.
 T320 completes M14 and blocks T312. Existing T316–T319 filenames remain stable;
 their contracts now implement WASI instead of the superseded C-glue design.
 
-## Session 4 verification alignment
+## Session 5 reconciliation
 
 The active diagnostic/evidence rules are
 [DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and
@@ -55,4 +55,6 @@ MODULE-002 orphan logic; T044 owns SPINE-001 integrity, root-cause analyzer hint
 safe informational auto-prune and global regression integration. V2 inherits
 these rules. V3 T309 owns authoritative schema adapters and real local sandbox
 lifecycle; T312 adds full property fuzzing. Missing required evidence blocks the
-gate. This targeted alignment does not constitute Session 5 review or acceptance.
+gate. T309 owns schema-derived hermetic tests and ephemeral live sandboxes;
+T316–T319 own the WASI/WIT component path; T320 owns actor runtime and
+supervision. No owner acceptance or implementation execution is asserted.

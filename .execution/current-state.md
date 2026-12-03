@@ -11,8 +11,8 @@ Owner baseline acceptance remains pending. There is no Cargo workspace, compiler
 interpreter, executable conformance suite or measured benchmark. Documentation
 checks do not constitute compiler/runtime validation. No T001 execution follows.
 
-Next preparation: Session 5 final cross-session baseline/task/governance review.
-Owner acceptance must be recorded in baseline-acceptance.md after that review.
+Session 5 reconciliation is recorded in [PREP-0007](reports/PREP-0007.md).
+Owner acceptance must now be recorded in baseline-acceptance.md before T001.
 
 ## Prior preparation snapshot (historical, 2026-11-14)
 
@@ -20,7 +20,7 @@ The record below predates ADR-010 and is retained as preparation history. Its
 keyword counts, C-FFI/loop/mock descriptions and proposed next step are superseded
 by the current language amendment; it is not current execution authority.
 
-2026-11-14: design and preparation only. Revision 1.5 is a freeze candidate.
+2026-12-03: design and preparation only. Revision 1.6 is a freeze candidate.
 No Cargo workspace, compiler, interpreter, executable conformance suite, or
 benchmark result exists yet.
 
@@ -53,5 +53,5 @@ Revision 1.5 (`PREP-0004`) completed:
   deadlock resolution (`Resource::acquire::<T>(...)` / `Resource::mock::<T>()`), and expanded M14 with
   tasks `T316`–`T319` (19 total V3 tasks).
 
-Next: owner review/acceptance of the Revision 1.5 baseline in
+Next: owner review/acceptance of the Revision 1.6 baseline in
 `.execution/baseline-acceptance.md`, then `T001`.

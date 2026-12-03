@@ -17,7 +17,9 @@ Implement the builtin pure standard library modules `std::string` and
 `std::math` under `[language] version = "3"`, requiring explicit
 `import std::string;` / `import std::math;` and `dependencies [...]`
 declarations and guaranteeing identical checked behavior in both the
-interpreter and native LLVM backend.
+interpreter and native LLVM backend. Internal standard-library evolution remains
+`AUTO` inside the declared Macro-Capability envelope; only an external capability
+escalation, breaking public schema, or quota breach can trigger `HUMAN_REQUIRED`.
 
 ## Authority
 - Normative: [CORE_V3.md](../02-specifications/language/CORE_V3.md) (Section 2: Standard library `std::*`), [BASELINE-V3.md](../BASELINE-V3.md)

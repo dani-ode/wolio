@@ -6,6 +6,15 @@
 
 ## Unreleased
 
+### Revision 1.6 — 2026-12-03 (Session 5 reconciliation)
+
+- Reconciled BASELINE-V1/V2/V3, task-index, milestone summaries, and shared
+  execution contracts with ADR-010's Macro-Capability, Context Spine, MCTS
+  rollback, stream, schema-sandbox, WASI/WIT, and actor rules.
+- Marked legacy task filenames as navigation keys and made their active contracts
+  explicit; removed ambiguity around the unallocated T045 reference.
+- Preserved owner baseline acceptance as a separate execution state in `.execution/`.
+
 ### Revision 1.5 — 2026-11-14 (current freeze candidate)
 
 - **Vibe-Native Zero-Inspection Architecture Overhaul (ADR-010):**
@@ -77,4 +86,6 @@
 - Defined schema-owned adapters, provenance, hermetic fuzzing and real local
   container integration lifecycle with strict missing-evidence/cleanup gates.
 - Synchronized affected tasks, protocol and quality rules. Documentation only;
-  Session 5 final governance review and owner acceptance remain pending.
+  At that point, Session 5 governance review and owner acceptance remained pending;
+  the review is now recorded by the Revision 1.6 reconciliation above, while
+  owner acceptance remains an execution-state decision.

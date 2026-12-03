@@ -1,5 +1,8 @@
 # T309: Implement schema-bound unit verification and ephemeral integration sandboxes
 
+> **Active contract:** Schema-driven hermetic testing and ephemeral live sandboxes.
+> The filename is retained as a navigation key; handwritten mocks are rejected.
+
 | Field | Value |
 |---|---|
 | Milestone | `M14` |
