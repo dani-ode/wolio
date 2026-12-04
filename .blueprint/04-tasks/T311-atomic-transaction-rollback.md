@@ -84,7 +84,10 @@ Rejection and failure:
 - [ ] `transaction (x)` where `x` is not a `resource` in `modifies [x]` fails with `WOLIO-RESOURCE-001`, and a non-`Result` body fails with `WOLIO-TYPE-001`
 
 Completion:
-- [ ] Transaction rollback fixtures pass across interpreter and native runtime
+- [ ] Transaction rollback fixtures pass in the interpreter and supporting resource
+      adapter runtime; native LLVM parity for `transaction` regions is deferred to
+      T314's V3-RELEASE/NATIVE gate, which owns CORE_V3 lowering and differential
+      parity after M15 dependencies are complete
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes
 - [ ] Report written in `.execution/reports/T311.md`
 

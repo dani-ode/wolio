@@ -18,7 +18,7 @@ authority rules of the earlier baselines.
 |---|---|---|---|
 | M12 | T301–T303 | V2 defect regressions, CoW collections, language isolation and LSP performance | Zero open P0/P1, memory/CoW and regression results |
 | M13 | T304–T307 | Pure std modules, Secret redaction, refinement validation provenance, crypto | Standard-library conformance and secret/provenance rejection |
-| M14 | T308–T311, T316–T320 | Capability I/O; schema unit tests and ephemeral integration; linear resources and atomic transactions; pinned WASI Component Model/WIT; fixed-width integers; actors and supervision | V3-IO/TX/FFI/DATA/ACTOR fixtures, trap/quota/error isolation, ownership, restart and native parity |
+| M14 | T308–T311, T316–T320 | Capability I/O; schema unit tests and ephemeral integration; linear resources and atomic transactions; pinned WASI Component Model/WIT; fixed-width integers; actors and supervision | V3-IO/TX/FFI/DATA/ACTOR fixtures, trap/quota/error isolation, ownership, restart, and task-local runtime/adapter evidence; full CORE_V3 native parity is gated by T314 in M15 |
 | M15 | T312–T315 | Independent Critic properties and deterministic shrinking; protocol v3; formatter/LSP/backend parity; industrial benchmark/release | Fuzz counterexamples, all V3 families and reproducible release evidence |
 
 ## Language and boundary rules

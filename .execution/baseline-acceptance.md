@@ -9,7 +9,9 @@ supervision (T320), protected policy/oracle provenance, complete evidence input
 binding, and separate source acceptance/toolchain release/deployment decisions,
 plus the Session 3 financial semantics and failure-boundary amendment in ADR-012,
 the Session 4 systems/AI extension boundary in ADR-013, and the Session 5
-schema-versioned Context Spine and compatibility amendment.
+schema-versioned Context Spine and compatibility amendment. Session 6 clarified
+that M14 transaction acceptance is scoped to interpreter/resource-adapter runtime
+evidence, while full CORE_V3 native parity is owned by T314 in M15.
 See the PREP reports for documentation checks. Owner review remains pending; this
 edit does not record a freeze, acceptance decision or implementation evidence.
 

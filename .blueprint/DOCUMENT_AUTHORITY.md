@@ -187,3 +187,13 @@ Affected normative surfaces are `LOCAL_PROTOCOL_V1`, `MUTATION_SCHEMA_V1`,
 implementation/quality rules, and task contracts T023, T040, T043, and T044.
 This is documentation preparation only; owner baseline acceptance and implementation
 remain separate.
+
+## 12. Revision 2.1 Session 6 final audit (2026-12-04)
+
+The final audit found one gate-ordering conflict: M14 transaction runtime/adapter
+behavior cannot require native LLVM transaction parity because T314 owns that
+lowering after the M15 protocol dependencies. T311 now gates interpreter and
+supporting adapter rollback evidence; T314 owns full CORE_V3 native differential
+parity. BASELINE-V3 and IMPLEMENTATION_SPECIFICATION_V3 state the same ownership.
+This clarification does not add a feature, change language meaning, or record
+owner baseline acceptance.

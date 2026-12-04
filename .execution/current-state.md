@@ -1,5 +1,13 @@
 # Current state
 
+2026-12-04: [PREP-0015](reports/PREP-0015.md) completes Session 6's final
+cross-layer audit. Revision 2.1 is ready for owner review and remains unfrozen.
+The audit corrected one gate-ordering conflict: T311 accepts interpreter and
+supporting resource-adapter transaction evidence, while T314 owns full CORE_V3
+native differential parity after M15 dependencies. No semantic feature or task
+status changed; T001 remains `BLOCKED`, and no implementation or validation run
+has started.
+
 2026-12-04: [PREP-0014](reports/PREP-0014.md) completes Session 5's Context Spine and compatibility amendment. The active blueprint is revision 2.1: Context Spine schema version 2 is a generated root index plus deterministic per-module detail files with no fixed token limit; generation identity binds snapshot, schema, and detail hashes, while publication is atomic and partial/mixed/stale output is rejected. Generated context is rebuildable technical output, excluded from its own source hash, and does not assert evidence or business meaning. Language, JSONL protocol, spine schema, runtime ABI, and persisted-data schema are separate compatibility axes with no automatic migration or stable ABI claim. Owner baseline acceptance remains pending; no compiler implementation or task execution has started.
 
 

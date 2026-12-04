@@ -17,6 +17,9 @@
   rebuildable technical navigation, not business metadata or evidence.
 - Kept language, JSONL protocol, spine schema, runtime ABI, and persisted-data schema
   as separate compatibility axes; no automatic data migration or stable ABI promise.
+- Session 6 final audit clarified M14/M15 gate ownership: T311 accepts transaction
+  rollback in the interpreter and supporting adapters; T314 owns full CORE_V3
+  native differential parity after its M15 dependencies.
 
 ## Revision 2.0 — 2026-12-03 (Session 4 systems and AI extension boundaries)
 

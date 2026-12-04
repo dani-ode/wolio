@@ -15,6 +15,7 @@
 | PREP-0012 financial semantics and failure-boundary amendment | DONE | reports/PREP-0012.md; documentation only; baseline acceptance pending |
 | PREP-0013 systems/AI extension-boundary amendment | DONE | reports/PREP-0013.md; documentation only; baseline acceptance pending |
 | PREP-0014 Context Spine technical schema and compatibility amendment | DONE | reports/PREP-0014.md; documentation only; baseline acceptance pending |
+| PREP-0015 final cross-layer audit and baseline review readiness | DONE | reports/PREP-0015.md; documentation only; baseline acceptance pending |
 | T001 | BLOCKED | owner acceptance of the amended revision 2.1 baseline |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
