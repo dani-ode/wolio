@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V1.md`
 # Wolio V1 — Freeze Baseline
 
-**Status:** freeze candidate, 2026-12-03. Design revision: `2.0`.
+**Status:** freeze candidate, 2026-12-04. Design revision: `2.1`.
 
 Read [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md) for the complete active-document
 register and [PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md) for how V1
@@ -161,6 +161,10 @@ versions. An amendment after owner freeze requires an ADR containing old/new
 rules, rationale, compatibility, affected fixtures/tasks, and owner decision.
 
 ## Session 5 reconciliation
+
+## Session 5 Context Spine and compatibility amendment
+
+Context Spine schema version 2 is a generated root index plus deterministic per-module detail files with no fixed token budget. Each generation shares one project snapshot and generation ID; publication is atomic and partial or mixed generations are rejected. Generated context is rebuildable output, excluded from its own source hash, and does not assert that a declaration, contract, or test was executed or passed. Unsupported spine schemas fail explicitly. Language, JSONL protocol, spine schema, runtime ABI, and persisted-data schema remain separate compatibility axes; no stable ABI or automatic data migration is promised.
 
 The active diagnostic/evidence rules are
 [DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and

@@ -65,3 +65,14 @@ decisions. Financial numeric restrictions remain versioned scope; a future numer
 extension needs explicit workload, conversion, determinism, enforcement, and
 compatibility decisions. MLIR is an evaluation option only when a concrete
 tensor-level workload and measured benefit justify it.
+
+## Context Spine publication boundary (Session 5)
+
+Across V1–V3, Context Spine schema version 2 is a generated root index plus
+per-module detail files with no fixed token budget. The complete generation shares
+one source snapshot, schema version, generation ID, and sorted detail hashes. It is
+rebuildable technical output, excluded from its own snapshot hash, and published
+atomically. An unsupported schema, mixed/partial/tampered generation, or stale
+snapshot is rejected explicitly; generated context never replaces the manifest,
+semantic model, policy/oracle, or evidence record. Language, JSONL protocol, spine
+schema, runtime ABI, and persisted-data schema remain separate compatibility axes.

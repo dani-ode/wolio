@@ -359,7 +359,7 @@ pub actor BankAccount(initial: NonNegativeInt) -> AccountState {
       with `ActorError::SupervisorExhausted` and surfaces budget escalation (`HUMAN_REQUIRED`
       when manifest quotas must be adjusted).
 - **Context Spine Export:** All `actor` declarations, `Msg` sum types, `StateType` schemas,
-  and supervision topologies are exported automatically into `.wolio/context-spine.json`.
+  and supervision topologies are exported automatically into the schema-versioned Context Spine root and per-module detail files under `.wolio/context/`.
 
 ## 11. WIT mapping, ownership, and actor lifecycle clarifications
 

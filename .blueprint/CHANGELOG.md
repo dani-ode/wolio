@@ -6,7 +6,19 @@
 
 ## Unreleased
 
-### Revision 2.0 — 2026-12-03 (Session 4 systems and AI extension boundaries)
+### Revision 2.1 — 2026-12-04 (Session 5 Context Spine and compatibility)
+
+- Adopted Context Spine schema version 2: a generated root index plus deterministic
+  per-module detail files with no fixed token budget.
+- Bound each generation to one project snapshot, schema version, generation ID, and
+  sorted detail hashes; excluded `generated_at` from semantic hashes.
+- Required staged atomic publication and explicit rejection of partial, mixed, missing,
+  malformed, tampered, stale, or unsupported generations. Generated context is
+  rebuildable technical navigation, not business metadata or evidence.
+- Kept language, JSONL protocol, spine schema, runtime ABI, and persisted-data schema
+  as separate compatibility axes; no automatic data migration or stable ABI promise.
+
+## Revision 2.0 — 2026-12-03 (Session 4 systems and AI extension boundaries)
 
 - Added ADR-013 and synchronized semantic/backend boundaries: Wolio meaning and
   checked IR are independent of LLVM/MLIR; unsupported targets fail explicitly;

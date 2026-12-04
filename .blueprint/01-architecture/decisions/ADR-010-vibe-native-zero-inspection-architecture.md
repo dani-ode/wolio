@@ -9,8 +9,9 @@
 > runtime, adapters, and evidence model enforce named obligations; they do not
 > establish universal correctness, complete AI understanding, or support for
 > kernel, driver, bare-metal, or tensor/GPU compilation. The earlier Context
-> Spine token-budget and awareness wording is a design aspiration pending the
-> dedicated Context Spine amendment; PREP-0009 is not normative by itself.
+> The Context Spine publication contract is defined by the Session 5 amendment below.
+> PREP-0009 supplied the owner direction; this ADR and the linked protocol/schema are
+> normative after the amendment.
 
 ## Context
 
@@ -57,7 +58,7 @@ Wolio codifies the **Vibe-Native Zero-Code Inspection Architecture** through **S
 │                  │                                   │                   │
 │                  ▼                                   ▼                   │
 │   ┌──────────────────────────────────────────────────────────────────┐   │
-│   │ Context Spine (.wolio/context-spine.json ~2k tokens global sync) │   │
+│   │ Context Spine (generated root index + per-module details) │   │
 │   └──────────────────────────────────────────────────────────────────┘   │
 └────────────────────────────────────┬─────────────────────────────────────┘
                                      │
@@ -134,15 +135,15 @@ To systematically prevent the multi-session "script akal-akalan" breakdown in la
 
 #### 1. Semantic Context Digest (`.wolio/context-spine.json`)
 - **The Context Amnesia Remedy:** In projects with 50,000+ lines of code, AI agents cannot ingest the complete source tree. 
-- **The Context Spine:** The Wolio compiler automatically generates and maintains a compact, deterministic index (`.wolio/context-spine.json`) consuming ≤ 2,000 tokens.
+- **The Context Spine:** The Wolio compiler automatically generates and maintains a deterministic root index (`.wolio/context-spine.json`) plus per-module detail files under `.wolio/context/modules/`. There is no fixed token budget; clients load only the index and details they need.
 - **Spine Contents:**
   - All nominal domain types, refinement constraints, and variant schemas.
   - Complete public operation signatures, effects, and capability requirements.
   - Directed module dependency graph and architecture boundary rules.
   - Actor state-machine message protocols and supervision hierarchies.
 - **Navigation boundary:** An agent in a later session can use generated context to
-  locate relevant declarations without loading every function body. The index does
-  not guarantee complete architectural awareness, correct AI interpretation, or
+  locate relevant declarations without loading every function body. The generated files
+  do not guarantee complete architectural awareness, correct AI interpretation, or
   prevention of every duplicate concept; compiler and evidence gates remain the
   enforcement mechanisms.
 
@@ -160,6 +161,26 @@ To systematically prevent the multi-session "script akal-akalan" breakdown in la
 - **Closed Algebraic Variants & Refinements:** Wolio types are strictly closed nominal sum types and refinement wrappers. It is impossible to manufacture fake variants or bypass state-machine transitions without triggering an immediate compile-time type rejection (`WOLIO-TYPE-001`).
 
 ---
+
+## Session 5 Context Spine and compatibility amendment (2026-12-04)
+
+The owner direction recorded in PREP-0009 is adopted as the active technical
+publication contract. The root index uses Context Spine schema version 2 and references
+deterministically named per-module detail files. Each generation carries one
+`project_snapshot`, `generation_id`, and schema version; `generated_at` is RFC3339 UTC
+metadata excluded from semantic and content hashes. Generation is derived from the shared
+semantic model after successful analysis, staged and validated, and published atomically
+through the existing journal/CAS path. A partial, mixed, missing, malformed, or tampered
+generation is rejected; the last complete generation remains active and is stale for a
+new snapshot. Generated context is rebuildable output, excluded from its own input hash,
+and never replaces source, manifest, policy, or evidence authority. A declaration, test,
+or contract listed in it records existence only, not execution or pass status.
+
+The previous one-file/2,000-token schema is superseded. Consumers that do not support
+schema version 2 reject it explicitly; no silent format migration is defined. This
+amendment changes Context Spine schema/publication behavior only; language version,
+JSONL protocol version, runtime ABI version, and persisted-data schema version remain
+independent compatibility axes.
 
 ## Consequences
 

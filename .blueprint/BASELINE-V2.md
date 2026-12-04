@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V2.md`
 # Wolio V2 — Finite Streams, Collections, Pure Predicates, and Architecture Policy
 
-**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `2.0` (`[language] version = "2"`).
+**Status:** planned post-V1 baseline, 2026-12-04. Design revision: `2.1` (`[language] version = "2"`).
 **Entry prerequisite:** Complete V1 (`M01`–`M07`) acceptance, or owner decision to advance after `M03`/`M04` trial + V1 Bug-Fix Gate (`M08`).
 
 ## 1. Purpose of V2
@@ -102,6 +102,8 @@ lowering are implementation strategies only when preservation evidence passes.
 Tensor/GPU semantics are not present in the V2 scalar IR.
 
 ## Session 5 reconciliation
+
+Context Spine schema version 2 and its atomic root/detail publication contract are inherited from the V1 baseline and `LOCAL_PROTOCOL_V1`/`MUTATION_SCHEMA_V1`; the previous one-file/2,000-token shape is superseded. Compatibility of language, JSONL protocol, spine schema, runtime ABI, and persisted data remains independent.
 
 The active diagnostic/evidence rules are
 [DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and

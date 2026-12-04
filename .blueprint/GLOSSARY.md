@@ -5,8 +5,8 @@
 - **Adversarial Dual-Agent Property Synthesis (V1+):** Verification model (ADR-010) separating the Generator Agent (implementation author) from the Critic Agent (property/adversarial attack author), replacing manual self-referential boolean proofs with Adversarial Property Fuzzing (`wolio verify --fuzz`).
 - **Context Spine (`.wolio/`, V1+):** Compiler-generated technical context from
   nominal/refinement types, public signatures, module dependencies, and actor
-  state-machine protocols. The owner direction uses an index plus per-module
-  details without a fixed token limit. It is a navigation aid; it does not
+  state-machine protocols. Schema version 2 uses a generated root index plus per-module
+  details without a fixed token limit, with one snapshot/generation identity per publication. It is a navigation aid; it does not
   guarantee complete AI understanding or eliminate all context loss.
 - **Declaration identity (`sym_<sha256>`):** Deterministic SHA-256 identifier computed from `("wolio.symbol.v1", package_id, module, kind, name)`, independent of file paths, formatting, or byte offsets.
 - **Functional Stream Combinators (`Stream<T>`, V2):** Composable iteration pipelines (`map`, `filter`, `fold`, `chunk`, `paginate`, `zip`, `take`, `flat_map`) over finite sequences guaranteeing termination-by-construction; lowering must preserve the declared stream semantics (replacing manual `bound`/`invariant` loops).

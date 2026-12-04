@@ -83,7 +83,7 @@ Wolio enforces four non-negotiable architectural directives aligned with [ADR-01
 V1 (M01–M07: Immutable Nominal Core, Context Spine & Autonomous Agent Protocol)
   - Acyclic immutable core, nominal types, exhaustive Result/Option, first-class refinement types
   - Adversarial Dual-Agent Property Synthesis (Generator vs. Critic) replacing manual boolean contracts
-  - Semantic Context Digest (.wolio/context-spine.json ~2,000 tokens) for multi-session global sync
+  - Semantic Context Spine (generated root index plus per-module details, no fixed token limit) for multi-session navigation
   - Zero-tolerance anti-orphan module architecture (Tier 0 rejection for unregistered scripts)
   - Macro-Capability Envelopes in wolio.toml (AUTO internal evolutions; HUMAN_REQUIRED on boundary escalation)
   - MCTS search-tree with branch rollback and mechanical compiler auto-pruning for trivial bloat

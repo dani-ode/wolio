@@ -91,3 +91,15 @@ locality, and alignment are not semantic identity. Adapters and ABI boundaries
 must separately record ownership, lifetime, release/drop, target capability,
 quota, and error mapping. Structural graph/IR validation does not prove
 equivalence or semantic preservation; those are separate evidence methods.
+
+
+## Context Spine derivation (Session 5)
+
+The Context Spine is a deterministic projection of this semantic graph. Schema version 2
+uses a root index plus per-module detail files; it carries the same project snapshot and
+generation identity across the complete set. `generated_at` is non-semantic metadata.
+Generated output is excluded from snapshot inputs and never feeds its own hash. Removing
+and rebuilding the output from the same source/manifest/policy reproduces the same detail
+hashes and generation identity. The projection may be consumed selectively and does not
+replace this model, the manifest, or evidence; declaration and test references do not
+mean that checks executed or passed.

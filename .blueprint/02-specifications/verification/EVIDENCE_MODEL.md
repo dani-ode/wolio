@@ -262,3 +262,14 @@ Reject failing candidates with the original code plus root_cause path; rollback
 staged code, spine and evidence together. Missing evidence blocks publication;
 it does not assert a behavioral failure. Recompute after auto-prune. No repair
 branch publishes or finalizes until the global aggregate passes.
+
+
+## Generated Context Spine evidence boundary (Session 5)
+
+Context Spine generation may be recorded as a technical artifact result with
+`schema_version`, `project_snapshot`, `generation_id`, sorted detail hashes, compiler/tool
+version, and status. It is not an assurance record for a contract, test, policy, or business
+behavior. The existence of a declaration, test, or contract in generated context never
+substitutes for its static, runtime_guard, test, property_fuzz, or integration evidence.
+A changed source, manifest, dependency, policy, toolchain, schema, adapter, or spine schema
+invalidates dependent evidence; a generated file timestamp alone does not.

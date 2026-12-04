@@ -99,7 +99,23 @@ with WOLIO-CONTRACT-001. SIMD/fusion is optional and must preserve source order,
 short-circuiting and first-fault behavior; scalar lowering is the fallback.
 
 
-## 5. Systems and AI extension boundary
+## 5. Compatibility axes and generated context (Session 5)
+
+Language profile version, JSONL protocol/mutation schema version, Context Spine schema
+version, runtime ABI version, and persisted-data schema/encoding version are independent.
+A toolchain upgrade must select the declared language profile and reject unsupported
+constructs; it must not silently reinterpret an older protocol, spine, ABI, or persisted
+record. Runtime/ABI compatibility is target and adapter scoped; no stable ABI promise is
+made by the language baseline. Persisted replay requires an explicit schema/encoding and
+migration or replay rule; automatic data migration is not provided.
+
+The Context Spine schema version 2 is generated from the shared semantic model as a root
+index plus per-module details. The complete set is bound to one source snapshot and
+generation ID, is excluded from its own hash, and is published atomically. A missing,
+malformed, mixed, tampered, stale, or unsupported generation is rejected or marked stale
+according to the protocol; it never becomes successful evidence by existence alone.
+
+## 6. Systems and AI extension boundary
 
 The semantic model remains independent of LLVM and MLIR. Structured operations such
 as finite streams retain their source order, effect/fault/refinement obligations,

@@ -1,6 +1,6 @@
 # Wolio V3 — WASI Components, Actors, Standard Library and Industrial Verification
 
-**Status:** planned baseline, revision `2.0`, amended 2026-12-03; owner acceptance pending.
+**Status:** planned baseline, revision `2.1`, amended 2026-12-04; owner acceptance pending.
 **Entry:** Complete V2 plus the V2 defect/performance gate M12.
 
 V1 establishes nominal refinements and optional adversarial contracts; V2 adds
@@ -64,6 +64,8 @@ T320 completes M14 and blocks T312. Existing T316–T319 filenames remain stable
 their contracts now implement WASI instead of the superseded C-glue design.
 
 ## Session 5 reconciliation
+
+Context Spine schema version 2 and its atomic root/detail publication contract are inherited from the V1 baseline and `LOCAL_PROTOCOL_V1`/`MUTATION_SCHEMA_V1`; the previous one-file/2,000-token shape is superseded. Compatibility of language, JSONL protocol, spine schema, runtime ABI, and persisted data remains independent.
 
 The active diagnostic/evidence rules are
 [DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and

@@ -1,6 +1,6 @@
 `.blueprint/README.md`
 
-# Wolio Blueprint (Revision 2.0)
+# Wolio Blueprint (Revision 2.1)
 
 This directory is the authoritative engineering specification for **Wolio**, an
 industrial contract-first programming language and AI software construction

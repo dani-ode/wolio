@@ -1,7 +1,7 @@
 `.blueprint/MAP.md`
-# Blueprint map (Revision 2.0 — V1, V2, and V3)
+# Blueprint map (Revision 2.1 — V1, V2, and V3)
 
-Revision 2.0 freeze candidate; zero conflicting historical documents remain.
+Revision 2.1 freeze candidate; zero conflicting historical documents remain.
 
 ## 1. Master baselines and authority
 

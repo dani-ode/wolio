@@ -1,7 +1,7 @@
 `.blueprint/03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md`
 # Wolio implementation specification V1 (`M01`–`M07`)
 
-Status: revision 2.0 freeze candidate. This document is the authoritative
+Status: revision 2.1 freeze candidate. This document is the authoritative
 reference for workspace crate boundaries, dependency direction, and compiler
 pipeline staging for Wolio V1 (`[language] version = "1"`, milestones `M01`–`M07`,
 tasks `T001`–`T074`). For V2 (`M08`–`M11`, `T201`–`T216`) and V3 (`M12`–`M15`,
@@ -24,7 +24,7 @@ source (.wol)
 ```
 
 Tooling consumers of the shared semantic model:
-- `wolio-agent`: local JSONL transport, canonical Wolio code snippet parser & typed AST diffs, Macro-Capability/tier approvals, Context Spine generation, Auto-Prune pass, MCTS state rollback, CAS/journal recovery.
+- `wolio-agent`: local JSONL transport, canonical Wolio code snippet parser & typed AST diffs, Macro-Capability/tier approvals, schema-versioned Context Spine root/detail generation, Auto-Prune pass, MCTS state rollback, CAS/journal recovery.
 - `wolio-package`: Git tag/commit resolution, `wolio.lock`, SHA-256 cache (`~/.wolio/cache/`), `--locked --offline`.
 - `wolio-format`: canonical 4-space LF comment-preserving formatter verifying `sym_` ID preservation.
 - `wolio-lsp`: stdio JSON-RPC server with in-memory unsaved-buffer overlay and version-checked rename.
@@ -46,7 +46,7 @@ Create crates only when their milestone begins (`T001` creates only the `M01` cr
 | `crates/wolio-semantic` | `M02` (`T020`–`T023`, `T030`–`T031`, `T044`) | Unified compiler middle-end: `resolver` (`T020`, anti-orphan `WOLIO-MODULE-001`), `types` (`T021`–`T022`, First-Class Nominal Refinement Types `PositiveInt`/`NonNegativeInt`/`NonEmptyString`/`SanitizedString` & `where` bounds), `graph` (`T023`), `contracts` (`T030`), `effects` (`T031`), and `analyzer` (`T044`) | `wolio-parser`, `wolio-ast`, `wolio-diagnostics` |
 | `crates/wolio-runtime` | `M02` (`T024`) | Interpreter evaluator, checked arithmetic, nominal refinement smart constructors (`try_from`), optional contract evaluators (`T030`), native C ABI (`T052`) | `wolio-ast`, `wolio-semantic`, `wolio-diagnostics` (NEVER `wolio-codegen` or LLVM) |
 | `crates/wolio-verify` | `M03` (`T032`) | Test discovery/runner, obligation evidence binding, `verify` gates, Adversarial Dual-Agent Property Fuzzing (`wolio verify --fuzz`, Critic property & boundary fuzzing) | `wolio-semantic`, `wolio-runtime`, `wolio-diagnostics` |
-| `crates/wolio-agent` | `M04` (`T040`–`T044`) | Local JSONL server, canonical code parsing, `MUTATION_SCHEMA` validation, Context Spine generation, Auto-Prune pass, MCTS state rollback, AST diffs, scope/approvals, CAS journal | `wolio-parser`, `wolio-semantic`, `wolio-verify`, `wolio-diagnostics` |
+| `crates/wolio-agent` | `M04` (`T040`–`T044`) | Local JSONL server, canonical code parsing, `MUTATION_SCHEMA` validation, schema-versioned Context Spine root/detail generation, Auto-Prune pass, MCTS state rollback, AST diffs, scope/approvals, CAS journal | `wolio-parser`, `wolio-semantic`, `wolio-verify`, `wolio-diagnostics` |
 | `crates/wolio-ir` | `M05` (`T050`) | Typed SSA-like IR lowering and structural verifier producing opaque `VerifiedWolioIr` | `wolio-semantic`, `wolio-diagnostics` (NEVER LLVM) |
 | `crates/wolio-codegen` | `M05` (`T051`) | Emits verified textual LLVM IR (`.ll`) from `VerifiedWolioIr` and invokes pinned `clang` toolchain with runtime linking (pure Rust, zero `llvm-sys` FFI build risk) | `wolio-ir`, `wolio-runtime`, `wolio-diagnostics` |
 | `crates/wolio-package` | `M07` (`T070`–`T071`) | Git SemVer resolver, `wolio.lock`, SHA-256 content-addressed `~/.wolio/cache/`, offline install | `wolio-semantic`, `wolio-diagnostics` |

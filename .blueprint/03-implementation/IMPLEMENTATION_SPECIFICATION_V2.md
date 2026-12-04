@@ -1,7 +1,7 @@
 `.blueprint/03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md`
 # Wolio implementation specification V2 (`M08`–`M11`)
 
-Status: revision 2.0 freeze candidate (aligned with ADR-010). This document is the
+Status: revision 2.1 freeze candidate (aligned with ADR-010). This document is the
 authoritative crate-level implementation specification for Wolio V2
 (`[language] version = "2"`, milestones `M08`–`M11`, tasks `T201`–`T216`). It extends
 [IMPLEMENTATION_SPECIFICATION_V1.md](IMPLEMENTATION_SPECIFICATION_V1.md) without

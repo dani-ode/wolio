@@ -1,7 +1,7 @@
 `.blueprint/DOCUMENT_AUTHORITY.md`
-# Document authority — revision 2.0
+# Document authority — revision 2.1
 
-This register is the entry point for the entire Wolio blueprint. Revision 2.0 is
+This register is the entry point for the entire Wolio blueprint. Revision 2.1 is
 a pre-implementation freeze candidate across the three-generation roadmap
 (`V1 -> V2 -> V3`), not owner acceptance or shipped software.
 
@@ -112,8 +112,8 @@ enforcer, method, and evidence result; userspace services above an operating
 system are a future direction; kernel, driver, and bare-metal support are not
 claimed; and AI applications are distinct from future tensor/GPU compilation.
 This amendment does not change language, protocol, runtime, ABI, or task
-semantics. Context Spine schema and publication details remain for the dedicated
-Context Spine amendment.
+semantics. At revision 1.7, Context Spine schema and publication details remained
+deferred; they are now defined by the revision 2.1 amendment below.
 
 ## 8. Revision 1.8 verification and release amendment (2026-12-03)
 
@@ -166,3 +166,24 @@ raw pointers/`unsafe` source are not introduced. MLIR remains a workload-trigger
 evaluation option, not a dependency. Affected baselines, implementation docs,
 acceptance rules, and task contracts are synchronized; no implementation or
 owner acceptance follows.
+
+## 11. Revision 2.1 Context Spine and compatibility amendment (2026-12-04)
+
+ADR-010's Session 5 amendment and the synchronized protocol/schema rules adopt
+PREP-0009's technical direction. Context Spine schema version 2 is a generated root
+index plus deterministic per-module detail files with no fixed token budget. Generations
+are identified by the source snapshot, schema version, and sorted detail hashes;
+`generated_at` is non-semantic UTC metadata. Publication is staged and atomic, and
+partial, mixed, missing, malformed, tampered, or stale generations never count as a
+current pass. Generated context is rebuildable output, excluded from its own snapshot
+hash, and is neither business metadata nor an authoritative compiler/evidence input.
+The prior one-file/2,000-token shape is superseded and unsupported consumers must
+reject schema version 2 explicitly. Language, protocol, spine schema, runtime ABI, and
+persisted-data schema are separate compatibility scopes; no stable ABI or automatic
+persisted-data migration is introduced.
+
+Affected normative surfaces are `LOCAL_PROTOCOL_V1`, `MUTATION_SCHEMA_V1`,
+`INTERFACE_CONTRACTS`, `SEMANTIC_MODEL`, `EXTENSION_BOUNDARIES`, `EVIDENCE_MODEL`, V1–V3 baselines,
+implementation/quality rules, and task contracts T023, T040, T043, and T044.
+This is documentation preparation only; owner baseline acceptance and implementation
+remain separate.
