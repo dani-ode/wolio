@@ -19,6 +19,12 @@
 | PREP-0016 Session 1 audit and completeness inventory | DONE | reports/PREP-0016.md; non-normative design preparation; baseline acceptance pending |
 | PREP-0017 Session 2 layer ownership and architecture options | DONE | reports/PREP-0017.md; non-normative design preparation; crate-scope conflict recorded; baseline acceptance pending |
 | PREP-0018 Session 3 requirement, decision, and applicability model | DONE | reports/PREP-0018.md; non-normative design preparation; baseline acceptance pending |
+| PREP-0019 Session 4 third-party Assurance Contract integration | DONE | reports/PREP-0019.md; non-normative design preparation; baseline acceptance pending |
+| PREP-0020 Session 5 diagnostics, CLI and AI responses | DONE | reports/PREP-0020.md; non-normative design preparation; staging/crate conflicts recorded; baseline acceptance pending |
+| PREP-0021 Session 6 autonomy, policy trust and execution safety | DONE | reports/PREP-0021.md; non-normative design preparation; controller/sandbox prerequisites proposed; baseline acceptance pending |
+| PREP-0022 Session 7 evidence binding, production enforcers and separate gates | DONE | reports/PREP-0022.md; non-normative design preparation; invalidation/reuse and Session 8 handoff; baseline acceptance pending |
+| PREP-0023 Session 8 banking/payment/crypto vertical slice | DONE | reports/PREP-0023.md; non-normative vertical-slice validation; concurrency, recovery, crypto boundaries and Session 9 handoff; baseline acceptance pending |
+| PREP-0024 Session 9 generalization, expressivity and future target boundaries | DONE | reports/PREP-0024.md; non-normative design preparation; marketplace/microservice/AI, extension gaps and Session 10 handoff; baseline acceptance pending |
 | T001 | BLOCKED | owner acceptance of the amended revision 2.1 baseline |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
