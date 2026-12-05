@@ -54,7 +54,7 @@ domain architectures without opening the door to AI workarounds:
    `crates/wolio-codegen`. LLVM is not the language semantic authority; MLIR is not
    a dependency.
 9. **Full Algorithmic Comparative Benchmark Matrix (`T215`):** Execute a full 24-task
-   × 10-seed × 4-language (960 runs) comparative evaluation across Wolio V2, Go, Rust,
+   × 10-seed × 5-arm (1,200 runs) comparative evaluation across Wolio V2 core, Wolio V2 domain-contract, Go, Rust,
    and TypeScript, evaluating streams, collections, Decimal, and architecture rules.
 
 ## 2. Non-collision guarantees with V1 and V3
@@ -74,7 +74,7 @@ domain architectures without opening the door to AI workarounds:
 | `M08` — V1 Bug-Fix & Regression Gate | `T201`–`T203` | Resolve all open V1 compiler/protocol/codegen defects; convert M06 benchmark failure patterns into regression tests; bump language gate for V2 | Zero open V1 P0/P1 bugs; all `BUG-*` fixtures pass in interpreter and native builds |
 | `M09` — Finite Streams, Collections, Bitwise & Decimal | `T204`–`T208` | Parse pure lambdas and stream combinators; implement finite iteration, List/NonEmptyList/Map/Set, checked scalars and formatting | V2-STREAM and V2-DATA conformance, empty/short-circuit/cardinality faults |
 | `M10` — Pure Predicates, Architecture Policy & Agent Protocol v2 | `T209`–`T212` | Implement `predicate` declarations and calls inside contracts, `[architecture]` module allow/deny rules (`WOLIO-ARCH-001`), and `protocol_version: 2` (`create_module`, `add_import`, canonical code snippet strings / stream/lambda/predicate AST payloads, purity checks) | Predicate cycle/purity rejection, architecture layer rejection, multi-module agent mutation fixtures |
-| `M11` — V2 Native Parity, Tooling & Algorithmic Benchmark | `T213`–`T216` | Lower finite streams, collections, bitwise ops, and `Decimal` to `VerifiedWolioIr` and textual LLVM IR (`.ll`); update `wolio fmt` and `wolio lsp` for V2; run 24-task algorithmic/collection benchmark (`W04`, `W07`, `W08`, 960 runs) | Interpreter/native differential parity on all V2 fixtures; published 960-run V2 comparative benchmark report |
+| `M11` — V2 Native Parity, Tooling & Algorithmic Benchmark | `T213`–`T216` | Lower finite streams, collections, bitwise ops, and `Decimal` to `VerifiedWolioIr` and textual LLVM IR (`.ll`); update `wolio fmt` and `wolio lsp` for V2; run 24-task algorithmic/collection/policy benchmark (`W04`, `W07`, `W08`, 1,200 runs) | Interpreter/native differential parity on all V2 fixtures; published 1,200-run V2 comparative benchmark report |
 
 ## 4. Normative V2 documents
 

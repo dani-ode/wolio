@@ -230,3 +230,16 @@ assurance schemas. Source language safety rules, Context Spine schema 2 and
 runtime/persisted-data/target boundaries remain. No prior PREP/changelog is erased.
 There is no freeze/implementation authorization; sessions 11–12 still audit task
 completeness, benchmark design and adversarial readiness before owner review.
+
+## 14. Revision 3.0 Session 11 delivery and evaluation amendment
+
+ADR-014 C11-01/02 reconciles benchmark counts, five fair comparison arms, task
+handoffs and stage-specific runtime prerequisites. DELIVERY_PLAN delegates dataset,
+run and measurement design to
+[BENCHMARK_PLAN](06-project-management/BENCHMARK_PLAN.md); individual tasks retain
+scope/dependency ownership, ACCEPTANCE_MATRIX retains fixture-family ownership.
+The task-index DAG is a derived navigation view, not another dependency authority.
+Historical four-arm designs remain history; no language, protocol, evidence,
+Context Spine, ABI, persisted-data or target schema changes. Session 11 is
+documentation preparation; Session 12 adversarial readiness audit and owner
+acceptance remain pending, with live task states unchanged.

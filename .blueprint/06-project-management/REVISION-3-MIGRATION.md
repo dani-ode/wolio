@@ -38,7 +38,7 @@ is a new, currently unimplemented task and is not an execution status.
 
 | Existing IDs | Disposition | Candidate change / lineage |
 |---|---|---|
-| T001–T004 | Retained | Frontend and CLI semantics unchanged. New assurance input is not required for ordinary language checks. |
+| T001–T004 | T001 revised in place; T002–T004 retained | T001 candidate prerequisite names revision-3.0 owner acceptance; no acceptance is recorded. Frontend/CLI semantics unchanged; assurance input is not required for ordinary language checks. |
 | T020–T023 | Retained, T023 revised in place | Shared graph gains typed requirement/decision/root edges only when the candidate input consumer is selected; `sym_` identity meaning remains unchanged. |
 | T024 | Revised in place | T025 pre-effect admission is a dependency; M02 still supports only the declared console boundary. |
 | T025 | Proposed addition | runtime host-admission service: bounded host admission for generated `run`/test command scope; no V3 runtime dependency. |
@@ -50,17 +50,19 @@ is a new, currently unimplemented task and is not an execution status.
 | T046–T047 | Proposed additions | Protected authority/adoption controller and business-dialogue transport; no T045 is allocated. |
 | T050, T053 | Revised in place | Checked IR/build/parity consume host admission and evidence bindings; no new language/backend semantic scope. |
 | T051–T052 | Retained | Textual LLVM/runtime ABI scope remains; host admission is inherited, no unsupported-target fallback. |
-| T060–T063 | Revised in place | Benchmark workflow measures requirement loss, repair safety, evidence completeness and negative findings in Session 11; existing corpus lineage remains. |
+| T060–T063 | Revised in place | C11-01/02: workflow-v1-r3 has ten tasks, five seeds and five equivalent-information arms (250 runs). Corpus/harness/run/analysis owners retained; T063 Blocks mirror includes T201. |
 | T070–T071 | Revised in place | Preserve `contract_hash`; add explicit assurance attachment/lock migration and old-consumer rejection. |
 | T072–T073 | Retained | Formatter/LSP retain behavior. |
 | T074 | Revised in place | Consume current schema-2 release tuple and protected review state; release remains separate from application deployment. |
-| T201–T204, T206–T207, T209, T212–T216 | Retained | V2 language, finite streams, Decimal and native/benchmark gates remain at their milestones. |
+| T201–T203, T206–T207, T209, T212–T214, T216 | Retained | V2 language, finite streams, Decimal and native gates remain at their milestones. |
+| T204, T215 | Revised in place | T204 direct Blocks mirror corrected only; T215 retains 24-task/ten-seed strata and adopts five-arm algorithm-v2-r3 (1,200 runs), pure-policy/Git variants and T061 harness reuse. No dependency moves. |
 | T205, T208, T210 | Revised in place | Documentation-only stream ownership and unified semantic submodule corrections, no semantic or dependency change. |
 | T211 | Revised in place | Enable language-2 typed bodies under profile4 in addition to unchanged legacy protocol2. |
 | T301–T303 | Retained | V3 bug-fix, CoW and profiling gate remains before V3 features. |
 | T304–T307 | Revised in place | Unified `wolio-semantic` ownership; crypto remains a library boundary and does not claim chain consensus/custody. |
 | T308–T311 | Revised in place | Unified semantic paths; named adapter/enforcer and evidence tuple are required. T311 interpreter/adapter scope remains separate from T314. |
-| T312, T314–T315 | Retained | Fuzz, parity, benchmark and release ownership remains. |
+| T312, T314 | Retained | Fuzz and full native parity ownership remains. |
+| T315 | Revised in place | C11-01/02: industrial-v3-r3 retains 30-task/ten-seed strata, five arms (1,500 runs), real adapter/oracle/runtime prerequisites and T061 harness reuse; W01–W16 coverage and negotiated profile4 release checks explicit. |
 | T313 | Revised in place | Enable language-3 typed bodies under profile4 alongside legacy protocol3. |
 | T316–T319 | Retained | WASI/WIT ownership remains; unsupported target/import fails explicitly. |
 | T320 | Revised in place | Actor schedule/restart evidence consumes host admission and schema-2 bindings; no service lifetime or exactly-once extension. |
@@ -159,3 +161,33 @@ records actual checks. `.execution/task-status.md` and baseline-acceptance are
 unchanged predecessor execution records: no new row, readiness, acceptance or
 old dependency mirror is silently promoted to a revision-3 execution decision.
 Session 11 must retain that separation while auditing the candidate.
+
+## Session 11 delivery/evaluation migration addendum
+
+ADR-014 C11-01/02 amends delivery details, not any source-language/protocol/input/
+evidence/Spine/ABI/persisted-data/target schema. Task IDs, Depends-on edges and
+milestones are unchanged. Corpus versions replace prior experiment designs; past
+PREP/changelog counts remain historical, with no fabricated past run migration.
+
+| Changed source set | C11 disposition / sole purpose |
+|---|---|
+| [BENCHMARK_PLAN.md](BENCHMARK_PLAN.md) | New delegated normative experiment owner: datasets, five arms, information parity, held-out provenance, run/scoring metrics and prerequisites |
+| ADR-014, DOCUMENT_AUTHORITY, DELIVERY_PLAN | Coordinate supersession/delegation; baseline acceptance remains owner-controlled |
+| BASELINE-V1, BASELINE-V2, PROJECT_COVERAGE, V1-TASKS | Current count/scope mirrors; V1 historical 200-run paragraph retained and labeled superseded |
+| EXECUTION_CONTRACTS, [TASK_TEMPLATE](../04-tasks/TASK_TEMPLATE.md), task-index | Self-contained handoff substance, evidence/check separation, immediate DAG mirror; no new crate/task or readiness |
+| T001, T025, T034, T035, T036, T046, T047 | Acceptance identity, producer/consumer handoffs, diagnostics/limits and stage boundaries; T034 pilot unchanged, stale T060 24-task pointer corrected |
+| T060, T061, T062, T063, T215, T315 | Corpus/harness/run/analysis and stage-specific dataset ownership corrected in place; old incompatible counts superseded |
+| T074, T204, T205 | Immediate Blocks mirrors corrected; no Depends-on edge or implementation scope change |
+| [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) | BENCH current count and A11-01–12 fixture ownership/limitations |
+
+All earlier changed-authority inventory entries remain in force. BASELINE-V3 and
+implementation specs require no Session-11 edit: existing task/runtime ownership
+and DAG are retained. RELEASE_CRITERIA already distinguishes negative performance
+from missing required evidence and G4 from G5; BENCHMARK_PLAN applies that rule.
+Execution preparation adds PREP-0026, its resolved documentation-conflict record,
+current-state and preparation-only status rows (including the missing PREP-0025
+history row). All 68 Tnnn status states and baseline-acceptance bytes are unchanged;
+only T001's dependency note now names the revision-3.0 candidate and explicitly
+retains the pending revision-2.1 acceptance record. Five candidate additions still
+have no live status row and are never inferred READY.
+Session 12 still audits adversarial readiness; no freeze or implementation follows.

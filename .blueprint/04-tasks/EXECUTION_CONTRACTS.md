@@ -129,3 +129,29 @@ cannot self-approve policy/oracle or replace trusted harnesses. Common Cargo gat
 validate toolchain implementation only; no such check is production adapter or
 application deployment evidence. Every generated invocation needs T025 admission;
 missing host/runtime/service remains blocked/not_run and cleanup failure is not pass.
+
+## Session 11 task handoff and evaluation rules
+
+Read each task's cited authority for its semantic details, never infer new semantics
+from a benchmark. Self-contained contracts must identify the implementing owner,
+scope and excluded owner, bounded crate/service dependencies, diagnostic/response
+(or explicitly no new code), compatible consumer/version, evidence output,
+positive/negative acceptance, limitations and external readiness prerequisites.
+An out-of-scope list is a limitation, not a missing implementation. A later task
+extends/consumes the earlier service; repeated integration fixtures do not assign
+two implementation owners. Combined headings are allowed; exact heading spelling
+is not a completeness test. The task template records these fields for future work.
+
+Common fmt/clippy/test gates check Rust implementation. Documentation links/DAG
+checks check documentation. Neither supplies Wolio conformance execution, production
+adapter evidence, business oracle, benchmark result or deployment authority. For
+non-Rust corpus/report edits run relevant data/document checks; Rust runner changes
+still run common gates. Record which checks actually ran and their limitations.
+
+BENCHMARK_PLAN owns paired datasets/arms/budgets, provenance and held-out protocol.
+T060 corpus → T061 harness → T062 raw runs → T063 analysis remains M06; T215/T315
+consume that harness with their own datasets after their runtime dependencies.
+Missing model/tools/host/service/oracle remains blocked/not_run; passing a negative
+denial fixture is not evidence for an absent positive integration. No routine
+internal generated-code review is introduced; business adoption, POST_REVIEW
+disposition, dataset labeling and technical implementation checks remain distinct.

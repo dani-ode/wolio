@@ -71,7 +71,7 @@ release/drop, errors, capabilities, and quotas are explicit adapter obligations.
 | Trial | M03 | T030–T036 | nominal refinements and optional fuzz clauses, static error/effect/dependency sets, `test`/`verify`, `inspect`/`impact`, pilot benchmark | contract failures, three change cycles, raw pilot results |
 | Agent | M04 | T040–T044, T046/T047 | local JSONL protocol, typed plans, Macro-Capability envelopes, Context Spine, orphan rejection, MCTS rollback, Mechanical Auto-Prune, global regression, `WOLIO-ANALYZER-001`..`005` | stale/rejected/accepted mutation, spine/orphan, root-cause, auto-prune, and global-regression fixtures |
 | Native | M05 | T050–T053 | typed IR, `VerifiedWolioIr` verifier, textual LLVM lowering, bounded internal runtime ABI, interpreter/native parity | interpreter/native differential corpus |
-| Evaluation | M06 | T060–T063 | 10-task contract-first benchmark across Wolio, Go, Rust, TypeScript (200 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
+| Evaluation | M06 | T060–T063 | 10-task workflow benchmark across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript (250 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
 | Toolchain | M07 | T070–T074 | Git packages, SHA-256 cache/offline lock, canonical formatter, LSP, Linux x86_64 archive | offline locked build, format idempotence, editor diagnostics |
 
 `M03` is a legitimate standalone trial checkpoint. `M04` and `M05` independently
@@ -119,6 +119,9 @@ optional clauses, finite streams, WASI/WIT, actors, schema-bound test environmen
 Old loops, C-glue FFI and manual mocks are not executable roadmap requirements.
 Canonical reservation/diagnostic tables and individual amended tasks control
 these details. No baseline acceptance or implementation is asserted.
+
+Historical benchmark counts below are also superseded by ADR-014 C11-01 and
+[BENCHMARK_PLAN](06-project-management/BENCHMARK_PLAN.md); retain them as history.
 
 
 Revision 1.5 incorporates critical architecture and vibe-coding optimizations

@@ -51,3 +51,15 @@ under the real supported host/service. Documentation checks do not execute them.
 Dependencies: T031. External prerequisite: accepted candidate baseline and the
 operator-provisioned trust/host controls relevant to scope. Report unrun checks
 honestly; no automatic commit or push.
+
+## Session 11 implementation handoff
+
+Shared closed input DTO/codec uses diagnostics only; semantic keeps its existing
+parser/AST/diagnostics dependencies and receives bytes through CLI. Input is exact
+schema-1 policy/descriptor/closure bytes plus protected provisioned anchor/events;
+output is validated canonical data/digests for T036, never adoption or assessment
+as trusted input. Apply ASSURANCE_INPUTS limits (16 MiB closure, rule depth 32,
+4,096 templates, 128 attachments) and its separate policy/string limits exactly.
+Hash/duplicate/path/size/unsupported-feature fixtures are A10-03/A11-05. Keep
+legacy language-only absence distinct from missing required anchored policy;
+no future Git resolver or T046 endpoint is needed to validate provisioned inputs.

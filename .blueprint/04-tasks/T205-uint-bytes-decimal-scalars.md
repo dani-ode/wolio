@@ -6,7 +6,7 @@
 | Milestone | `M09` |
 | Priority | `P0` |
 | Depends on | T204 |
-| Blocks | T206, T207, T208 |
+| Blocks | T206 |
 | Acceptance families | V2-DATA (scalar types, exact Decimal math, and bitwise operations) |
 | Bounded areas | `crates/wolio-semantic` (submodules `resolver`, `types`), `crates/wolio-runtime` |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -99,6 +99,6 @@ cargo test --workspace
 Evidence: `.execution/reports/T205.md` with `V2-DATA` scalar and `Decimal` boundary fixtures.
 
 ## Dependencies and open items
-- Depends on: T204; blocks: T206, T207, T208.
+- Depends on: T204; blocks: T206.
 - Open: none.
 

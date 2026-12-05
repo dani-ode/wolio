@@ -14,7 +14,7 @@ and V3 (`M12`–`M15`).
 | `M03` — Trial | `T030` nominal refinement boundaries & optional `requires`/`ensures` via Adversarial Property Fuzzing; `T031` errors/effects/dependencies; `T035` local assurance input; `T036` required-set evaluator; `T032` `test`/`verify` runner & Critic property fuzzing; `T033` compatibility/`impact`; `T034` trial examples & pilot | All contract/refinement conformance cases; success/error/boundary tests; raw 6-task pilot; three sequential change cycles |
 | `M04` — Agent | `T040` envelopes/query/replay/spine; `T041` plans/diffs; `T046` protected authority controller; `T042` scope/macro-capability tiers; `T043` transactional `apply`/journal; `T047` business dialogue; `T044` MCTS repair/`finalize`/analyzer/auto-prune | Complete `LOCAL_PROTOCOL_V1` and `ANALYZER` acceptance suites, including Context Spine, auto-prune, and MCTS state rollback |
 | `M05` — Native | `T050` typed IR/`VerifiedWolioIr` verifier; `T051` LLVM lowering; `T052` C/runtime ABI; `T053` parity/`build` | Native and interpreter agree on outputs, fault categories, and violated refinement/contract clause IDs across all conformance fixtures |
-| `M06` — Evaluation | `T060` 10-task contract corpus; `T061` baseline runners; `T062` 5 paired runs/arm (200 runs); `T063` bootstrap analysis/report | Published prompts, hashes, model/tool versions, raw runs, and 10,000-resample 95% intervals; no selective omission (24-task algorithmic benchmark scheduled for V2 M11 `T215`) |
+| `M06` — Evaluation | `T060` 10-task workflow corpus; `T061` baseline runners; `T062` 5 paired seeds/task across five arms (250 runs); `T063` bootstrap analysis/report | Published prompts, hashes, model/tool versions, raw runs, and 10,000-resample 95% intervals; no selective omission (24-task algorithmic benchmark scheduled for V2 M11 `T215`) |
 | `M07` — Toolchain | `T070` Git resolution/lock; `T071` SHA-256 integrity/cache/offline; `T072` formatter; `T073` LSP; `T074` Linux x86_64 archive | Moved-tag rejection; `--locked --offline` reproduction; format idempotence; stale editor tests; clean-machine install |
 
 ## 2. V2 Delivery (`M08`–`M11`, `[language] version = "2"`)
@@ -42,15 +42,13 @@ nominal-ID lookup returning typed errors, and multi-operation order total), a de
 wrong implementation that passes type checking but fails Adversarial Property Fuzzing /
 `ensures`, and three contract change cycles.
 
-Benchmark rules (for `M03` 6-task pilot, `M06` V1 10-task evaluation, `M11` V2
-algorithmic evaluation, and `M15` V3 full industrial evaluation):
-- Freeze corpus, hidden independent acceptance tests, prompts, exploration/time budgets,
-  model identifier, sampling settings, tool versions, hardware, and pricing before any measured run.
-- Hidden tests never enter agent context. Randomize run order. Retain all
-  failures and timeouts.
-- Compute paired bootstrap 95% confidence intervals over tasks (10,000 resamples).
-  An improvement claim requires a positive 95% lower bound for paired correctness
-  difference and median cost/time `<= 2x` baseline.
+The normative [BENCHMARK_PLAN](BENCHMARK_PLAN.md), adopted by ADR-014 C11-01/02,
+owns experiment design for M03/M06/M11/M15. M03 retains its six-task descriptive
+pilot. The later five-arm matrices are M06 250, M11 1,200 and M15 1,500 primary
+runs. It requires equal semantic requirements/oracle/budgets/tools, independent
+labels, held-out provenance, retained failures, task-clustered 10,000-resample
+95% paired intervals and the existing improvement cost/time thresholds. Task
+contracts own corpus/harness/run/analysis delivery; no runtime is moved earlier.
 
 ## Revision 3.0 candidate delivery and prerequisites
 
@@ -73,8 +71,10 @@ and recovery policy. Missing external prerequisites are blocked/not_run, no fake
 runtime or hashes. Workload-specific adapter implementation remains unallocated
 until its workload is selected; it cannot be hidden in an existing compiler task.
 
-Session 11 owns the full benchmark/corpus revision and fair comparison design.
-Existing benchmark IDs/corpora remain traceable; new decision/erasure/authority/
-unknown/default/old-consumer fixtures are acceptance requirements, not measured
-runs or an assumption Wolio wins. No deadline, cost result or new release command
-is introduced. See REVISION-3-MIGRATION for every retained/revised/deferred item.
+Session 11's BENCHMARK_PLAN defines the candidate corpus/measurement design;
+actual dataset construction/labels, services, runs and results remain future work.
+T060/T061/T062/T063 retain corpus/harness/run/analysis ownership. T215/T315 reuse
+the harness at their own runtime gates. Decision/erasure/authority/unknown/default/
+old-consumer cases are acceptance requirements, not measured results or an assumed
+Wolio advantage. See REVISION-3-MIGRATION for dispositions and task-index for the
+derived DAG. No deadline, cost result or release command is introduced.

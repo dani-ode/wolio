@@ -180,3 +180,38 @@ unallocated legal blocks. There is no T045. Rows are dependency mirrors, not liv
 status. [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md)
 covers every old task and changed authority. No milestone/version feature is
 moved and no task ID is recycled.
+
+## Session 11 dependency DAG (derived view)
+
+Each arrow is an immediate prerequisite edge from the task contracts above.
+External baseline/version acceptance, installed host controls, model/tools/budget
+and selected adapters remain readiness gates, not invented task nodes. M06 uses
+local descriptor data; package/framework and V3 live evidence cannot be required
+early. No concrete framework task is allocated; T035/T036 and T070/T071 provide
+contract input support before any future framework consumer can be proposed.
+
+```mermaid
+flowchart TD
+  T001 --> T002 --> T003 --> T004 --> T020 --> T021 --> T022 --> T023 --> T025 --> T024
+  T024 --> T030 --> T031 --> T035 --> T036 --> T032 --> T033 --> T034
+  T034 --> T040 --> T041 --> T046 --> T042 --> T043 --> T047 --> T044
+  T036 --> T046
+  T046 --> T047
+  T043 --> T044
+  T034 --> T050 --> T051 --> T052 --> T053
+  T044 --> T060 --> T061 --> T062 --> T063
+  T044 --> T070
+  T053 --> T070 --> T071 --> T072 --> T073 --> T074
+  T063 --> T201
+  T074 --> T201 --> T202 --> T203 --> T204 --> T205 --> T206 --> T207 --> T208
+  T208 --> T209 --> T210 --> T211 --> T212 --> T213 --> T214 --> T215 --> T216
+  T216 --> T301 --> T302 --> T303 --> T304 --> T305 --> T306 --> T307 --> T308
+  T308 --> T309 --> T310 --> T311 --> T316 --> T317 --> T318 --> T319 --> T320
+  T320 --> T312 --> T313 --> T314 --> T315
+```
+
+Corrected immediate Blocks mirrors are T063/T074→T201, T204→T205 and T205→T206;
+no actual Depends-on edge, task ID, milestone or version is moved in Session 11.
+T001's contract names pending revision-3.0 owner acceptance; predecessor execution
+records are not silently upgraded. BENCHMARK_PLAN delegates corpus/harness/runs/
+analysis to T060/T061/T062/T063 and later dataset extensions to T215/T315.

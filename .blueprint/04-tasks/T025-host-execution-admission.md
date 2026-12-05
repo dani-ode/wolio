@@ -51,3 +51,14 @@ under the real supported host/service. Documentation checks do not execute them.
 Dependencies: T023. External prerequisite: accepted candidate baseline and the
 operator-provisioned trust/host controls relevant to scope. Report unrun checks
 honestly; no automatic commit or push.
+
+## Session 11 implementation handoff
+
+Allowed runtime dependencies are wolio-ast/wolio-semantic/wolio-diagnostics;
+shared receipt DTOs remain in diagnostics, CLI composes the service. Inputs are
+the provisioned envelope, installed artifact/config closure and invocation scope;
+outputs are admission/invocation/cleanup receipts, not evidence aggregates.
+T032 later consumes those receipts. Test launch/quota/crash/collector-isolation
+fixtures before T024 using a controlled host fixture executable; no Wolio
+interpreter or T309 container dependency. Unsupported host controls deny before
+spawn. A10-09/A11-12 require actual isolation and cleanup, never a mock pass.

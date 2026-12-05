@@ -38,7 +38,7 @@ In scope:
 
 Out of scope (owner):
 - Local agent mutation protocol (T040–T044); native LLVM backend (T050–T053);
-  24-task expanded evaluation (T060–T063).
+  10-task expanded workflow evaluation (T060–T063); V2 24-task evaluation (T215).
 
 ## Normative requirements
 - M03 ships three runnable examples (bounded discount, nominal-ID lookup with

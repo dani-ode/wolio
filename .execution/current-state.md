@@ -1,5 +1,20 @@
 # Current state
 
+2026-12-05: [PREP-0026](reports/PREP-0026.md) completes Session 11 as a
+documentation-only task/benchmark audit. The immediate task DAG has no unknown
+dependencies or cycles; stale direct `Blocks` mirrors were corrected. T025/T035/
+T036/T046/T047 addenda state inputs, outputs, ownership, evidence boundaries and
+limitations. BENCHMARK_PLAN resolves conflicting four-arm counts with five-arm
+candidate matrices: M06 250, M11 1,200 and M15 1,500 primary runs. Requirements,
+oracles and budgets are equivalent; held-out provenance, questions, safe repair,
+evidence coverage and negative findings are required. V1 local workflow, V2 pure
+Decimal/Git and V3 real payment-adapter evidence remain separate. Missing external
+prerequisites block their own work; no simulated pass. Owner acceptance and all
+Tnnn live states remain unchanged; no implementation/runtime/benchmark/release/
+deployment was executed. Session 12 is next.
+
+The dated entries below preserve earlier handoffs and preparation history.
+
 2026-12-05: [PREP-0025](reports/PREP-0025.md) completes Session 10 of
 `WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as a revision-3.0 candidate
 normative tree and migration register. ADR-014 consolidates requirement/decision
@@ -15,7 +30,7 @@ and later targets. No baseline acceptance, compiler/runtime/integration evidence
 release/deployment, commit or push occurred. Session 11 is the next handoff.
 
 Earlier dated entries below preserve history; their old revision/readiness/next-step
-statements do not override this Session-10 candidate or the unchanged live status.
+statements do not override the Session-11 candidate above or unchanged live status.
 
 2026-12-05: [PREP-0024](reports/PREP-0024.md) completes Session 9 of
 `WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative generalization

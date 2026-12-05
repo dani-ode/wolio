@@ -51,3 +51,14 @@ under the real supported host/service. Documentation checks do not execute them.
 Dependencies: T043, T046. External prerequisite: accepted candidate baseline and the
 operator-provisioned trust/host controls relevant to scope. Report unrun checks
 honestly; no automatic commit or push.
+
+## Session 11 implementation handoff
+
+Agent keeps parser/semantic/verify/diagnostics dependencies; CLI only composes it.
+Implement assurance.assess/propose/question/receipt responses from schema-2 views;
+assurance.adopt remains the separate authenticated T046 endpoint. Inputs are typed
+assessment/event references and business proposals; outputs are redacted structured
+responses/question refs/receipts, never a client-authored pass. A10-06/A11-02/03
+tests use T032 verify/current gate eligibility; actual finalize/MCTS is T044's
+later consumer test. Do not make T047 depend on that future task or T074 release.
+Unsupported runtime is a capability response, not another owner policy question.

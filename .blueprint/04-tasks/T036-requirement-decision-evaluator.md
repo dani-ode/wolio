@@ -51,3 +51,14 @@ under the real supported host/service. Documentation checks do not execute them.
 Dependencies: T035. External prerequisite: accepted candidate baseline and the
 operator-provisioned trust/host controls relevant to scope. Report unrun checks
 honestly; no automatic commit or push.
+
+## Session 11 implementation handoff
+
+Use semantic's existing parser/AST/diagnostics dependencies and T023 graph storage.
+Input is T035 validated closure, protected authority facts and source/target roots;
+output is assessment/required-set identity with applicability/reasons, decision
+validity, enforcer/method/stage/gate requirements. T032 writes actual evidence
+results. Actors/adapter roots are typed extension points, not V3 execution here.
+T046 is not needed: test with authentic provisioned event fixtures, then let it
+consume this evaluator. A10-01/02/04/05 and A11-02–06 cover disappearance,
+unknown/default/conflict, no-main roots and overblocking without future runtime.

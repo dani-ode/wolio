@@ -25,7 +25,9 @@
 | PREP-0022 Session 7 evidence binding, production enforcers and separate gates | DONE | reports/PREP-0022.md; non-normative design preparation; invalidation/reuse and Session 8 handoff; baseline acceptance pending |
 | PREP-0023 Session 8 banking/payment/crypto vertical slice | DONE | reports/PREP-0023.md; non-normative vertical-slice validation; concurrency, recovery, crypto boundaries and Session 9 handoff; baseline acceptance pending |
 | PREP-0024 Session 9 generalization, expressivity and future target boundaries | DONE | reports/PREP-0024.md; non-normative design preparation; marketplace/microservice/AI, extension gaps and Session 10 handoff; baseline acceptance pending |
-| T001 | BLOCKED | owner acceptance of the amended revision 2.1 baseline |
+| PREP-0025 Session 10 normative candidate tree and roadmap migration | DONE | reports/PREP-0025.md; revision-3.0 candidate authority/migration register; owner acceptance, baseline freeze and implementation pending |
+| PREP-0026 Session 11 task contracts, dependency, acceptance and benchmark redesign | DONE | reports/PREP-0026.md; documentation-only audit and candidate benchmark plan; baseline acceptance and all Tnnn statuses unchanged |
+| T001 | BLOCKED | owner acceptance of the revision 3.0 candidate; `.execution/baseline-acceptance.md` still records revision 2.1 pending |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
 | T004 | PLANNED | T003 |
@@ -94,5 +96,9 @@
 | T319 | PLANNED | T318 |
 | T320 | PLANNED | T319 |
 
-Each allocated V1 (`T001`–`T074`), V2 (`T201`–`T216`), and V3 (`T301`–`T320`)
-task ID has one row mirroring `.blueprint/04-tasks/task-index.md`.
+The 68 Tnnn rows preserve predecessor execution states and dependency notes.
+Revision-3.0 candidate contracts/index contain 73 tasks, including proposed
+T025/T035/T036/T046/T047 without live status rows. Their absence is not READY;
+candidate dependency/acceptance edits do not silently upgrade this execution
+record. Owner acceptance and an explicit readiness reconciliation are required
+before implementation. PREP rows record documentation work only.

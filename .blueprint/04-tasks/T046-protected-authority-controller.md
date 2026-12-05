@@ -51,3 +51,14 @@ under the real supported host/service. Documentation checks do not execute them.
 Dependencies: T041, T036. External prerequisite: accepted candidate baseline and the
 operator-provisioned trust/host controls relevant to scope. Report unrun checks
 honestly; no automatic commit or push.
+
+## Session 11 implementation handoff
+
+Inputs are typed proposals/authenticated answers, provisioned role/key/epoch,
+predecessor and bound snapshot/digests. Outputs are protected policy/manifest
+activation, signed event/receipt and approval/review reservation state. Transport
+primitives are T040; evaluator T036; T042 owns tier classification; T043 later
+publishes source. Test activation crash recovery and review-state refusal through
+this controller service, not future T044 finalize or T074 packaging. A10-07/11,
+A11-02/04/11 require real principal separation; a temporary fixture directory with
+the generator's write rights cannot certify the production trust boundary.

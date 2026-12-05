@@ -262,7 +262,7 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
 - **Bounded areas:** `benchmarks/results`
 - **Acceptance families:** `BENCH` (complete runs including failures)
 - **Self-contained contract:**
-  - Execute 10 contract-first tasks × 5 paired runs per arm across Wolio, Go, Rust, and TypeScript (200 total runs) in randomized order.
+  - Execute 10 workflow tasks × 5 paired runs across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript (250 total runs) in randomized order.
   - Archive all raw JSONL records without selective omission; record every timeout, tool error, and repair exhaustion.
 
 ### T063: Compute paired bootstrap intervals and publish the M06 evaluation report

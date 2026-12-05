@@ -21,7 +21,7 @@ passing tests.
 | `AGENT` | Typed AST mutation, raw-text rejection, `AUTO` and `POST_REVIEW` publication, Context Spine generation, Auto-Prune pass, MCTS state rollback, review record, replay, finalization | Breaking public contract or capability escalation without approval, tier bypass, self-review, stale/expired/revoked approval, traversal/symlinks (`WOLIO-SCOPE-001`), crash at publication steps, concurrent user edits (`WOLIO-STALE-001`), failed verify | `T040`–`T044` |
 | `ANALYZER` | Unconfigured literals pass, test/contract/`intent` exclusions, warning-only verification on `005`, Auto-Prune pass on `003` | Suppression bypass (`WOLIO-ANALYZER-001`), swallowed `Err` returning constant `Ok` (`002`), forbidden literal or constant-folded expression (`004`), identical arms or test-literal mirroring warning (`005`) | `T044` |
 | `NATIVE` | `VerifiedWolioIr` boundary, internal runtime ABI contract, release arithmetic/refinement guards, interpreter/native differential corpus, explicit target capability, and backend scope/parity evidence | Unverified/ill-typed IR, bad edges/terminators, matching faults and contract/refinement clauses, unsupported target, or structural IR accepted without transformation/parity evidence | `T050`–`T053` |
-| `BENCH` | Corpus/prompts/hashes/versions, 10 contract-and-protocol tasks across Wolio, Go, Rust, TS (5 seeds/task = 200 runs), paired bootstrap intervals | Timeouts/failures retained, no selective omission, no unsupported improvement claims (24-task algorithmic matrix evaluated in V2 `T215`) | `T060`–`T063` |
+| `BENCH` | Corpus/prompts/hashes/versions, 10 workflow tasks across Wolio core, Wolio domain-contract, Go, Rust, and TS (5 seeds/task = 250 runs), paired bootstrap intervals | Timeouts/failures retained, no selective omission, no unsupported improvement claims (24-task algorithmic matrix evaluated in V2 `T215`) | `T060`–`T063` |
 | `PKG` | Deterministic graph, private Git helper, verified `~/.wolio/cache/`, `--locked --offline` install | Conflicting ranges/cycles, moved tags, altered bytes (`WOLIO-PACKAGE-INTEGRITY-001`), missing offline data, module collision, escaping symlinks/submodules | `T070`–`T071` |
 | `TOOL` | Format idempotence/comment/`sym_` preservation, LSP hover/definition/references/rename, clean Linux install | `fmt --check` changes nothing, stale editor version, unsaved buffer isolation, corrupt archive/checksum | `T072`–`T074` |
 
@@ -166,3 +166,30 @@ other workloads. Dedup retention, personal/audit retention, jurisdiction, recove
 objectives, currency/scale/rounding/rates and chain/finality/custody are distinct
 owner inputs, with no invented legal duration. A10-14 validates generic mechanisms;
 it cannot claim unallocated domain integrations/frameworks have been implemented.
+
+## Session 11 workflow evaluation acceptance (BENCH/A11)
+
+These are fixture designs, not run results. A11 IDs are local acceptance labels,
+not diagnostics or new tasks. [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md)
+owns dataset/arm/measurement details; existing semantic and evidence owners remain.
+
+| Case | Required acceptance and adversarial rejection | Implementing owner / dataset stage / limitation |
+|---|---|---|
+| A11-01 parity and provenance | Same requirements, oracle, owner answers, budgets and tools across Go/Rust/TS/WC/WD; reject WD-only knowledge advantage, unpinned corpus or leakage. Freeze origin/license, label rationale, held-out seeds/families and exact inputs | T060 corpus, T061 enforcement; T215/T315 dataset extensions; no actual dataset generated here |
+| A11-02 dialogue and repair | WF-01/02: business prompt → necessary question → authentic adoption → policy/manifest → repair under same policy → fresh evidence. Valid decision reused; unsafe guard removal found; no routine code review | T047 dialogue, T046 adoption, T043 source publication, T032 evidence, T044 finalize; M06, not M03 |
+| A11-03 decision states | WF-03: unresolved/unknown/explicit-invalid/conflict/delegated-default/unsafe-default distinct; no repeated answered question, fabricated approval or invented default | T036; T046 authority facts; T047 presentation; M06 |
+| A11-04 requirement survival | WF-04: code/effect/pack/pointer erasure or oracle/policy replacement cannot shrink protected required set; missing mapping unknown, proven bypass fail, stale evidence blocks | T036 evaluator, T046 authority, T032 evidence; M06; tests do not certify all unspoken intent |
+| A11-05 contract closure | WF-07/LW-02: valid local/Git closure versus missing bytes/stale digest/default/conflict/injection; conjunctive/load-order-invariant result, no privilege/adoption from installation | T035 local bytes, T036 composition; T070 lock/T071 integrity at M07, measured by T215; M06 has no Git dependency |
+| A11-06 pure and Hello World | WF-05/06/LW-01: exported library without main keeps applicable policy; public intent LINT-005 retained; Hello World no bank questions. Exact Decimal rounding tested only V2; no I/O stage required for pure scope | T036/T033 roots, T024 admitted run, T044 intent analyzer, T205 arithmetic; M06 Int controls, T215 Decimal |
+| A11-07 real payment recovery | LW-03/04: selected complete transfer, duplicate identity/payload mismatch, timeout commit_unknown/reconcile, rollback_failed, concurrent 80/30 from 100, crash/policy/schema replay cannot overdraw or lose audit | T311 supporting adapter, T314 native parity; T315 corpus. Actual isolated service/DDL/ACL/identity/oracle required; no simulated integration |
+| A11-08 actor effect uncertainty | LW-06: restart after external effect keeps uncertain outcome and durable identity/reconciliation; no exactly-once or cancellation promise | T320 actor trace/schedule extension; T315 only if actors selected; T311 outcome semantics reused |
+| A11-09 target/adapter boundary | WF-08/LW-05: unsupported AI provider/tensor/GPU/native OS/bare-metal target reports actual gap and no fallback; missing service/schema/oracle blocks. Generic HTTP schema is not a provider/business oracle | Existing target checks and T047 response; M06 denial, T309 real services/T315 positive supported scope only |
+| A11-10 invalidation | WF-09: decision/default/delegation/epoch/root/contract/schema/enforcer/target/producer/tool/input drift invalidates; unchanged closure reuse keeps original provenance; required unknown/not_run children preserved | T032 single engine; T043/T044 consume; stage-specific actual runtime, no pass from a stored reference |
+| A11-11 five gates | WF-10: query success does not grant execution/finalize; pending/rejected review blocks distribution; compiler/finalize/release cannot authorize application deployment | T025 G1, T043 G2, T044 G3, T074/T216/T315 G4 per version, operator G5; M06 tests available decisions, not future packaging |
+| A11-12 honest measurement | Independently labeled acceptance, safe repair, FP/FN with denominators, necessary/repeated questions, business decisions/code-review/disposition counts, cost/latency, evidence coverage and negative findings. Reject guest-authored pass, hidden-set tuning, omitted failures and incomplete positive runtime evidence | T061 trusted harness, T062 archive, T063 analysis; T215/T315 extensions; T025/T309 actual isolation/cleanup; compiler/Critic counts are not business proof |
+
+Expected denial may pass a negative fixture while its business gate remains blocked.
+It cannot replace a positive workload run. Missing external tools/services/model
+or oracle are blocked/not_run, and an incomplete campaign cannot pass task completion.
+Negative or inconclusive comparative performance is published and does not itself
+block technical release. All-arm runtime/cost/support limitations stay visible.
