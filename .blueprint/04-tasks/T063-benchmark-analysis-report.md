@@ -78,3 +78,12 @@ Evidence: `.execution/reports/T063.md` with analysis command, seed, interval tab
 - Depends on: T062; blocks: none.
 - Open: none.
 
+
+## Revision 3.0 candidate integration
+
+Analysis must report correctness against declared acceptance/limitations, repair
+safety, false positive/negative findings, business questions, human review count,
+latency/cost, evidence completeness and negative/inconclusive results. Do not infer
+business correctness from diagnostics, Critic fuzz or benchmark aggregate. Any
+new workflow corpus or owner contract remains a separate versioned input and
+invalidates affected comparisons.

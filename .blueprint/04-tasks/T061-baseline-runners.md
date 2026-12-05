@@ -82,3 +82,11 @@ Evidence: `.execution/reports/T061.md` with runner configurations and pinned bas
   installed on the host.
 - Open: none.
 
+
+## Revision 3.0 candidate integration
+
+Baseline runners must expose the same business requirement, oracle, tool budget,
+seed/held-out inputs and workflow access across ordinary-language, Wolio-core and
+Wolio-with-domain-contract arms. They must record question count, human decision
+count, repair safety, evidence completeness and negative findings without granting
+old consumer/toolchain output as assurance evidence.

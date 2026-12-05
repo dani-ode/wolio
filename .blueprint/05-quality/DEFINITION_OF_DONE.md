@@ -19,3 +19,15 @@ the normalized source/provenance snapshot under
 or unknown checks block the gate. V3 external I/O requires schema unit evidence
 and real local integration evidence with successful teardown. A warning or
 auto-prune notice alone does not fail verification.
+
+## Revision 3.0 candidate assurance completion
+
+Complete new EXECUTION/ASSURANCE-INPUT/ASSURANCE/AUTHORITY/DIALOGUE families at
+their owning tasks plus all applicable existing families. Use the sole normalized
+evidence engine and protected producer/authority; source changes, business adoption,
+execution admission, toolchain release and deployment are distinct decisions.
+Documentation links/ID/DAG checks are preparation evidence only. Common Rust checks
+are not production enforcer/oracle/adapter/runtime evidence. No claim of blueprint
+complete while owner selections, supported target, task prerequisite or authority
+are missing. Deferred extensions have reason/reopen trigger and do not block
+unrelated scope. Sessions 11–12 and owner acceptance remain outstanding.

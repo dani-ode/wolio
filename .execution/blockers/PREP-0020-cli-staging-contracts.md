@@ -27,3 +27,12 @@ Sesi 10/11 harus menyelaraskan scope T031 dengan CORE_V1/INTERFACE/T024,
 menyamakan seluruh path T308 dengan implementation owner, memeriksa occurrence
 serupa pada affected task contracts, dan memvalidasi staging M01/M02/M03 serta
 crate DAG. Proposed diagnostic/CLI schema tidak menyelesaikan konflik ini sendiri.
+
+## Resolution addendum — Session 10, 2026-12-05
+
+The original occurrences above are preserved as the discovery record. ADR-014
+C10-07 and PREP-0025 reconcile the exact affected task scopes in the revision-3.0
+documentation candidate: unified wolio-semantic submodules, runtime kept separate,
+M02 declarative clauses permitted and static set checks not_run until T031.
+T205 points to finite streams. This closes the documented textual conflict only;
+it does not accept a baseline, change Tnnn status or validate an implementation.

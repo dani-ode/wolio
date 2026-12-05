@@ -1,5 +1,22 @@
 # Current state
 
+2026-12-05: [PREP-0025](reports/PREP-0025.md) completes Session 10 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as a revision-3.0 candidate
+normative tree and migration register. ADR-014 consolidates requirement/decision
+semantics, declarative assurance inputs, negotiated profile-4 transport, protected
+authority/execution trust, evidence schema-2 bindings, and the five separate gates.
+Task IDs T025/T035/T036/T046/T047 are candidate additions with self-contained
+contracts; existing V1–V3 IDs are retained or revised in place, with no status
+change. Crate/staging/crypto conflicts receive coordinated candidate resolution;
+V1/V2/V3 language, Context Spine 2, runtime/persisted-data/target boundaries and
+T311 versus T314 ownership remain. Open owner choices include roadmap option,
+production payment policy/oracle/adapter, delegation/default classes, data policy,
+and later targets. No baseline acceptance, compiler/runtime/integration evidence,
+release/deployment, commit or push occurred. Session 11 is the next handoff.
+
+Earlier dated entries below preserve history; their old revision/readiness/next-step
+statements do not override this Session-10 candidate or the unchanged live status.
+
 2026-12-05: [PREP-0024](reports/PREP-0024.md) completes Session 9 of
 `WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative generalization
 and expressivity preparation. Marketplace, microservice and external AI-service

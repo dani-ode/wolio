@@ -1,7 +1,7 @@
 `.blueprint/DOCUMENT_AUTHORITY.md`
-# Document authority — revision 2.1
+# Document authority — revision 3.0 candidate
 
-This register is the entry point for the entire Wolio blueprint. Revision 2.1 is
+This register is the entry point for the entire Wolio blueprint. Revision 3.0 is
 a pre-implementation freeze candidate across the three-generation roadmap
 (`V1 -> V2 -> V3`), not owner acceptance or shipped software.
 
@@ -17,6 +17,7 @@ Those historical sections do not define executable task requirements.
 
 1. **Authority & Version Baselines:**
    - This register (`DOCUMENT_AUTHORITY.md`)
+   - [ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md): current revision-3.0 candidate changes and compatibility, before retained earlier decisions.
    - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
    - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
    - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
@@ -197,3 +198,35 @@ supporting adapter rollback evidence; T314 owns full CORE_V3 native differential
 parity. BASELINE-V3 and IMPLEMENTATION_SPECIFICATION_V3 state the same ownership.
 This clarification does not add a feature, change language meaning, or record
 owner baseline acceptance.
+
+## 13. Revision 3.0 Session 10 candidate integration (2026-12-05)
+
+[ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md)
+is the old/new compatibility decision register. Revision 3.0 supersedes the 2.1
+documentation candidate for review, with owner acceptance still pending. Sections
+4–12 above are dated amendment history, retained where behavior is unchanged;
+PREP-0016–0024 are discovery/design history, never a competing normative schema.
+The [migration register](06-project-management/REVISION-3-MIGRATION.md) owns
+candidate dispositions and lists the authoritative tree, changed authorities,
+all old/new task IDs and unresolved product choices. It is not a status ledger.
+
+Additional normative owners delegated within the existing tree:
+
+- [ASSURANCE_INPUTS_V1](02-specifications/ASSURANCE_INPUTS_V1.md) owns closed
+  policy/descriptor schema 1 and canonical payload encoding under INTERFACE;
+  CONTRACT_DESIGN alone owns their semantics/composition, SEMANTIC_MODEL identity.
+- [ASSURANCE_PROTOCOL_V4](02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md)
+  owns additional negotiated profile/mutation 4 payload and lifecycle, delegated
+  by LOCAL_PROTOCOL_V1/MUTATION_SCHEMA_V1. Legacy profiles 1/2/3 are unchanged
+  scopes, not alternative paths to an anchored assurance claim.
+- [EXECUTION_TRUST_V1](03-implementation/EXECUTION_TRUST_V1.md) owns host/CI
+  principals, installed producer trust, admission, quotas and cleanup. Approval
+  policy stays in APPROVAL_MATRIX; evidence results stay in EVIDENCE_MODEL.
+
+This amendment supersedes only the exact stale task prose identified in ADR-014
+C10-07 (split semantic crates, M02 clause rejection, T205 loop pointer), and the
+predecessor source-only workflow/encoding scope for claims adopting the new
+assurance schemas. Source language safety rules, Context Spine schema 2 and
+runtime/persisted-data/target boundaries remain. No prior PREP/changelog is erased.
+There is no freeze/implementation authorization; sessions 11–12 still audit task
+completeness, benchmark design and adversarial readiness before owner review.

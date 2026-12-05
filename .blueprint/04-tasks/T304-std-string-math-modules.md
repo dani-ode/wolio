@@ -53,7 +53,7 @@ escalation, breaking public schema, or quota breach can trigger `HUMAN_REQUIRED`
 
 ## Scope
 In scope:
-- Builtin module registration and `sym_` identities for `std::string` and `std::math` in `wolio-resolver`, `wolio-semantic`, and `wolio-types`.
+- Builtin module registration and `sym_` identities for `std::string` and `std::math` in `wolio-semantic` (resolver, types and graph submodules).
 - Dependency and analyzer constant-folding support for `std::string` and `std::math`.
 - Interpreter implementation in `wolio-runtime` and C runtime ABI stubs for native parity (`wolio_rt_std_string_*`, `wolio_rt_std_math_*`).
 

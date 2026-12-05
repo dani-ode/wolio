@@ -62,7 +62,7 @@ In scope:
 - Contract predicate evaluation support (`WOLIO-CONTRACT-004` on arithmetic/scale/shift fault inside a contract clause).
 
 Out of scope (owner):
-- Bounded `for` loop checking and execution (T206); `List<T>` and `Map<K, V>` (T207); `format(...)` (T208); native LLVM lowering for `Decimal`/`UInt`/`Bytes`/bitwise (T213).
+- Finite stream combinator checking and execution (T206); `List<T>` and `Map<K, V>` (T207); `format(...)` (T208); native LLVM lowering for `Decimal`/`UInt`/`Bytes`/bitwise (T213).
 
 ## Normative requirements
 - `UInt`, `Bytes`, `Decimal`, and bitwise functions are available only when `[language] version = "2"` (or higher); referencing them under `version = "1"` fails with `WOLIO-FEATURE-001` (CORE_V2, EXTENSION_BOUNDARIES).

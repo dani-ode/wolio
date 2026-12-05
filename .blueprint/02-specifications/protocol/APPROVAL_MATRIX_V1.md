@@ -147,3 +147,21 @@ they do not certify business correctness or authorize deployment. `finalize`
 accepts only the complete applicable evidence tuple from `EVIDENCE_MODEL`. Toolchain
 release has its own reproducibility and review gates, and financial application
 deployment has a separate owner/operator decision and environment gate.
+
+## Protected business authority (revision 3.0 candidate)
+
+The three HUMAN_REQUIRED triggers and tier precedence remain. “Only three” means
+source mutation tier triggers; business adoption, execution admission and deployment
+are separate authority checks. High-risk private payment/auth/retry changes within
+policy may remain AUTO but must pass all affected production obligations/evidence.
+Policy/oracle/default edits cannot self-adopt or turn failed behavior into policy.
+
+T046 implements protected policy/delegation/review state and authenticated channels;
+T042 classifies tier and validates approval; T043 handles publication; T044 consumes
+review/finalize gates. EXECUTION_TRUST_V1 owns host principals, installed executable
+trust, credentials and execution leases. ASSURANCE_PROTOCOL_V4 owns profile-4 event/
+approval binding, atomic recovery, expiry/revocation and historical replay. Checkout
+.wolio-log is a mirror when generator-writable, never authoritative disposition.
+POST_REVIEW pending/rejected blocks release, not otherwise eligible local testing/
+build/finalize. Safe defaults require exact current delegation, without a new code
+approval prompt; ambiguous answers remain unresolved.

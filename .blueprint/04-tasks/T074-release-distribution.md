@@ -87,3 +87,13 @@ Evidence: `.execution/reports/T074.md` with archive SHA-256 digests, pinned tool
   `.execution/blockers/` if absent).
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Consume EVIDENCE_MODEL G4 and protected T046 review dispositions on the current tuple. Missing/stale/unknown/not_run required evidence, missing license, pending/rejected/missing review blocks packaging. Toolchain release does not authorize G5 application deployment. No new wolio release CLI is introduced by this amendment.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

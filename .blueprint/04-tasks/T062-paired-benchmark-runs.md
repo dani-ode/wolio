@@ -78,3 +78,11 @@ Evidence: `.execution/reports/T062.md` with archive hashes and run-completion le
   unavailable).
 - Open: none.
 
+
+## Revision 3.0 candidate integration
+
+Paired runs retain failures, unresolved/unknown/default decisions, commit_unknown,
+reconciliation and unsupported-target outcomes. Fixed visible tests alone are not
+sufficient; held-out/varied seeds and provenance are required. Missing service or
+sandbox remains not_run, never a simulated success, and a compiler pass is not a
+business-correctness result.

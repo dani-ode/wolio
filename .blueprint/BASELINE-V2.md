@@ -1,8 +1,8 @@
 `.blueprint/BASELINE-V2.md`
 # Wolio V2 — Finite Streams, Collections, Pure Predicates, and Architecture Policy
 
-**Status:** planned post-V1 baseline, 2026-12-04. Design revision: `2.1` (`[language] version = "2"`).
-**Entry prerequisite:** Complete V1 (`M01`–`M07`) acceptance, or owner decision to advance after `M03`/`M04` trial + V1 Bug-Fix Gate (`M08`).
+**Status:** revision `3.0` documentation candidate, 2026-12-05; owner acceptance pending.
+**Entry prerequisite:** Complete V1 (`M01`–`M07`) and owner V2 gate acceptance, followed by M08. Advancing earlier needs a new coordinated dependency/baseline amendment; no prose exception bypasses T201 prerequisites.
 
 ## 1. Purpose of V2
 
@@ -119,3 +119,24 @@ asserted.
 The financial boundary in [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
 applies to V2 `Decimal`: no implicit currency, conversion, or rounding policy is
 introduced, and ledger invariants remain application/adapter obligations.
+
+## Revision 3.0 candidate workflow scope
+
+[ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md)
+and [migration register](06-project-management/REVISION-3-MIGRATION.md) integrate
+the requirement/decision/contract workflow without changing CORE_V2 semantics.
+V1 adds T025 host admission before run, T035/T036 local policy/contract normalization
+and required-set derivation before evidence, and T046/T047 authority/dialogue before
+M04 finalize. M03 remains a provisioned local workflow; interactive dialogue is
+M04, Decimal remains V2 and real transaction/adapter work remains V3. No workflow
+claim implies live banking, chain consensus, generic effectful stream/retry/server
+support, tensor/GPU or bare-metal support. Deferred scope has explicit reopen
+triggers in EXTENSION_BOUNDARIES and is not a hidden gate on unrelated programs.
+
+Required policy/default/enforcer/contract authority and evidence remain scoped;
+missing/unknown/not_run blocks only the affected gate. Candidate schema axes are
+policy/contract/evaluator 1, CLI/diagnostic 2, evidence 2, lock 2 and additional
+protocol/mutation 4; source snapshot/API hash/Context Spine 2 meanings are retained.
+All registered task identities persist. Owner review of roadmap option B and
+production workload/policy/delegation/target remains open; no acceptance, status,
+implementation evidence or deployment authority is recorded here.

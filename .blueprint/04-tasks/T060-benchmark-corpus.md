@@ -79,3 +79,12 @@ Evidence: `.execution/reports/T060.md` with the 24-task inventory and frozen cor
 - Depends on: T044; blocks: T061.
 - Open: none.
 
+
+## Revision 3.0 candidate integration
+
+Session-11 benchmark redesign may add workflow cases for owner question, decision
+adoption, requirement erasure/tampering, stale contract/evidence, payment
+commit_unknown/reconciliation, pure library/Hello World overblocking and unsupported
+targets. Corpus rows bind policy/oracle, source/contract/adapter/toolchain snapshots
+and independent acceptance; these are candidate dataset requirements, not measured
+results or a claim Wolio wins.

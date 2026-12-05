@@ -133,3 +133,36 @@ differential evidence and any semantic-preservation argument are recorded separa
 Unsupported targets, WIT shapes, tensor/GPU operations, or meaning-changing fallback
 are rejected explicitly. Physical layout, allocator, CoW/refcount strategy, and
 SIMD choice are not language-level acceptance claims.
+
+## Revision 3.0 assurance acceptance families
+
+All rows are fixture requirements, not executed results. A10 identifiers index
+cases within these families, not diagnostic codes. CONTRACT_DESIGN owns semantics;
+EVIDENCE_MODEL owns result/gate derivation and ASSURANCE_INPUTS owns encoding.
+
+| Family / case | Positive and adversarial fixture design / expected gate | Implementing owner |
+|---|---|---|
+| ASSURANCE A10-01 roots | Hello World has no inferred bank/auth/ledger obligations; public operation still needs LINT-005. Exported pure interest without main requires only its applicable decisions, no I/O integration. Unknown rounding is scoped unknown. | T036; T033 query consumer |
+| ASSURANCE A10-02 survival | Owner limit remains when symbol/effect/attachment/pointer is deleted; expected root mapping empty cannot remove required-set entry. Authorized retirement has lineage/reason. Missing implementation/enforcer blocks G3, proven bypass fails. | T036; T032 evidence; T044 finalization consumer |
+| ASSURANCE-INPUT A10-03 bytes | Closed JSON/hash/path/depth/count vectors; unknown/duplicate/float/schema/feature/required-ref/oversize rejects before effect, dependent children not_run. Local subset uses no fake Git lock or self-hash. | T035 |
+| ASSURANCE A10-04 decision | Separate explicit-invalid/defaulted-valid/unresolved/undetermined; safe exact scoped delegation reuses answer; unsafe-to-default denies; revoked/expired/wrong-tenant/conflicting choice cannot pass G1/G3. | T036; T046 authentic events |
+| ASSURANCE A10-05 composition | Conjunction, intersection/union, load-order invariance and exact diamond dedupe; core/owner requirement cannot be erased by third-party contract. Unknown facts/budget yields undetermined; closed exclusion reason retained. | T036 |
+| DIALOGUE A10-06 responses | Business interpretation/options/consequences→authorized answer→manifest→recheck; no repeated valid question or code/AST review. Unsupported primitive/tool/config/internal fault is not missing business policy; publisher injection is untrusted/redacted. | T047 |
+| AUTHORITY A10-07 authority | Separate generator/controller/producer principal; same-UID writable policy/oracle/harness cannot supply trusted authority. Authenticated role/delegation validates exact adoption; self-approval rejected. Three mutation triggers unchanged; private payment repair may AUTO with evidence. | T046; T042 tier consumer |
+| EVID A10-08 tuple | Every required child binds same schema-2 tuple; fail > unknown > not_run/missing > pass while all children retained. Change policy/default/delegation/epoch/root/contract/schema/adapter/enforcer/target/tools/inputs/removed edges→stale. Reuse only exact unchanged closure with original-run attestation. Zero valid fuzz is unknown. | T032; T043/T044 consumers |
+| EXECUTION A10-09 execution | Before generated run/test/fuzz/native/MCTS, immutable artifact/admission isolation/no ambient file/network/credential/positive parent quotas; missing control denies/not_run. Guest cannot print pass into trusted channel. Cleanup fault fail, ambiguity unknown. Test admission does not require its future result. | T025; T309 service lifecycle extension |
+| AGENT/PKG A10-10 old consumer | Profile4/CLI2/diagnostic2/evidence2/lock2 unsupported, truncated or wrong scope/tuple/epoch response rejected. Old exit0/language success cannot lower anchored claim. Lock upgrade explicit; offline missing/tamper does not refresh/adopt defaults. | T040 negotiation; T035 local input; T070/T071 package closure |
+| AGENT A10-11 recovery | Concurrent user edit/policy cutover/crash during activation or publication recovers old/new complete pair or denies ambiguity; no overwrite. Token reservation is one transaction, replay returns historical receipt without effects/fresh authority. Pending/rejected review blocks G4 while eligible local G3 can pass; G4 never grants G5. | T046 authority transaction; T043 source transaction; T044 finalization |
+| EFFECT A10-12 staging/layout | M02 declarations permitted with set verification not_run until T031; unified semantic submodules only, no split semantic crate or loop verifier. | T031; T070/T304–T308/T310 layout checks |
+| V3-TX A10-13 payment | Supporting adapter supplies pinned guard/ACL/DDL/isolation/independent oracle; every commit/retry/fallback/recovery path crosses same-state authorization/account/limit/balance guard. Balance100 with debits80/30 cannot both commit from stale snapshot. Duplicate ID/different payload, wrong account, timeout→commit_unknown/reconcile, rollback_failed, crash/replay/cutover retained. Missing ledger/provider/integration blocks G1/G3; no distributed rollback/actor exactly-once. | T311 supporting adapter fixtures; T320 actor-specific extension |
+| ASSURANCE A10-14 generality | Marketplace transition/inventory/refund/tenant; service schema/auth/retry/persistence; AI provider/model/data/cost/fallback/secret/output oracle must be applicable, authorized and enforced. Missing real adapter or schema-valid output without business oracle stays unknown/not_run. Pure unrelated library remains unblocked. | T036 mechanisms, T032 evidence; concrete domain adapters deferred |
+| NATIVE/V2-STREAM A10-15 extension limits | Reject effectful stream callbacks, user generic declarations/resource escape and unsupported crypto Decimal/WIT shapes under current language rules. No local tensor/GPU/bare-metal/driver/kernel/native-OS fallback; X9/target register lists new-work reopen requirements. | Existing T022/T206/T310/T317/T320/T050–T053 checks; new extensions deferred |
+
+A10-13's PostgreSQL serializable/row-lock supporting-adapter design is an
+illustrative fixture from PREP-0023, not a selected production database or installed
+enforcer. Pin actual image/DDL/migration/ACL/provider/oracle before running; missing
+provider remains not_run/unknown and does not make the toolchain unsupported for
+other workloads. Dedup retention, personal/audit retention, jurisdiction, recovery
+objectives, currency/scale/rounding/rates and chain/finality/custody are distinct
+owner inputs, with no invented legal duration. A10-14 validates generic mechanisms;
+it cannot claim unallocated domain integrations/frameworks have been implemented.

@@ -109,3 +109,23 @@ schema ID/version, canonical encoding hash, and an explicit migration rule.
 Missing policy, enforcer, adapter capability, or replay evidence is unknown and
 blocks the relevant gate. These are documentation rules only until the owning
 tasks become ready; no task status changes follow from them.
+
+## Revision 3.0 candidate execution ownership
+
+Additional allocated IDs are T025 (M02), T035/T036 (M03), T046/T047 (M04).
+No T045, task move, recycled ID or execution status is introduced. Individual
+contracts and task-index name exact dependencies; REVISION-3-MIGRATION records
+old/new lineage and all dispositions. T001 and every new task still require
+owner baseline acceptance and actual external prerequisites. Absence of a status
+row is not READY. Preparation does not update Tnnn status.
+
+One owner per implementation behavior: T025 host admission/receipts; T035 input
+validation/local closure; T036 graph requirement/decision normalization and
+required-set derivation; T032 evidence normalization/aggregation/invalidation/reuse;
+T040 transport/negotiation/replay; T041 typed plan/diff; T046 protected authority/
+adoption/review state; T042 tier/approval; T043 source publication; T047 business
+question presentation/transport; T044 finalize/MCTS/review consumption. Producers
+cannot self-approve policy/oracle or replace trusted harnesses. Common Cargo gates
+validate toolchain implementation only; no such check is production adapter or
+application deployment evidence. Every generated invocation needs T025 admission;
+missing host/runtime/service remains blocked/not_run and cleanup failure is not pass.

@@ -40,3 +40,19 @@ compilation, which is outside V1–V3.
 - **V1 Complete:** All `M01`–`M07` (`T001`–`T074`) accepted.
 - **V2 Complete:** All `M08`–`M11` (`T201`–`T216`) accepted after V1 bug-fix gate.
 - **V3 Complete:** All `M12`–`M15` (`T301`–`T320`) accepted after V2 bug-fix gate.
+
+## Revision 3.0 candidate workflow coverage
+
+| Capability | Version / owner | Authority / family |
+|---|---|---|
+| Minimum isolated generated execution, no ambient authority | V1 M02 T025 before T024; inherited by tests/native/MCTS | EXECUTION_TRUST_V1 / EXECUTION |
+| Local protected policy/descriptor input, bounded requirements and decisions | V1 M03 T035/T036 before T032 | ASSURANCE_INPUTS_V1, CONTRACT_DESIGN, SEMANTIC_MODEL / ASSURANCE-INPUT, ASSURANCE |
+| Protected adoption/delegation/review and business dialogue | V1 M04 T046/T047 | APPROVAL_MATRIX, ASSURANCE_PROTOCOL_V4 / AUTHORITY, DIALOGUE |
+
+M03's workflow uses provisioned local authority, not interactive M04 dialogue or
+Git M07 integrity. V2 adds exact unitless numeric mechanisms; V3 adds declared
+adapter/runtime mechanisms. Full payment policy/ledger/concurrency/recovery,
+crypto chain and provider-specific service integration are not automatically
+covered by those mechanics. Migration/deferral owners are in
+[REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md).
+No capability claim is inferred solely from metadata, schema validity or a flag.
