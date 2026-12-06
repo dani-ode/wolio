@@ -38,7 +38,7 @@ runtime, backend, manifest/lockfile, adapters, policy/oracle inputs, reproducibl
 artifacts, and review dispositions to match the release snapshot. Deployment of a
 banking or fintech application is a separate owner/operator decision covering its
 environment, business policy, credentials, data, and operational controls; a
-compiler check, `finalize`, or `wolio release` result never grants permission.
+compiler check, `finalize`, or toolchain packaging result never grants permission.
 
 Required release evidence names its enforcer and scope. Missing, stale, failed,
 `not_run`, or `unknown` records block release. A schema-valid adapter, passing

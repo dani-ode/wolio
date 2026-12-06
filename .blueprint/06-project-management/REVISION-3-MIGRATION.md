@@ -54,12 +54,13 @@ is a new, currently unimplemented task and is not an execution status.
 | T070–T071 | Revised in place | Preserve `contract_hash`; add explicit assurance attachment/lock migration and old-consumer rejection. |
 | T072–T073 | Retained | Formatter/LSP retain behavior. |
 | T074 | Revised in place | Consume current schema-2 release tuple and protected review state; release remains separate from application deployment. |
-| T201–T203, T206–T207, T209, T212–T214, T216 | Retained | V2 language, finite streams, Decimal and native gates remain at their milestones. |
+| T201–T203, T206–T207, T209, T212–T214 | Retained | V2 language, finite streams, Decimal and native gates remain at their milestones. |
+| T216 | Revised in place | C12-01 consumes existing finite-stream, profile-4, evidence-2 and protected review rules in V2 distribution; rejects legacy loops/forged checkout review. Depends on T215 and blocks T301 unchanged; A12-01. |
 | T204, T215 | Revised in place | T204 direct Blocks mirror corrected only; T215 retains 24-task/ten-seed strata and adopts five-arm algorithm-v2-r3 (1,200 runs), pure-policy/Git variants and T061 harness reuse. No dependency moves. |
 | T205, T208, T210 | Revised in place | Documentation-only stream ownership and unified semantic submodule corrections, no semantic or dependency change. |
 | T211 | Revised in place | Enable language-2 typed bodies under profile4 in addition to unchanged legacy protocol2. |
 | T301–T303 | Retained | V3 bug-fix, CoW and profiling gate remains before V3 features. |
-| T304–T307 | Revised in place | Unified `wolio-semantic` ownership; crypto remains a library boundary and does not claim chain consensus/custody. |
+| T304–T307 | Revised in place | Unified `wolio-semantic` ownership; crypto remains a library boundary and does not claim chain consensus/custody. C12-02 adds T304's unresolved clamp mode/diagnostic conflict pointer only; no replacement semantics adopted. |
 | T308–T311 | Revised in place | Unified semantic paths; named adapter/enforcer and evidence tuple are required. T311 interpreter/adapter scope remains separate from T314. |
 | T312, T314 | Retained | Fuzz and full native parity ownership remains. |
 | T315 | Revised in place | C11-01/02: industrial-v3-r3 retains 30-task/ten-seed strata, five arms (1,500 runs), real adapter/oracle/runtime prerequisites and T061 harness reuse; W01–W16 coverage and negotiated profile4 release checks explicit. |
@@ -139,6 +140,7 @@ proposed. Every row's release impact and owner decision is ADR-014's cited entry
 | [03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md) | C10-06/07; same DAG with exact service ownership and staging |
 | [04-tasks/EXECUTION_CONTRACTS.md](../04-tasks/EXECUTION_CONTRACTS.md) | C10-06; legal ID allocation/readiness and one implementation owner |
 | [04-tasks/V1-TASKS.md](../04-tasks/V1-TASKS.md) | C10-06/07; non-normative milestone/dependency/layout mirror |
+| [04-tasks/V2-TASKS.md](../04-tasks/V2-TASKS.md) | C12-01; five-arm benchmark and protected V2 release navigation mirror; task contracts retain authority |
 | [04-tasks/task-index.md](../04-tasks/task-index.md) | C10-06; task allocation/path/dependency mirror, not status |
 | [05-quality/ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) | C10-01–08; A10 fixture families/completion/release evidence, not executed results |
 | [05-quality/DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md) | C10-01–08; A10 fixture families/completion/release evidence, not executed results |
@@ -191,3 +193,37 @@ only T001's dependency note now names the revision-3.0 candidate and explicitly
 retains the pending revision-2.1 acceptance record. Five candidate additions still
 have no live status row and are never inferred READY.
 Session 12 still audits adversarial readiness; no freeze or implementation follows.
+
+## Session 12 final audit disposition
+
+ADR-014 C12-01 repairs stale release/navigation prose against existing owners;
+C12-02 records an unresolved semantic conflict rather than choosing behavior.
+The [final audit](../../.execution/reports/PREP-0027.md) covers twenty scenarios and
+B01–B30 with expected fixtures, limitations and actual checks. It is not a new
+normative registry. The Session-11 handoff above is retained as dated history.
+
+| Changed authority / task | Disposition / compatibility / acceptance |
+|---|---|
+| ADR-014, DOCUMENT_AUTHORITY | C12-01/02 and audit outcome; preparation complete, D12-02 unresolved, no owner acceptance |
+| T216 | Revised in place, existing CORE_V2 stream/legacy rejection, T025 admission/T032 evidence/T046 protected disposition/T211 profile4 reused; A12-01; no dependency/ID change |
+| T304 | Open-items pointer to D12-02; unqualified clamp fault remains disputed, no silent semantic/code change; V3-STD/native mode amendment still required |
+| BASELINE-V1, APPROVAL_MATRIX_V1, LOCAL_PROTOCOL_V1, RELEASE_CRITERIA | Remove undefined release-command examples; G4 packaging remains T074/T216/T315, G5 separate; no new CLI/schema |
+| V1-TASKS, V2-TASKS | Non-normative mirrors: T063/T074→T201, five paired seeds/five arms, V2 pure/Git versus V3 live I/O, lock1→2 and protected V2 distribution |
+| ACCEPTANCE_MATRIX, DEFINITION_OF_DONE | A12-01 release regression design and explicit unresolved audit outcome, no test result or completeness claim |
+| REVISION-3-MIGRATION | Covers these source/task dispositions and retains earlier lineage; inventory is not task status |
+
+All compatibility axes and the 73-task/77-edge DAG remain unchanged. Existing
+PREP-0017/0020/0023/0026 textual conflicts have candidate resolution addenda.
+[D12-02](../../.execution/blockers/PREP-0027-final-audit-conflicts.md) is still an
+active documentation conflict affecting T304 and dependent V3 completion; it is
+not an optional target deferral or permission to bypass the task. The technical
+contract owner must settle ordinary/fuzz invalid-range behavior, diagnostic and
+compatibility in one coordinated amendment before closing it.
+
+Owner review still decides roadmap/baseline adoption, workload/policy/oracle,
+production adapter/enforcer/isolation, default/delegation and data authority.
+Concrete financial or future-target support is incomplete without those inputs;
+X9/target deferrals retain EXTENSION_BOUNDARIES reopen criteria and do not gate
+unrelated supported scope. PREP-0027/current-state and one preparation row record
+this audit; all Tnnn live rows and the pending revision-2.1 acceptance record are
+preserved byte-for-byte. No freeze, implementation, release or deployment follows.

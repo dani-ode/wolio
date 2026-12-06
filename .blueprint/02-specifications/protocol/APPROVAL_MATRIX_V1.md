@@ -121,7 +121,7 @@ in `wolio.toml`, specifically:
 2. Atomically with publication, the agent runtime records an append-only audit record in `.wolio-log/`:
    - Plan hash, diff hash, base/result snapshots, actor, affected IDs, evidence references, and timestamp.
 3. Review status `pending` does NOT block local developer workflows or local testing.
-4. However, `pending` or `rejected` review records strictly block production release packaging (`wolio release`) and official baseline acceptance.
+4. However, `pending` or `rejected` review records strictly block toolchain release packaging and official baseline acceptance. Packaging is owned by T074/T216/T315; this does not define a release CLI.
 5. The repository owner records disposition:
    - `pending -> accepted`: Clears release eligibility gating.
    - `pending -> rejected`: Requires a new repair or revert plan against the current snapshot; never silently rolls back downstream work.

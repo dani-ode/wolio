@@ -193,3 +193,16 @@ It cannot replace a positive workload run. Missing external tools/services/model
 or oracle are blocked/not_run, and an incomplete campaign cannot pass task completion.
 Negative or inconclusive comparative performance is published and does not itself
 block technical release. All-arm runtime/cost/support limitations stay visible.
+
+## Session 12 release regression design
+
+| Case / family | Expected acceptance and rejection | Owner / limitation |
+|---|---|---|
+| A12-01 V2-NATIVE/TOOL/AGENT/EVID | T216 clean install executes the retained version-1 core workflow and version-2 finite pure stream/Decimal workflow; rejects legacy loop syntax, later language bodies and unsupported assurance consumers. Profile 4 preserves independent schema axes. Forged accepted checkout logs, missing/pending/rejected protected disposition and stale/missing/unknown/not_run required evidence cannot pass G4. Missing host controls deny invocation; local G3 eligibility and G5 deployment remain separate. | T216 consumes T025 admission, T032 evidence, T046 review and T211 language-2/profile-4 support. No new language, CLI, schema, controller or dependency; actual host/keys/license/toolchain still required. Expected fixtures only, not executed results. |
+
+The final audit's twenty scenarios and B01–B30 reconciliation are in
+[PREP-0027](../../.execution/reports/PREP-0027.md); they index existing A10/A11
+families without creating another normative evidence model. D12-02 in the
+[conflict record](../../.execution/blockers/PREP-0027-final-audit-conflicts.md)
+leaves T304 clamp mode/diagnostic acceptance unresolved; no passing fixture or
+replacement semantic rule is claimed for it.

@@ -30,4 +30,7 @@ Documentation links/ID/DAG checks are preparation evidence only. Common Rust che
 are not production enforcer/oracle/adapter/runtime evidence. No claim of blueprint
 complete while owner selections, supported target, task prerequisite or authority
 are missing. Deferred extensions have reason/reopen trigger and do not block
-unrelated scope. Sessions 11–12 and owner acceptance remain outstanding.
+unrelated scope. Sessions 11–12 are recorded as preparation in PREP-0026/0027;
+the [final audit](../../.execution/reports/PREP-0027.md) retains D12-02 as an
+unresolved semantic conflict and lists owner decisions. It does not declare the
+blueprint complete, frozen or implementation-ready. Owner acceptance is pending.

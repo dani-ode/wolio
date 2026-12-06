@@ -1,5 +1,27 @@
 # Current state
 
+2026-12-05: [PREP-0027](reports/PREP-0027.md) completes Session 12 as the final
+documentation-only adversarial audit of WOLIO-BLUEPRINT-RESTRUCTURE guide v2.
+Twenty scenarios and B01–B30 map authority, applicability, decisions, enforcers,
+evidence, gates, tasks, fixture designs and limitations. ADR-014 C12-01 reconciles
+T216 V2 distribution with finite streams, profile-4 compatibility, current evidence
+and protected review state; navigation/undefined release-CLI examples are corrected.
+The 73-task/77-edge candidate DAG and all live Tnnn rows are unchanged.
+
+The audit found an unresolved semantic conflict: T304's ordinary invalid-range
+clamp abort uses fuzz-only CONTRACT-002. ADR-014 C12-02 and
+[D12-02](blockers/PREP-0027-final-audit-conflicts.md) record exact sources and the
+required coordinated mode/diagnostic amendment; dependent implementation decisions
+stop until resolution. The candidate can be reviewed with explicit gaps but is
+not declared complete, ready to freeze or implementation-ready. Production payment
+policy/oracle/adapter/enforcer/isolation, delegation/data authority and later target
+choices remain open for their claims. Owner acceptance remains pending; the
+predecessor baseline-acceptance record is preserved. No compiler/runtime, sandbox,
+benchmark, release, deployment, commit or push occurred. Next is D12-02 amendment
+and owner review, not automatic T001 or another implementation session.
+
+The Session-11 entry below is the prior handoff, retained as dated history.
+
 2026-12-05: [PREP-0026](reports/PREP-0026.md) completes Session 11 as a
 documentation-only task/benchmark audit. The immediate task DAG has no unknown
 dependencies or cycles; stale direct `Blocks` mirrors were corrected. T025/T035/

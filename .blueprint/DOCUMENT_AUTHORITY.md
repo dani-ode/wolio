@@ -243,3 +243,23 @@ Historical four-arm designs remain history; no language, protocol, evidence,
 Context Spine, ABI, persisted-data or target schema changes. Session 11 is
 documentation preparation; Session 12 adversarial readiness audit and owner
 acceptance remain pending, with live task states unchanged.
+
+## 15. Revision 3.0 Session 12 adversarial audit
+
+ADR-014 C12-01 reconciles T216 release/clean-install prose with existing finite
+streams, negotiated assurance compatibility, current evidence and protected
+review authority; A12-01 is an expected regression design. Undefined release-CLI
+examples and stale navigation mirrors are corrected without new semantics,
+schema, task IDs or dependency edges. REVISION-3-MIGRATION covers every touched
+authority/task and retains previous migration history.
+
+[PREP-0027](../.execution/reports/PREP-0027.md) completes the twenty-scenario and
+B01–B30 documentation audit. It identifies an unresolved clamp execution-mode/
+diagnostic conflict in T304, recorded as ADR-014 C12-02 and
+[D12-02](../.execution/blockers/PREP-0027-final-audit-conflicts.md). Dependent
+implementation decisions stop until coordinated semantic amendment; no replacement
+behavior is inferred. This candidate is available for owner review with explicit
+gaps, not declared complete or ready to freeze. Workload/policy/oracle/enforcer,
+delegation/data/target choices and owner acceptance remain open as applicable.
+No compiler/runtime/evaluation result, Tnnn state change or deployment authority
+is asserted by this audit.

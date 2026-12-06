@@ -246,8 +246,8 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
 - **Bounded areas:** `benchmarks/corpus`
 - **Acceptance families:** `BENCH` (corpus and 10-task eligibility)
 - **Self-contained contract:**
-  - Freeze the 10-task contract-and-protocol benchmark corpus, prompts, starter workspaces, and independent hidden acceptance tests across Wolio, Go, Rust, and TypeScript.
-  - Record SHA-256 manifests of all inputs; exclude tasks requiring loops or external I/O (scheduled for V2 `T215`).
+  - Freeze the 10-task workflow corpus, prompts, starter workspaces, and independent hidden acceptance tests across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript.
+  - Record SHA-256 manifests of all inputs; finite stream/Decimal/Git variants belong to V2 T215 and real external I/O/transaction variants to V3 T315 under BENCHMARK_PLAN.
 
 ### T061: Implement isolated Wolio, Go, Rust and TypeScript benchmark runners
 - **Depends on:** `T060` | **Blocks:** `T062`
@@ -257,7 +257,7 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
   - Build reproducible runner harness running Wolio and baseline languages (Go, Rust, TypeScript) under strictly equivalent constraints.
   - Enforce frozen model settings, 3-repair budget, 10-minute timeout, randomized execution order, and hidden-test isolation; capture detailed telemetry.
 
-### T062: Execute 10 paired benchmark runs per arm and archive raw records
+### T062: Execute five paired seeds per task across five arms and archive raw records
 - **Depends on:** `T061` | **Blocks:** `T063`
 - **Bounded areas:** `benchmarks/results`
 - **Acceptance families:** `BENCH` (complete runs including failures)
@@ -266,7 +266,7 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
   - Archive all raw JSONL records without selective omission; record every timeout, tool error, and repair exhaustion.
 
 ### T063: Compute paired bootstrap intervals and publish the M06 evaluation report
-- **Depends on:** `T062` | **Blocks:** none
+- **Depends on:** `T062` | **Blocks:** `T201` (with T074 and owner V2 gate acceptance)
 - **Bounded areas:** `benchmarks/analysis`, evaluation documentation
 - **Acceptance families:** `BENCH` (intervals, negative findings); completes M06
 - **Self-contained contract:**
@@ -282,7 +282,7 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
 - **Bounded areas:** package (`crates/wolio-package`), resolver (`crates/wolio-semantic`, resolver submodule), CLI (`crates/wolio-cli`)
 - **Acceptance families:** `PKG` (graph, conflicts, imports)
 - **Self-contained contract:**
-  - Resolve Git repository package dependencies deterministically; generate and parse canonical `wolio.lock` (schema version 1).
+  - Resolve Git repository package dependencies deterministically; retain legacy lock schema 1 and explicitly migrate adopted assurance scope to schema 2 per PACKAGE_MANAGER_SPEC.
   - Enforce flat module imports across locked closure with collision rejection; expose `wolio add`, `remove`, `list`, `info`, and `graph`.
 
 ### T071: Enforce Git package integrity, content-addressed cache and offline install
@@ -310,7 +310,7 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
   - Implement workspace rename emitting versioned edits with explicit old/new `sym_` identity mappings, rejecting stale document versions.
 
 ### T074: Package Linux x86_64 release artifacts, checksums and clean-install verification
-- **Depends on:** `T073` | **Blocks:** none
+- **Depends on:** `T073` | **Blocks:** `T201` (with T063 and owner V2 gate acceptance)
 - **Bounded areas:** release packaging, user/install documentation, CI workflows
 - **Acceptance families:** `TOOL` (clean install); completes M07 and full V1
 - **Self-contained contract:**

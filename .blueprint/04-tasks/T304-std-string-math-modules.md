@@ -90,5 +90,8 @@ Evidence: `.execution/reports/T304.md` with `V3-STD` (`std::string`, `std::math`
 
 ## Dependencies and open items
 - Depends on: T303; blocks: T305.
-- Open: none.
+- Open: [PREP-0027 D12-02](../../.execution/blockers/PREP-0027-final-audit-conflicts.md)
+  records the unresolved ordinary-mode clamp fault versus fuzz-only CONTRACT-002
+  conflict. Stop implementation decisions depending on it until a coordinated
+  semantic/diagnostic amendment; no replacement behavior is inferred here.
 

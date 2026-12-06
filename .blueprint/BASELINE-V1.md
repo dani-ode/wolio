@@ -53,7 +53,7 @@ its gate. The compiler/verifier, runtime, adapters, backend, and policy/oracle a
 distinct trusted components with stated responsibilities; structurally valid IR or
 schema does not prove semantic or business correctness. Acceptance of a source
 mutation, release of the Wolio toolchain, and deployment of a banking or fintech
-application are separate decisions. A compiler check or `wolio release` result
+application are separate decisions. A compiler check or toolchain packaging result
 never grants production deployment authorization.
 
 The systems/AI boundary in [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)

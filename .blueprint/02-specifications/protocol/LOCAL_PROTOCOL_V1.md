@@ -211,7 +211,7 @@ deterministically from the AST diff according to `APPROVAL_MATRIX_V1.md`.
   Failed, missing, or `not_run` required evidence strictly blocks `finalize`.
 - `AUTO` and approved `HUMAN_REQUIRED` plans finalize without delay.
 - `POST_REVIEW` plans finalize and allow local build artifacts, while appending a durable
-  review ledger record. Release packaging (`wolio release`) remains gated until an owner
+  review ledger record. Toolchain release packaging remains gated until an owner
   records `accepted`.
 
 Before `apply` or `finalize`, evidence is bound to the applicable source/dependency,
