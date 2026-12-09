@@ -341,3 +341,46 @@ policy and permission. No compiler/finalize/release result grants G5.
 
 Concrete existing syntax/type/scope/stale/integrity/analysis triggers retain their
 codes; these allocations do not change LINT-005 or heuristic ANALYZER-005.
+
+## Session 2 producer, authority and proof boundary (ADR-015)
+
+[EXECUTION_TRUST_V1](../../03-implementation/EXECUTION_TRUST_V1.md) owns the
+thirteen actor boundaries. A record is admitted only from its scoped installed
+producer through the trusted collector. The consumer checks producer identity,
+role/scope, actual invocation/artifact binding, independent oracle lineage and
+complete required-set coverage; a signature, AI confidence or schema-valid file
+alone is insufficient. Generator/Critic proposals are not self-admitted evidence.
+
+Human business answer, adoption and POST_REVIEW disposition are authority facts,
+not method review technical correctness. Method `review` remains a scoped,
+attributed analysis record; it never requests human source/diff/implementation
+inspection or substitutes for checks, oracle or proof. A valid decision/accepted
+disposition may coexist with technical fail/unknown/not_run and an ineligible gate.
+
+Existing schema-2 authority and requirement_scope/manifest_decision/policy_oracle
+input references bind the protected answer's interpretation, requirement revision,
+project/root/tenant/claim, issuer/delegation, validity/expiry, revocation and epoch
+per ASSURANCE_PROTOCOL_V4. No new envelope keys or statuses are introduced here.
+Expiry/revocation or any changed bound authority invalidates affected eligibility;
+retained historical pass does not refresh it. Failed/unknown child records remain
+immutable. New execution can produce a separate pass only with actual admitted
+results on the current tuple; no edit, averaging or reinterpretation changes old
+failure into success. Required set still includes anchored requirements whose
+source/symbol/manifest/descriptor pointer was removed.
+
+Methods remain static/runtime_guard/test/property_fuzz/review and statuses
+pass/fail/not_run/unknown. Tests and fuzz pass mean recorded cases only. Static
+IR validation means structural invariants only. None can be labeled deductive
+proof, certificate-verified, model-checked or translation-validated. This session
+does not define those semantics, artifacts or trusted checker methods. A required
+proof with unavailable checker/method has no proof record: retain not_run for the
+unexecuted check and unknown adequacy, so the affected gate is ineligible. Do not
+encode an unsupported proof as static/review pass. Future proof admission needs
+an explicit versioned method/artifact/verifier design; a solver's success text
+alone is insufficient. No proof of pure behavior supplies database/adapter or
+production-guard coverage.
+
+L consumes complete current aggregates and protected business disposition before
+G4 action; E cannot authorize deployment. G5 separately requires authorized
+operator/environment and current technical checks. No authority event can waive
+a failed technical gate, and no technical gate grants business permission.

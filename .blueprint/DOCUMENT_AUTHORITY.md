@@ -263,3 +263,24 @@ gaps, not declared complete or ready to freeze. Workload/policy/oracle/enforcer,
 delegation/data/target choices and owner acceptance remain open as applicable.
 No compiler/runtime/evaluation result, Tnnn state change or deployment authority
 is asserted by this audit.
+
+## 16. Session 2 trust and responsibility amendment (2026-12-09)
+
+[ADR-015](01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md)
+records the explicit old/new trust rules following PREP-0028. Read it alongside
+ADR-014 before affected review/authority work. EXECUTION_TRUST_V1 additionally owns
+the thirteen actor input/decision/write/evidence/verifier boundaries; approval,
+protocol, semantic-input and evidence owners retain their existing authority.
+No human code review is part of the product workflow. POST_REVIEW retains protected
+business disposition and gate timing, with separate machine technical acceptance.
+T073 rename is mechanically validated. C28-03 receives that explicit resolution;
+C28-01/02 and D12-02 remain open, so no readiness/freeze claim follows.
+
+ASSURANCE_PROTOCOL_V4 requires business-authority-only-v1 for this strict workflow
+without new closed keys or schema versions; unsupported consumers reject the claim.
+Proof-verifier is a future trust role, not an implemented checker/new evidence
+method. Formal semantics, ladder, artifact/method/status migration and proof task
+allocation remain later design. The draft constitution is not adopted wholesale.
+The migration register and PREP-0029 list changed paths, compatibility, acceptance
+fixture designs and actual documentation checks. Owner acceptance and all Tnnn
+states remain unchanged; no implementation, release or deployment is authorized.

@@ -57,3 +57,14 @@ local workflow; interactive authority/dialogue is M04 and live payment needs
 selected V3 adapter/policy/oracle/runtime evidence. G5 deployment has separate
 operator/environment authority; G4 distribution/clean-install never grants it.
 No new release CLI or default legal/currency/crypto policy is introduced.
+
+## Session 2 machine acceptance and business disposition
+
+ADR-015 and APPROVAL_MATRIX make POST_REVIEW a protected business distribution
+choice. Accepted disposition clears only that requirement. The release controller
+must independently check complete current technical evidence, artifact bindings,
+producer trust, expiry/revocation and authority before publishing; pending/rejected
+still blocks G4. Human source/diff/implementation review cannot replace a failing
+or missing check. Unsupported formal proof remains unknown/not_run and blocks
+any claim requiring it. No release or deployment controller is installed by this
+amendment; G5 remains separate operator/environment authorization and evidence.

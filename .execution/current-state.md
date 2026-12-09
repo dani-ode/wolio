@@ -1,5 +1,23 @@
 # Current state
 
+2026-12-09: [PREP-0029](reports/PREP-0029.md) completes Session 2 trust and
+responsibility design as a revision-3.0 candidate documentation amendment.
+[ADR-015](../.blueprint/01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md)
+defines thirteen actor boundaries, strict business-only human authority, machine
+implementation acceptance and protected scoped/expiring/revocable answers.
+POST_REVIEW retains its business disposition and gate timing; no human code review
+is an acceptance step. C28-03 receives an explicit candidate resolution; C28-01/02
+and D12-02 remain open. Protocol adds negotiated business-authority-only-v1 without
+new wire keys/schema versions; older consumers reject this claim. Evidence retains
+existing methods/statuses and forbids test/fuzz-to-proof promotion. Proof verifier
+is a future design role; Session 3 must define semantics/ladder/artifacts/checkers
+and compatibility before proof implementation allocation. Narrow task handoffs and
+S2-01–12 acceptance designs do not change IDs/dependencies/milestones or Tnnn rows.
+Owner baseline acceptance remains pending and the constitution remains a draft.
+No compiler/runtime/formal verifier/release/deployment was implemented or run.
+
+The Session-1 entry below is retained as dated history.
+
 2026-12-08: [PREP-0028](reports/PREP-0028.md) records Session 1 of the new
 product-constitution audit as documentation preparation only. The 23-claim matrix
 separates designed enforcers from absent implementation evidence, compares

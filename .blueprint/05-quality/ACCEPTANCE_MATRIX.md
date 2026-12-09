@@ -206,3 +206,24 @@ families without creating another normative evidence model. D12-02 in the
 [conflict record](../../.execution/blockers/PREP-0027-final-audit-conflicts.md)
 leaves T304 clamp mode/diagnostic acceptance unresolved; no passing fixture or
 replacement semantic rule is claimed for it.
+
+## Session 2 trust-boundary acceptance (AGENT/EVID/TOOL, ADR-015)
+
+S2 labels are local fixture designs, not diagnostics, implementation results or
+new task IDs. Missing positive runtime/checker evidence remains not_run/unknown;
+a passing denial fixture cannot supply it.
+
+| Case | Required acceptance / adversarial rejection | Existing owner / limitation |
+|---|---|---|
+| S2-01 policy tamper | Generator cannot rewrite/adopt a weaker policy/oracle to pass; legitimate separately authorized business revision invalidates evidence and retains failure history | T046 authority, T036 derivation, T032 evidence |
+| S2-02 oracle laundering | Reject candidate-derived expected outputs and shared-model Critic declared independent; generator tests can yield observations, not independent business oracle | T032 collector/provenance; T025 host controls |
+| S2-03 requirement deletion | Remove symbol/test/descriptor/manifest pointer: protected requirement/root remains, missing implementation visible and gate ineligible; retirement requires authenticated lineage | T036 consumes protected T046 anchor, T032 coverage |
+| S2-04 result rewrite | Reject generator write to collector/result/producer/config; keep fail/unknown children and original provenance. Fresh admitted rerun may separately pass | T025 isolation, T032 aggregation; no imaginary run |
+| S2-05 proof overclaim | Test/fuzz/IR-shape pass cannot be presented as proof/certificate/translation validation or external invariant coverage; unavailable required proof blocks | T032 output/boundary, T050 structural IR only; future proof checker unallocated |
+| S2-06 business dialogue | Present source of business need, revision, choices/consequences, risk and Scope; authentic unambiguous answer adopted, valid answer reused, then autonomous repair/checks | T047 presentation, T046 activation; no actual business policy selected here |
+| S2-07 scope and lifetime | Wrong role/tenant/root/claim/revision, omitted expiry policy, revoked/expired answer, stale predecessor/epoch or replayed receipt cannot authorize new action; tenant null is not wildcard | T046 lifecycle; T042 existing mutation approval checks |
+| S2-08 ambiguity and unsupported | Silence/ambiguous answer stays unresolved; missing technical checker/runtime returns technical limitation and gate blocked, never asks a human to inspect code or certify correctness | T047 classes, T046 adoption |
+| S2-09 business disposition | POST_REVIEW local G3 may pass while pending blocks G4; accepted business disposition with technical failure still blocks release; agent cannot self-dispose | T044 consumes T046, T074/T216/T315 consume release rules |
+| S2-10 old consumer | Require business-authority-only-v1; old profile-4/legacy client rejected without retry dropping claim requirements. No added closed payload fields | T040 negotiation, T047 dialogue |
+| S2-11 machine rename | Valid versioned rename updates references and identity provenance mechanically, no human source/diff review; stale/invalid rename rejected | T073 TOOL; no new rename semantics |
+| S2-12 release separation | Valid business answer/static check/release receipt alone never grants deployment; privileged host/producer compromise remains explicit TCB limit | T032 aggregate, T074/T216/T315 G4; production G5 operator environment remains external |
