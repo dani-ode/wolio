@@ -18,6 +18,7 @@ Those historical sections do not define executable task requirements.
 1. **Authority & Version Baselines:**
    - This register (`DOCUMENT_AUTHORITY.md`)
    - [ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md): current revision-3.0 candidate changes and compatibility, before retained earlier decisions.
+   - [ADR-015](01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md) and [ADR-016](01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md): subsequent candidate trust, assurance-ladder and formal-claim amendments.
    - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
    - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
    - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
@@ -36,6 +37,7 @@ Those historical sections do not define executable task requirements.
    - Agent Protocol & Mutation Schema: [02-specifications/protocol/LOCAL_PROTOCOL_V1.md](02-specifications/protocol/LOCAL_PROTOCOL_V1.md), [02-specifications/protocol/MUTATION_SCHEMA_V1.md](02-specifications/protocol/MUTATION_SCHEMA_V1.md), [02-specifications/protocol/APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md)
    - Package Manager: [02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md](02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md)
    - Diagnostics & Evidence: [02-specifications/verification/DIAGNOSTIC_SPEC.md](02-specifications/verification/DIAGNOSTIC_SPEC.md), [02-specifications/verification/EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md)
+   - Assurance levels, formal assessment and proof admission design: [02-specifications/verification/ASSURANCE_MODEL.md](02-specifications/verification/ASSURANCE_MODEL.md)
    - Version Boundaries: [02-specifications/EXTENSION_BOUNDARIES.md](02-specifications/EXTENSION_BOUNDARIES.md)
 3. **Implementation, Quality & Delivery:**
    - [03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md)
@@ -284,3 +286,17 @@ allocation remain later design. The draft constitution is not adopted wholesale.
 The migration register and PREP-0029 list changed paths, compatibility, acceptance
 fixture designs and actual documentation checks. Owner acceptance and all Tnnn
 states remain unchanged; no implementation, release or deployment is authorized.
+
+## 17. Session 3 assurance-ladder amendment (2026-12-10)
+
+[ADR-016](01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md)
+explicitly separates ten assurance methods and nine logical assessment statuses
+from existing evidence execution enums. ASSURANCE_MODEL owns obligation-specific
+claim/TCB/soundness and formal artifact/verifier admission design. EVIDENCE_MODEL
+retains schema 2, trusted collection and aggregation; no formal result is admitted
+through legacy static/review or a renamed pass. New formal transport/encoding and
+implementation tasks require a later coordinated amendment. T032/T050 handoffs
+limit claims without allocating proof support; G1–G5 and human business-only
+authority remain. C28-01/02 and D12-02 remain open; PREP-0030 records compatibility
+resolution, expected acceptance designs and actual documentation checks. Detailed
+semantic categories remain Session 4. No baseline acceptance or Tnnn state changes.

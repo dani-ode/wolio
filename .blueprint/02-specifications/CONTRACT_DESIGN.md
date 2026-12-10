@@ -252,3 +252,14 @@ APPROVAL_MATRIX owns disposition, ASSURANCE_PROTOCOL_V4 owns authentic answer
 scope/expiry/revocation, EXECUTION_TRUST owns actors and EVIDENCE_MODEL owns
 admission/aggregation. Source-language clauses and production enforcement remain
 unchanged; no new proof semantics follow from the trust amendment.
+
+## Session 3 assurance-method boundary
+
+[ASSURANCE_MODEL](verification/ASSURANCE_MODEL.md) and ADR-016 define the new
+candidate ladder and formal admission design. Optional source requires/ensures
+remain fuzz-only in supported CORE modes; no production guard, SMT meaning or
+proof method is inferred from their syntax. Closed enum/refinement membership
+does not itself supply a relation between old/new state or a cross-record ledger
+enforcer. Required formal behavior with missing semantics/verifier remains
+unknown/not_run and blocks its claim. C28-01's older transition overclaim and
+D12-02's clamp mode conflict remain recorded for explicit coordinated resolution.

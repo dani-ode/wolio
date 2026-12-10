@@ -68,3 +68,20 @@ still blocks G4. Human source/diff/implementation review cannot replace a failin
 or missing check. Unsupported formal proof remains unknown/not_run and blocks
 any claim requiring it. No release or deployment controller is installed by this
 amendment; G5 remains separate operator/environment authorization and evidence.
+
+## Session 3 method-specific release eligibility
+
+[ASSURANCE_MODEL](../02-specifications/verification/ASSURANCE_MODEL.md) A01–A10
+defines distinct obligation coverage and claim limits. Release requires the full
+method-compatible vector, not the highest level or an average. Pure proof cannot
+replace production adapter/database enforcement; differential tests/IR structure
+cannot replace required translation validation. Formal proof requires the exact
+theorem, semantics/premises, snapshot and actual trusted verifier result. All
+claims include obligation, enforcer, method, scope, trusted base, snapshot and
+evidence. Unqualified verified/certified claims are rejected.
+
+Current schema-2/profile-4 consumers have no admitted formal-method encoding;
+any required formal claim remains not_run/unknown and blocks its affected gate
+until coordinated support exists. No status renaming, business disposition,
+compiler exit code or human code inspection clears that condition. This design
+amendment does not run or install a release controller; G5 remains separate.

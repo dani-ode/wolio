@@ -262,3 +262,32 @@ must design formal methods/status/artifacts and technical checker trust before a
 bounded proof roadmap can be proposed. Production policy/oracle/enforcer, delegated
 classes/lifetimes, operating risk and baseline acceptance remain business inputs.
 PREP-0029 records actual document checks; it supplies no executable assurance.
+
+## Session 3 assurance-ladder migration (ADR-016, 2026-12-10)
+
+| Changed source | Disposition / compatibility / consumer |
+|---|---|
+| ADR-016 (new), DOCUMENT_AUTHORITY | Explicit S3-01–06 decisions; register assurance design separately from encoded evidence; no wholesale constitution adoption |
+| verification/ASSURANCE_MODEL (new) | A01–A10, nine logical statuses, proof-obligation/artifact/verifier admission, TCB/soundness and method-specific gate vector; formal support remains unallocated |
+| EVIDENCE_MODEL | Preserve schema-2 execution enums; distinguish logical assessment, exact proof binding, invalid-certificate versus disproven and unsupported proof behavior |
+| CONTRACT_DESIGN | Existing optional clauses stay fuzz-only; no new production guard, transition relation or SMT meaning |
+| ASSURANCE_PROTOCOL_V4 | Closed keys/versions unchanged; formal results cannot masquerade as legacy pass; no weaker-claim retry or new feature string |
+| EXECUTION_CONTRACTS, T032/T050 | Narrow claim/non-promotion handoffs; same single evidence engine and structural IR verifier, no formal solver/kernel implementation scope |
+| ACCEPTANCE_MATRIX, RELEASE_CRITERIA | S3-01–16 expected scenarios and complete method-compatible gate vector; explicit future positive formal prerequisites, no simulated evidence |
+| REVISION-3-MIGRATION | This source/task disposition record; prior migration history retained |
+
+Policy/contract/evaluator 1, evidence 2, profile/mutation 4, CLI/diagnostic 2,
+Spine 2, lock 2, language/ABI/persisted-data/target axes retain their meanings.
+The new statuses are a logical design vocabulary, not admitted enum extensions.
+C30-01's compatibility tension is explicitly resolved by separating dimensions;
+exact future method/artifact formats, schema migration/negotiation, semantics,
+trusted checker/kernel selection and implementation allocation remain prerequisites.
+Current required formal claims stay not_run/unknown and gate ineligible.
+
+No task IDs/Depends-on edges/milestones move. T053 differential parity, T309 real
+integration, T311 transaction enforcement, T312 fuzzing and T320 actor traces
+retain existing ownership. S3 designs do not allocate formal implementation through
+those tasks. Session 4 owns detailed semantic categories. C28-01/02 and D12-02
+remain open; no candidate freeze, owner acceptance or Tnnn status update follows.
+[PREP-0030](../../.execution/reports/PREP-0030.md) records changed paths, checks
+and limitations; the conflict record preserves exact compatibility sources.

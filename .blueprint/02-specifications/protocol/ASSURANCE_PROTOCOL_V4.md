@@ -166,3 +166,16 @@ failed verification use unsupported/configuration_failure/verification_failure
 as appropriate, not ask_owner for technical certification. POST_REVIEW questions
 concern business distribution consequences; accepted disposition and technical
 pass remain separate. LOCAL_PROTOCOL and APPROVAL_MATRIX gate timing is retained.
+
+## Session 3 formal-claim compatibility boundary
+
+[ADR-016](../../01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md)
+and [ASSURANCE_MODEL](../verification/ASSURANCE_MODEL.md) define logical assessment
+statuses and formal admission prerequisites, not new profile-4 keys or enum values.
+Gate.status still uses EVIDENCE_MODEL execution statuses. No formal method or
+certificate can be carried as a fabricated static/review pass. Current consumers
+cannot satisfy a required unsupported formal claim: preserve not_run/unknown,
+ineligible gates and the appropriate unsupported response; do not remove the
+requirement, retry a weaker claim or ask for human code review. A later coordinated
+versioned schema/negotiation amendment must precede real formal-result transport.
+No new negotiation feature string or version is allocated in Session 3.
