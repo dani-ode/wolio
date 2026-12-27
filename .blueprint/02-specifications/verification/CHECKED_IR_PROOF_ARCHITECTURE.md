@@ -13,9 +13,24 @@ revision, assumptions, enforcer, required method, and discharge edges.
 
 `CheckedWolioIr` is canonical and deterministic. It contains explicit values,
 control/state transitions, resource and transaction boundaries, actor messages,
-external calls, capability requirements, and observable error/fault behavior. It
-contains no unresolved policy, implicit effect, unsupported target operation, or
-unbound external invariant.
+external calls, capability requirements, and observable error/fault behavior
+according to the active language version (`V1` constructs in `M07-F`; `V2` pure
+predicates/finite streams and `V3` resources/transactions/actors/WIT as versioned
+extensions once their semantic tasks exist). It contains no unresolved policy,
+implicit effect, unsupported target operation, or unbound external invariant.
+
+### Relationship to `VerifiedWolioIr` (`T050`) and lowering (`T051`–`T053`, `T079`)
+
+`T050` (`crates/wolio-ir`) continues to own the structural `VerifiedWolioIr`
+consumed directly by core V1 native codegen (`T051`–`T053`) for empirical parity
+without requiring `M07-F`. `T075` (`crates/wolio-assurance`) constructs
+`CheckedWolioIr` as the canonical assurance projection bound to the exact `T023`
+semantic graph, `T036` protected obligation graph (`obl_`), compiler-derived
+`SPO` records (`wolio.spo.v1`), and `T050` `VerifiedWolioIr` snapshot digest.
+Core lowering (`T051`–`T053`) never self-certifies semantic preservation; when a
+formal lowering claim is required, `T079` independently validates the exact
+`CheckedWolioIr` snapshot against the `T053` target artifact and rejects any
+unsupported or meaning-changing lowering.
 
 ## Artifact and evidence formats
 

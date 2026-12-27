@@ -6,7 +6,7 @@
 | Milestone | `M05` |
 | Priority | `P0` |
 | Depends on | T034 |
-| Blocks | T051 |
+| Blocks | T051, T075, T079 |
 | Acceptance families | NATIVE (invalid IR and verified boundary) |
 | Bounded areas | IR (`crates/wolio-ir`) |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -83,7 +83,7 @@ cargo test --workspace
 Evidence: `.execution/reports/T050.md` with valid/invalid IR verifier fixtures.
 
 ## Dependencies and open items
-- Depends on: T034; blocks: T051.
+- Depends on: T034; blocks: T051, T075, T079.
 - Open: none.
 
 
@@ -110,12 +110,15 @@ scope/TCB/snapshot/evidence. T053 differential parity remains empirical. No sour
 to-VC, solver, proof kernel or verified-lowering implementation is assigned here;
 unsupported formal requirements stay unknown/not_run at the consuming gate.
 
-## Revision 3.0 Session 6 handoff
+## Revision 3.0 Session 6 handoff (`ADR-020`)
 
-T050 owns the structural `VerifiedWolioIr` boundary used by the V1 native
-pipeline. It does not own the canonical assurance `CheckedWolioIr`, proof
-artifact admission, trusted-kernel replay, bounded model checking, or
-translation validation. T075 consumes the semantic/obligation output and
-produces the separate assurance representation; T079 consumes T050/T053
-artifacts for per-lowering validation. Structural validity and parity remain
-distinct from formal semantic-preservation claims.
+- **Prior boundary:** Lowering checked M03 semantics to typed SSA-like IR and structurally verifying it to construct opaque `VerifiedWolioIr` for `T051`–`T053`, with non-promotion claim limits under `ADR-016`.
+- **New boundary:** Retains structural `VerifiedWolioIr` ownership unchanged for core V1 native codegen (`T051`–`T053`), and explicitly hands off immutable `VerifiedWolioIr` snapshots to optional `T075` (to build the separate canonical assurance `CheckedWolioIr` projection) and optional `T079` (for per-lowering translation validation).
+- **Owner:** `T050` (`crates/wolio-ir`) for structural SSA IR lowering and `VerifiedWolioIr` verification.
+- **Excluded owner:** `T075` (`crates/wolio-assurance`) owns canonical `CheckedWolioIr`, `SPO` (`wolio.spo.v1`), and assurance artifact admission; `T076`–`T078` own independent replay, model checking, and deductive proof; `T079` owns per-lowering translation validation. `wolio-ir` never imports `wolio-assurance` or LLVM.
+- **Dependency:** Depends on `T034`; blocks `T051` (core M05) and optional `T075`, `T079` (`M07-F`).
+- **Diagnostic/response:** Retains existing structural IR verifier rejections; no new diagnostic code.
+- **Evidence:** Scoped structural IR validity evidence bound to snapshot hash; never reported as semantic-preservation proof.
+- **Acceptance impact:** Retains `NATIVE` (`S3-03`) structural validity and mutated-IR rejection fixtures.
+- **Prerequisites:** Accepted revision-3.0 baseline and `T034`.
+- **Compatibility rule:** `VerifiedWolioIr` API and core `M05` pipeline remain unchanged; `T051`–`T053` do not require `M07-F`. Authority: [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [CHECKED_IR_PROOF_ARCHITECTURE](../02-specifications/verification/CHECKED_IR_PROOF_ARCHITECTURE.md).

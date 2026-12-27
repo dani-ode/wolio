@@ -93,7 +93,7 @@ chain. Each method is independently gated; a required assurance method blocks
 only the obligation/release gate that names it. T032, T050, T053, and T074 retain
 their existing owners and consume the explicit handoffs in their contracts.
 
-| T075 | [T075-checked-ir-artifact-admission.md](T075-checked-ir-artifact-admission.md) | T023, T036, T050 | canonical CheckedWolioIr and assurance-artifact admission |
+| T075 | [T075-checked-ir-artifact-admission.md](T075-checked-ir-artifact-admission.md) | T023, T036, T050 | canonical CheckedWolioIr, ObligationGraph (`obl_`), SPO (`wolio.spo.v1`), and assurance-artifact admission |
 | T076 | [T076-independent-trusted-verifier.md](T076-independent-trusted-verifier.md) | T075 | independent verifier and method-specific TCB declaration |
 | T077 | [T077-bounded-model-checking.md](T077-bounded-model-checking.md) | T075, T076 | bounded state/actor/transaction model-check artifacts |
 | T078 | [T078-deductive-proof-replay.md](T078-deductive-proof-replay.md) | T075, T076 | deductive obligations and replayable proof certificates |
@@ -210,11 +210,17 @@ flowchart TD
   T001 --> T002 --> T003 --> T004 --> T020 --> T021 --> T022 --> T023 --> T025 --> T024
   T024 --> T030 --> T031 --> T035 --> T036 --> T032 --> T033 --> T034
   T034 --> T040 --> T041 --> T046 --> T042 --> T043 --> T047 --> T044
-  T023 --> T075 --> T076
+  T023 --> T075
+  T036 --> T075
+  T050 --> T075
+  T075 --> T076
   T075 --> T077
+  T076 --> T077
   T075 --> T078
+  T076 --> T078
   T050 --> T079
   T053 --> T079
+  T076 --> T079
   T036 --> T046
   T046 --> T047
   T043 --> T044
@@ -238,4 +244,11 @@ analysis to T060/T061/T062/T063 and later dataset extensions to T215/T315.
 
 ## Session 6 formal-assurance allocation
 
-T075–T079 are allocated to `wolio-assurance` as optional claim producers. They do not block existing language/toolchain/release tasks and do not grant deployment authority. Their contracts require the accepted baseline, exact semantic snapshots, independent verifier inputs, and method-specific tools.
+`T075`–`T079` (`M07-F`) are allocated to optional workspace crate `crates/wolio-assurance`
+as optional claim producers outside the core 14-crate `T070`→`T074` release chain.
+They do not block existing language/toolchain/release tasks and do not grant
+deployment authority. `T075`–`T079` cover V1-present constructs in `M07-F` with
+version-gated extensions for V2/V3 constructs once those semantic tasks exist.
+Their contracts require the accepted revision-3.0 baseline, exact semantic
+snapshots, coordinated formal wire schemas (Session 9), independent verifier
+inputs, and pinned method-specific tools.

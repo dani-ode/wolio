@@ -210,22 +210,31 @@ implementation evidence or deployment authority is recorded here.
 ## Session 5 language assurance handoff
 
 The candidate [LANGUAGE_ASSURANCE_MODEL](02-specifications/LANGUAGE_ASSURANCE_MODEL.md)
-maps existing V1 constructs to structured proof obligations without adding proof
-or loop-invariant syntax. V1 owns refinement, checked arithmetic, explicit errors,
-effects, immutable state, and fuzz-only optional relational clauses. V2 owns pure
-predicates and finite-stream termination; V3 owns resource/transaction,
-capability/WASI, actor, property, and provenance boundaries. Cross-record and
-external business correctness remain named adapter/database/runtime or owner-policy
-obligations. This is a documentation handoff only; exact proof encoding, trusted
-verifier, task allocation, baseline acceptance, and implementation remain open.
+maps existing V1–V3 constructs to compiler-derived structured proof obligations
+(`SPO`, `wolio.spo.v1`) without adding general proof or loop-invariant syntax. V1
+owns refinement, checked arithmetic, explicit errors, effects, immutable state,
+and fuzz-only optional relational clauses. V2 owns pure predicates and finite-stream
+termination; V3 owns resource/transaction, capability/WASI, actor, property, and
+provenance boundaries. Cross-record and external business correctness remain named
+adapter/database/runtime or owner-policy obligations. Per `ADR-019`, `PREP-0039`,
+and `PREP-0044`, `SPO` derivation and formal-assurance admission are allocated to
+optional lane `M07-F` (`T075`–`T079`, `crates/wolio-assurance`), while exact
+serialized wire schemas (Session 9), pinned verifier/kernel selection, baseline
+acceptance, and implementation remain open prerequisites.
 
 ## Session 6 checked-IR and assurance-kernel allocation
 
-The owner amendment allocates an optional formal-assurance lane, T075–T079,
-without changing CORE_V1 language semantics or existing release dependencies.
-T075 admits canonical CheckedWolioIr and bound artifacts; T076 verifies them with
-an independent method-specific TCB; T077 handles bounded model checking; T078
-handles deductive proof replay; T079 handles per-artifact translation validation.
+The owner amendment (`ADR-019`, `PREP-0039`, reconciled by `PREP-0041`–`PREP-0044`)
+allocates an optional formal-assurance lane, `M07-F` (`T075`–`T079`), inside one
+optional crate (`crates/wolio-assurance`, outside the core 14-crate `M01`–`M07`
+build) without changing `CORE_V1` language semantics or existing core `T070`→`T074`
+release dependencies. `T075` projects canonical `CheckedWolioIr`, `ObligationGraph`
+(`obl_`), and `SPO` (`wolio.spo.v1`) from `T023`/`T036`/`T050` snapshots and admits
+bound artifacts (covering V1 constructs in `M07-F` with version-gated V2/V3
+extension slots); `T076` verifies them through an independent method-specific TCB;
+`T077` handles bounded finite state-transition model checking (with version-gated
+V3 actor/transaction model extensions); `T078` handles deductive proof replay;
+`T079` handles per-artifact translation validation against `T050`/`T053` outputs.
 These tasks do not claim a verified compiler, do not replace runtime/adapter/
-database enforcers, and do not authorize deployment. Baseline acceptance remains
-an independent prerequisite.
+database enforcers, and do not authorize deployment. Baseline acceptance and
+coordinated wire schemas (Session 9) remain independent prerequisites.

@@ -37,7 +37,7 @@ or external runtime features are not provided by this task.
 
 ## Acceptance and evidence
 
-Generator cannot write protected policy/oracle/harness/disposition; valid delegation reuses exact default without re-prompt; wrong tenant/role/epoch/expired/revoked answer denied; conflicting answers need supersession; crash at each pending activation recovers old or new consistent generation; ambiguous state denies gates. Reserved approval cannot publish another plan; key/clock rollback cannot restore revoked authority. Pending/rejected review blocks release but does not require code review for AUTO.
+Generator cannot write protected policy/oracle/harness/disposition; valid delegation reuses exact default without re-prompt; wrong tenant/role/epoch/expired/revoked answer denied; conflicting answers need supersession; crash at each pending activation recovers old or new consistent generation; ambiguous state denies gates. Reserved approval cannot publish another plan; key/clock rollback cannot restore revoked authority. Pending/rejected business-only `POST_REVIEW` disposition blocks release; no tier (`AUTO`, `POST_REVIEW`, or `HUMAN_REQUIRED`) requires or admits human source/diff/implementation code review (`ADR-015`).
 Record actual commands, positive/negative fixture inputs, protected producer and
 input digests, result and limitation. Missing tool/host/runtime remains blocked or
 not_run, never simulated pass. Static/host fixture tests are not production

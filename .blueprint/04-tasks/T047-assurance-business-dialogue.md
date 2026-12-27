@@ -24,7 +24,7 @@ Crate boundaries: [IMPLEMENTATION_SPECIFICATION_V1](../03-implementation/IMPLEME
 
 ## Self-contained scope and boundaries
 
-Implement profile-4 assurance assess/propose/question/receipt transport over T040 negotiation and T046 authority. Use schema-2 diagnostic/command views, source attribution, typed actions and redaction. Group/deduplicate by decision/root/tenant/revision/authority; reuse valid answers and delegated defaults. Present interpretation, choices, consequences and limits in business terms, no routine code/AST review. Separate unsupported/configuration/verification/internal failure from unresolved business policy. Adoption itself belongs only to authenticated T046 channel. Replay returns historical receipt without new execution or eligibility.
+Implement profile-4 assurance assess/propose/question/receipt transport over T040 negotiation and T046 authority. Use schema-2 diagnostic/command views, source attribution, typed actions and redaction. Group/deduplicate by decision/root/tenant/revision/authority; reuse valid answers and delegated defaults. Present interpretation, choices, consequences and limits in business terms, prohibiting human source/diff/AST/implementation review (`ADR-015`). Separate unsupported/configuration/verification/internal failure from unresolved business policy. Adoption itself belongs only to authenticated T046 channel. Replay returns historical receipt without new execution or eligibility.
 
 ## Diagnostics and compatibility
 

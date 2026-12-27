@@ -8,12 +8,13 @@ Every V1 core task (`T001`–`T074`) and optional formal-assurance task (`T075`�
 has its own complete, standalone self-contained contract file linked below:
 
 - **M01 (`T001`–`T004`):** [T001-workspace-skeleton.md](T001-workspace-skeleton.md), [T002-minimal-lexer.md](T002-minimal-lexer.md), [T003-minimal-parser-ast.md](T003-minimal-parser-ast.md), [T004-diagnostics-cli.md](T004-diagnostics-cli.md)
-- **M02 (`T020`–`T025`):** [T020-resolver-visibility.md](T020-resolver-visibility.md), [T021-nominal-record-enum-types.md](T021-nominal-record-enum-types.md), [T022-generics-match-result.md](T022-generics-match-result.md), [T023-semantic-identity-graph.md](T023-semantic-identity-graph.md), [T024-interpreter-run.md](T024-interpreter-run.md)
-- **M03 (`T030`–`T036`):** [T030-contract-predicates-guards.md](T030-contract-predicates-guards.md), [T031-errors-effects-dependencies.md](T031-errors-effects-dependencies.md), [T032-test-runner-evidence-verify.md](T032-test-runner-evidence-verify.md), [T033-inspect-impact-compatibility.md](T033-inspect-impact-compatibility.md), [T034-trial-examples-pilot.md](T034-trial-examples-pilot.md)
-- **M04 (`T040`–`T044`, `T046`/`T047`):** [T040-agent-envelopes-replay.md](T040-agent-envelopes-replay.md), [T041-typed-plans-ast-diffs.md](T041-typed-plans-ast-diffs.md), [T042-scope-approval-tiers.md](T042-scope-approval-tiers.md), [T043-transactional-apply-recovery.md](T043-transactional-apply-recovery.md), [T044-repair-finalize-review-analyzer.md](T044-repair-finalize-review-analyzer.md)
+- **M02 (`T020`–`T025`):** [T020-resolver-visibility.md](T020-resolver-visibility.md), [T021-nominal-record-enum-types.md](T021-nominal-record-enum-types.md), [T022-generics-match-result.md](T022-generics-match-result.md), [T023-semantic-identity-graph.md](T023-semantic-identity-graph.md), [T025-host-execution-admission.md](T025-host-execution-admission.md), [T024-interpreter-run.md](T024-interpreter-run.md)
+- **M03 (`T030`–`T036`):** [T030-contract-predicates-guards.md](T030-contract-predicates-guards.md), [T031-errors-effects-dependencies.md](T031-errors-effects-dependencies.md), [T035-assurance-input-normalization.md](T035-assurance-input-normalization.md), [T036-requirement-decision-evaluator.md](T036-requirement-decision-evaluator.md), [T032-test-runner-evidence-verify.md](T032-test-runner-evidence-verify.md), [T033-inspect-impact-compatibility.md](T033-inspect-impact-compatibility.md), [T034-trial-examples-pilot.md](T034-trial-examples-pilot.md)
+- **M04 (`T040`–`T044`, `T046`/`T047`):** [T040-agent-envelopes-replay.md](T040-agent-envelopes-replay.md), [T041-typed-plans-ast-diffs.md](T041-typed-plans-ast-diffs.md), [T046-protected-authority-controller.md](T046-protected-authority-controller.md), [T042-scope-approval-tiers.md](T042-scope-approval-tiers.md), [T043-transactional-apply-recovery.md](T043-transactional-apply-recovery.md), [T047-assurance-business-dialogue.md](T047-assurance-business-dialogue.md), [T044-repair-finalize-review-analyzer.md](T044-repair-finalize-review-analyzer.md)
 - **M05 (`T050`–`T053`):** [T050-typed-ir-verifier.md](T050-typed-ir-verifier.md), [T051-llvm-lowering.md](T051-llvm-lowering.md), [T052-runtime-abi-linking.md](T052-runtime-abi-linking.md), [T053-native-build-parity.md](T053-native-build-parity.md)
 - **M06 (`T060`–`T063`):** [T060-benchmark-corpus.md](T060-benchmark-corpus.md), [T061-baseline-runners.md](T061-baseline-runners.md), [T062-paired-benchmark-runs.md](T062-paired-benchmark-runs.md), [T063-benchmark-analysis-report.md](T063-benchmark-analysis-report.md)
 - **M07 (`T070`–`T074`):** [T070-git-resolution-lock.md](T070-git-resolution-lock.md), [T071-package-integrity-offline.md](T071-package-integrity-offline.md), [T072-formatter.md](T072-formatter.md), [T073-language-server.md](T073-language-server.md), [T074-release-distribution.md](T074-release-distribution.md)
+- **M07-F (optional formal assurance, `T075`–`T079`):** [T075-checked-ir-artifact-admission.md](T075-checked-ir-artifact-admission.md), [T076-independent-trusted-verifier.md](T076-independent-trusted-verifier.md), [T077-bounded-model-checking.md](T077-bounded-model-checking.md), [T078-deductive-proof-replay.md](T078-deductive-proof-replay.md), [T079-translation-validation.md](T079-translation-validation.md)
 
 These tasks become eligible upon owner baseline acceptance recorded in
 `.execution/baseline-acceptance.md`.
@@ -88,7 +89,7 @@ and records no business or deployment authority.
   - Enforce exhaustive pattern matching without wildcards/guards and enforce the Result-handling obligation (must match or forward).
 
 ### T023: Compute deterministic identities, snapshot graph and provenance model
-- **Depends on:** `T022` | **Blocks:** `T025`
+- **Depends on:** `T022` | **Blocks:** `T025`, `T075`
 - **Bounded areas:** `crates/wolio-semantic` (graph submodule), CLI (diagnostic targets)
 - **Acceptance families:** `ID`
 - **Self-contained contract:**
@@ -206,7 +207,7 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
 ## M05 — Native (`T050`–`T053`)
 
 ### T050: Implement typed IR lowering and the `VerifiedWolioIr` structural verifier
-- **Depends on:** `T034` | **Blocks:** `T051`
+- **Depends on:** `T034` | **Blocks:** `T051`, `T075`, `T079`
 - **Bounded areas:** IR (`crates/wolio-ir`)
 - **Acceptance families:** `NATIVE` (invalid IR and verified boundary)
 - **Self-contained contract:**
@@ -230,7 +231,7 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
   - Implement native runtime adapter for `console::print` and structured abort handlers (`WOLIO-RUNTIME-001`, `WOLIO-CONTRACT-002`..`004`); link runnable Linux x86_64 binaries.
 
 ### T053: Expose `wolio build` and pass interpreter/native release parity
-- **Depends on:** `T052` | **Blocks:** `T070`
+- **Depends on:** `T052` | **Blocks:** `T070`, `T079`
 - **Bounded areas:** CLI (`crates/wolio-cli`), `tests/native`
 - **Acceptance families:** `NATIVE` (all); completes M05
 - **Self-contained contract:**
@@ -319,9 +320,15 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
 
 ### M07-F — Optional formal assurance (`T075`–`T079`)
 
-See the individual contracts and the M07-F section in `task-index.md`. This
-lane has distinct owners and method-specific acceptance; it does not extend the
-core T070→T074 release chain implicitly.
+Optional workspace crate `crates/wolio-assurance` outside the core 14-crate
+`T070`→`T074` release chain. Each method is independently gated; a required
+formal method blocks only the obligation/release gate that names it.
+
+- **[T075](T075-checked-ir-artifact-admission.md):** Depends on `T023`, `T036`, `T050` | Blocks `T076`, `T077`, `T078` — canonical `CheckedWolioIr`, `ObligationGraph` (`obl_`), `SPO` (`wolio.spo.v1`), and assurance artifact admission (V1 constructs + version-gated V2/V3 extension slots).
+- **[T076](T076-independent-trusted-verifier.md):** Depends on `T075` | Blocks `T077`, `T078`, `T079` — independent trusted verifier boundary, replay receipts, and method-specific TCB manifests.
+- **[T077](T077-bounded-model-checking.md):** Depends on `T075`, `T076` | Blocks none — bounded finite state-transition model checking (V1 state transitions + version-gated V3 actor/transaction model extensions).
+- **[T078](T078-deductive-proof-replay.md):** Depends on `T075`, `T076` | Blocks none — deductive proof obligations and certificate/term replay through `T076`.
+- **[T079](T079-translation-validation.md):** Depends on `T050`, `T053`, `T076` | Blocks none — per-artifact `CheckedWolioIr` ↔ lowering translation validation with explicit unchecked downstream TCB boundaries.
 
 ## Revision 3.0 candidate additions
 

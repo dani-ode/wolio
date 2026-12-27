@@ -441,3 +441,23 @@ implementation readiness, and all Tnnn statuses remain unchanged.
 amendments covering owned behavior, exclusions, downstream handoffs, evidence and
 prerequisites. Their statuses remain PLANNED, not READY; no baseline acceptance or
 implementation evidence is asserted.
+
+2026-12-27: [PREP-0044](reports/PREP-0044.md) completes the pre-Session-7
+reconciliation of Sessions 1–6 across task contracts, crate DAG, conflicts, and
+execution registers. Optional crate `crates/wolio-assurance` (`M07-F`,
+`T075`–`T079`) is registered in `IMPLEMENTATION_SPECIFICATION_V1` without
+introducing cycles or altering the core 14-crate `M01`–`M07` build;
+`VerifiedWolioIr` (`T050`) vs `CheckedWolioIr` (`T075`), `obl_`/`SPO`
+(`wolio.spo.v1`) task ownership (`T023`/`T036`/`T075`), and V1-core vs
+version-gated V2/V3 staging in `T075`/`T077` are explicit. `T075`–`T079` are
+upgraded to full self-contained `TASK_TEMPLATE` contracts; `T023`/`T032`/`T036`/
+`T050`/`T053`/`T074` carry full `ADR-020` handoffs and synchronized `Blocks`;
+the five missing Mermaid edges in `task-index.md`, `V1-TASKS.md` links,
+`REVISION-3-MIGRATION.md`, `BASELINE-V1.md`, `EXECUTION_CONTRACTS.md`,
+`PROJECT_COVERAGE.md`, `T046`/`T047`/`T060`–`T063` strict zero-code-review
+wording, and `.execution/task-status.md` formatting/`T044` dependency mirror
+are reconciled. `C28-01` and `C28-02` are resolved at candidate-design level;
+`D12-02` (`T304` `clamp`) remains explicitly `OPEN`. The documentation gate to
+Session 7 is open; all live `Tnnn` statuses (`T001` `BLOCKED`, `T002`–`T320`
+`PLANNED`), pending owner baseline acceptance, Session 9 wire schemas, and
+absence of implementation remain unchanged.

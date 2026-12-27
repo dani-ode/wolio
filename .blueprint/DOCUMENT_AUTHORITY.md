@@ -342,3 +342,36 @@ report. Applying this rule, T075–T079 remain a separate optional formal-assura
 lane, while T032/T050/T053/T074 receive explicit in-place handoffs. No status,
 baseline acceptance, language meaning, release dependency, or deployment authority
 changes follow from this clarification.
+
+## 21. Pre-Session-7 full reconciliation of Sessions 1–6 (PREP-0044, 2026-12-27)
+
+[PREP-0044](../.execution/reports/PREP-0044.md) resolves the remaining Session 5A
+and Session 6 alignment gaps across the blueprint and task contracts without
+changing any live `Tnnn` status, accepting the baseline, or authorizing
+implementation:
+
+- **Crate & IR boundary:** Registers optional crate `crates/wolio-assurance`
+  (`M07-F`, `T075`–`T079`) in `IMPLEMENTATION_SPECIFICATION_V1` (strict acyclic
+  DAG; core `M01`–`M07` stays 14 crates; `wolio-verify` never imports
+  `wolio-assurance`; formal receipts cross `crates/wolio-diagnostics` DTOs after
+  Session 9 wire-schema adoption) and aligns `VerifiedWolioIr` (`T050`) versus
+  `CheckedWolioIr` (`T075`) across `CHECKED_IR_PROOF_ARCHITECTURE` and contracts.
+- **Obligation (`obl_`) & `SPO` ownership:** Assigns `obl_` graph storage to
+  `T023`, protected `obl_` normalization/survival to `T036`, and canonical
+  `ObligationGraph`/`SPO` (`wolio.spo.v1`)/`CheckedWolioIr` admission to `T075`,
+  with explicit V1-core versus version-gated V2/V3 staging in `T075` and `T077`.
+- **Self-contained & `ADR-020` compliance:** Upgrades `T075`–`T079` (`M07-F`) to
+  full `TASK_TEMPLATE` contracts; completes 10-element `ADR-020` `Revision`
+  sections and `Blocks` mirrors on `T023`/`T032`/`T036`/`T050`/`T053`/`T074`;
+  synchronizes the five missing Mermaid edges in `task-index.md`, `V1-TASKS.md`
+  links, `PROJECT_COVERAGE.md`, `REVISION-3-MIGRATION.md`, and `.execution/task-status.md`
+  table structure (`T044` dependency mirror and 3-column rows).
+- **Conflict status:** Resolves `C28-01` (explicit scope clarification on `ADR-010`
+  closed variants vs state-transition legality) and `C28-02` (`IMPLEMENTATION_SPECIFICATION_V1`
+  35 active + 3 retired = 38 reserved keywords per `CORE_V1`) at candidate-design
+  level. `D12-02` (`T304` `std::math::clamp` ordinary-mode vs fuzz-only `CONTRACT-002`)
+  remains explicitly `OPEN` for coordinated V3 semantic resolution.
+
+With these reconciliations recorded, the documentation gate to Session 7 is open;
+Session 9 wire schemas, pinned formal tools, `D12-02`, and owner baseline
+acceptance remain explicit open prerequisites.
