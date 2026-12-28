@@ -238,3 +238,20 @@ V3 actor/transaction model extensions); `T078` handles deductive proof replay;
 These tasks do not claim a verified compiler, do not replace runtime/adapter/
 database enforcers, and do not authorize deployment. Baseline acceptance and
 coordinated wire schemas (Session 9) remain independent prerequisites.
+
+## Session 7 runtime and external boundary handoff
+
+[ADR-021](01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+bind V1's host execution (`T025`) and native runtime ABI (`T052`) into the
+four-plane partition (Compiler/Language vs Runtime/Host vs Adapter/Database vs
+Human Business Authority). In V1, `T025` enforces pre-effect OS isolation,
+opened-root filesystem confinement, default-deny networking, scrubbed credentials,
+positive parent-inclusive quotas (including MCTS branches), and bounded `finally`
+cleanup with a durable recovery janitor (`fail` on cleanup error, `unknown` on
+ambiguous cleanup); `T052` enforces deterministic reference-count drop, checked
+arithmetic traps (`WOLIO-RUNTIME-001`), and mandatory dynamic nominal refinement
+guards without claiming hard-real-time latency, external database isolation, or
+six-pillar financial guarantees (which require V2 `Decimal` and V3 supporting
+adapters, policies, durable identities, retention/isolation rules, and independent
+oracles).

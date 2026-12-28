@@ -123,6 +123,7 @@
 | PREP-0042 Session 5A closure and authority reconciliation | DONE | reports/PREP-0042.md; stale pre-allocation prose reconciled; five candidate tasks and T075–T079 dispositions confirmed; no baseline acceptance or Tnnn readiness promotion |
 | PREP-0043 Substantive Session 5A contract amendments | DONE | reports/PREP-0043.md; T025/T035/T036/T046/T047 amended with ownership/handoff/readiness semantics; no implementation or baseline acceptance |
 | PREP-0044 Full pre-Session-7 reconciliation of Sessions 1–6 task contracts, crate DAG, conflicts, and ledger | DONE | reports/PREP-0044.md; documentation-only reconciliation; wolio-assurance crate DAG, obl_/SPO ownership, self-contained T075–T079, ADR-020 handoffs, DAG/table sync, C28-01/02 resolved, D12-02 open; no Tnnn status or baseline acceptance change |
+| PREP-0045 Session 7 industrial runtime boundaries, financial semantics, and external-world enforcement | DONE | reports/PREP-0045.md; documentation-only ADR-021 + INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY (4-plane partition, 21 runtime domains, 6-pillar financial rules), 11 in-place ADR-020 task amendments, C45-01..03 recorded alongside open D12-02; no Tnnn status or baseline acceptance change |
 
 The Tnnn rows preserve predecessor execution states and dependency notes; the owner-amended candidate rows remain PLANNED and are not READY.
 Revision-3.0 candidate contracts/index now contain the owner-amended T025/T035/

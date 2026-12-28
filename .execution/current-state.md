@@ -461,3 +461,26 @@ are reconciled. `C28-01` and `C28-02` are resolved at candidate-design level;
 Session 7 is open; all live `Tnnn` statuses (`T001` `BLOCKED`, `T002`–`T320`
 `PLANNED`), pending owner baseline acceptance, Session 9 wire schemas, and
 absence of implementation remain unchanged.
+
+2026-12-28: [PREP-0045](reports/PREP-0045.md) completes Session 7 (`Runtime
+industri, financial semantics, dan external world`) as a documentation-only
+Revision 3.0 candidate amendment. [ADR-021](../.blueprint/01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../.blueprint/03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+establish the four-plane non-substitution boundary (Language/Compiler vs
+Runtime/Host vs Adapter/Database/Oracle vs Human Business Policy), twenty-one
+operational runtime contracts (including `rollback_failed` handle fencing,
+`commit_unknown` identity preservation, in-flight idempotency session fencing,
+four-clock separation, per-actor WASI isolation, parent-inclusive positive
+quotas, and `fail`/`unknown` cleanup janitor semantics), and the six-pillar
+financial anti-overclaim conjunction (`policy`, `adapter`, `durable identity`,
+`retention rule`, `isolation rule`, `independent oracle`) prohibiting universal
+claims on `saldo ledger`, `exactly-once`, `payment success`, `rollback external
+effect`, `currency policy`, and `reconciliation`. Eleven task contracts (`T025`,
+`T052`, `T205`, `T302`, `T306`, `T308`, `T309`, `T310`, `T311`, `T318`, `T320`)
+are amended in place per `ADR-020` with zero DAG/ID changes; newly audited
+documentation conflicts `C45-01` (`T302`), `C45-02` (`T308`/`T320`), and
+`C45-03` (`T306`/`CORE_V3` §3) are recorded in
+[PREP-0045-runtime-boundary-conflicts](blockers/PREP-0045-runtime-boundary-conflicts.md)
+alongside open `D12-02` (`T304`). The documentation gate to Session 8 is open;
+all 78 `Tnnn` live statuses, pending owner baseline acceptance, Session 9 formal
+wire schemas, and absence of implementation remain unchanged.
