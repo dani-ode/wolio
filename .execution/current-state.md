@@ -484,3 +484,32 @@ documentation conflicts `C45-01` (`T302`), `C45-02` (`T308`/`T320`), and
 alongside open `D12-02` (`T304`). The documentation gate to Session 8 is open;
 all 78 `Tnnn` live statuses, pending owner baseline acceptance, Session 9 formal
 wire schemas, and absence of implementation remain unchanged.
+
+2026-12-29: [PREP-0046](reports/PREP-0046.md) completes Session 8 (`Agent
+protocol dan business-only human interaction`, finishing the interrupted
+`2026-12-28` pass while preserving all committed user changes) as a
+documentation-only Revision 3.0 candidate amendment.
+[ADR-022](../.blueprint/01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../.blueprint/02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+define the ten-capability zero-code-review agent state machine, the five-way
+epistemic partition (`fact`, `policy`, `assumption`, `default` active solely
+under exact `T046` delegation, and `unresolved decision`), the human interaction
+firewall (mechanically rejecting diffs, source inspection, patch selection,
+failing-test waivers, and code-safety sign-offs while admitting only the seven
+Plane-4 business categories), deterministic eight-class `Response.class`
+routing, Context Spine schema-2 technical-only authority (`WOLIO-SPINE-001` vs
+`WOLIO-STALE-001`), non-self-certified untrusted proof-attempt handoff (`T075`→
+`T076` after Session 9 wire schemas or `unsupported`/`not_run`/`unknown`),
+counterexample- and `root_cause`-driven MCTS repair under `T025` parent quotas,
+mandatory residual-uncertainty disclosure, and fail-closed `unsupported`
+rejection. Twelve task contracts (`T035`, `T036`, `T040`–`T044`, `T046`, `T047`,
+`T075`, `T211`, `T313`) are amended in place per `ADR-020` with zero DAG/ID
+changes and `BASELINE-V1` is synchronized alongside `BASELINE-V2`/`V3`; newly
+recorded conflicts `C46-01` (`MUTATION_SCHEMA_V1` §7 illustrative `detail_path`)
+and `C46-02` (MCTS `max_exploration_nodes` default 16 vs benchmark 3-repair
+wording) are preserved in
+[PREP-0046-agent-protocol-conflicts](blockers/PREP-0046-agent-protocol-conflicts.md)
+alongside open `D12-02` and `C45-01`–`C45-03`. The documentation gate to
+Session 9 is open; all 78 `Tnnn` live statuses, pending owner baseline
+acceptance, Session 9 formal wire schemas, and absence of implementation remain
+unchanged.
