@@ -22,6 +22,8 @@ Those historical sections do not define executable task requirements.
    - [ADR-020](01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md): rule for amending existing task contracts versus allocating a genuinely new behavior owner.
    - [ADR-021](01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md): Session 7 four-plane runtime/adapter/business partition, twenty-one operational domain boundaries, and six-pillar financial anti-overclaim rules.
    - [ADR-022](01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md): Session 8 machine-enforced zero-code-review agent workflow, five-way epistemic partition, human interaction firewall, Context Spine boundary, and counterexample MCTS repair loop.
+   - [ADR-023](01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md): Session 9 unified 18-field evidence envelope (`wolio.evidence-envelope` v3), coordinated `M07-F` formal wire schemas, five industrial release/activation gates, six-signal non-sufficiency firewall, and `S9-01`–`S9-12` adversarial acceptance fixtures.
+   - [ADR-024](01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md): Session 10 professional vibe-coding benchmark redesign (`BENCHMARK_PLAN` `r4`), nineteen metrics (`M01`–`M19`), seven-arm fair comparison (`WC`, `WD`, `GO`, `RUST`, `TS`, `SPARK`, `OAC`) plus optional `WF` (`M07-F`) and `OAC-TS` strata, `C46-02` budget harmonization (`max_candidate_evaluations = 16`), anti-diagnostic-proxy (`B-RULE-01`), Five-Artifact Pre-Claim Freeze Gate (`B-RULE-02`), and `S10-01`–`S10-12` acceptance designs.
    - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
    - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
    - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
@@ -39,7 +41,7 @@ Those historical sections do not define executable task requirements.
    - Shared CLI, Manifest & Hash Contracts: [02-specifications/INTERFACE_CONTRACTS.md](02-specifications/INTERFACE_CONTRACTS.md)
    - Agent Protocol & Mutation Schema: [02-specifications/protocol/LOCAL_PROTOCOL_V1.md](02-specifications/protocol/LOCAL_PROTOCOL_V1.md), [02-specifications/protocol/MUTATION_SCHEMA_V1.md](02-specifications/protocol/MUTATION_SCHEMA_V1.md), [02-specifications/protocol/APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md), [02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md](02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md), [02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md](02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
    - Package Manager: [02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md](02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md)
-   - Diagnostics & Evidence: [02-specifications/verification/DIAGNOSTIC_SPEC.md](02-specifications/verification/DIAGNOSTIC_SPEC.md), [02-specifications/verification/EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md)
+   - Diagnostics & Evidence: [02-specifications/verification/DIAGNOSTIC_SPEC.md](02-specifications/verification/DIAGNOSTIC_SPEC.md), [02-specifications/verification/EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md), [02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md](02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
    - Assurance levels, formal assessment and proof admission design: [02-specifications/verification/ASSURANCE_MODEL.md](02-specifications/verification/ASSURANCE_MODEL.md)
    - Version Boundaries: [02-specifications/EXTENSION_BOUNDARIES.md](02-specifications/EXTENSION_BOUNDARIES.md)
 3. **Implementation, Quality & Delivery:**
@@ -49,7 +51,7 @@ Those historical sections do not define executable task requirements.
    - [03-implementation/EXECUTION_TRUST_V1.md](03-implementation/EXECUTION_TRUST_V1.md) and [03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md](03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
    - [03-implementation/DELIVERY_POLICY.md](03-implementation/DELIVERY_POLICY.md)
    - [05-quality/ACCEPTANCE_MATRIX.md](05-quality/ACCEPTANCE_MATRIX.md), [05-quality/DEFINITION_OF_DONE.md](05-quality/DEFINITION_OF_DONE.md), [05-quality/RELEASE_CRITERIA.md](05-quality/RELEASE_CRITERIA.md)
-   - [06-project-management/DELIVERY_PLAN.md](06-project-management/DELIVERY_PLAN.md), [06-project-management/POST_V1_PLAN.md](06-project-management/POST_V1_PLAN.md), [06-project-management/AI_BUG_TAXONOMY.md](06-project-management/AI_BUG_TAXONOMY.md)
+   - [06-project-management/DELIVERY_PLAN.md](06-project-management/DELIVERY_PLAN.md), [06-project-management/BENCHMARK_PLAN.md](06-project-management/BENCHMARK_PLAN.md), [06-project-management/POST_V1_PLAN.md](06-project-management/POST_V1_PLAN.md), [06-project-management/AI_BUG_TAXONOMY.md](06-project-management/AI_BUG_TAXONOMY.md)
    - [04-tasks/EXECUTION_CONTRACTS.md](04-tasks/EXECUTION_CONTRACTS.md), [04-tasks/task-index.md](04-tasks/task-index.md)
 4. **Self-Contained Task Contracts (`04-tasks/`):**
    - Every V1 core task (`T001`–`T074`), optional V1 formal-assurance task (`T075`–`T079`), every V2 task (`T201`–`T216`), and every V3 task (`T301`–`T320`) has its own standalone, self-contained task file (`Tnnn-*.md`) embedding its required crate boundaries, rules, and diagnostic codes.
@@ -465,3 +467,96 @@ adding source syntax, closed wire keys, crates, task IDs, or DAG edges:
   [PREP-0046-agent-protocol-conflicts](../.execution/blockers/PREP-0046-agent-protocol-conflicts.md)
   alongside open `D12-02` and `C45-01`–`C45-03`. All `Tnnn` live statuses and
   pending owner baseline acceptance remain unchanged.
+
+## 24. Session 9 evidence envelope, release gates, and industrial acceptance amendment (PREP-0047, 2026-12-29)
+
+[ADR-023](01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+deliver the coordinated evidence, formal wire-schema, and industrial release
+amendment without adding source syntax, crates, task IDs, CLI subcommands, or
+DAG edges:
+
+- **Coordinated formal & industrial wire schemas (`S9-01`):** Preserves closed
+  `policy: 1, contract: 1, evaluator: 1, evidence: 2` untouched (`S3-13` intact)
+  and defines coordinated `wolio.evidence-envelope` (`schema_version: 3`),
+  16-group `wolio.assurance-input.v3`, `policy: 2` / `contract: 2` / `evaluator: 2`,
+  `wolio.checked-ir.v1`, `wolio.spo.v1`, `wolio.assurance-artifact.v1`,
+  `wolio.verifier-receipt.v1`, and `wolio.release-gate-receipt.v1` as pure leaf
+  DTOs in `crates/wolio-diagnostics` (`T035`), negotiated explicitly in
+  `ASSURANCE_PROTOCOL_V4` (`T040`, features `"evidence-envelope-v3"` and
+  `"formal-assurance-v1"`). `wolio-verify` (`T032`) remains sole normalizer/
+  aggregator and never imports `wolio-assurance`.
+- **Eighteen-field Evidence Envelope & 24-trigger invalidation (`S9-02`):**
+  Binds obligation (`obl_` + `spo_ref`), requirement (`req_`/intrinsic),
+  decision (`dec_` + `authority_epoch`), contract (`sym_` + attachment set),
+  enforcer (Plane 1–4 + installed all-path dominance `Ref`), method (`A01`–`A10`
+  1-to-1 ceiling), isolated producer (`!= A`, `T025` receipt), pinned toolchain,
+  target, adapter (incl. 6-pillar financial binding), input snapshot, independent
+  policy/oracle (`O != A`), source/IR digests (`source`, `semantic_graph`,
+  `obligation_graph`, `verified_ir`, `checked_ir`, `target_artifact`),
+  discriminated `proof_artifact` (`T076` receipt mandatory) / `test_artifact`
+  (`valid > 0` & `cleanup_receipt_ref` mandatory), structured `status`
+  (`{execution, assessment, static_check}`), mandatory non-empty `limitations`,
+  and 24 closed `invalidation_causes`.
+- **Five industrial release gates, six-signal firewall & `S9-01`–`S9-12` (`S9-03`, `S9-04`):**
+  Separates `toolchain_release` (`G4-TOOLCHAIN`), `package_release` (`G4-PACKAGE`),
+  `generated_application_acceptance` (`G2`/`G3`), `production_adapter_activation`
+  (`G5-ADAPTER`), and `financial_deployment` (`G5-FINANCIAL`); prevents any gate
+  from opening merely on `cargo test`, compiler pass, fuzz pass, schema pass,
+  Critic agreement, or plausible-looking code; and specifies twelve adversarial
+  acceptance fixtures (`S9-01`–`S9-12`).
+- **In-place task synchronization & conflict transparency (`S9-05`):** Twenty-four
+  existing owners (`T025`, `T032`, `T035`, `T036`, `T040`, `T043`, `T044`, `T046`,
+  `T053`, `T070`, `T071`, `T074`, `T075`–`T079`, `T216`, `T309`, `T311`, `T312`,
+  `T315`, `T318`, `T320`) and the index/milestone/implementation/delivery
+  registers (`task-index`, `V1-TASKS`–`V3-TASKS`, `IMPLEMENTATION_SPECIFICATION_V1`,
+  `DELIVERY_POLICY`, `DELIVERY_PLAN`, `PROJECT_COVERAGE`) are synchronized per
+  `ADR-020`. Newly audited conflicts `C47-01` (schema-1 `Requirement.gates` /
+  `EVIDENCE_MODEL` schema-2 `Gate.role` boundary) and `C47-02` (`T315` `POST_REVIEW`
+  wording and `T053` `M05` release-artifact prose vs protected `T046` disposition
+  and `M05` independence) are recorded in
+  [PREP-0047-evidence-release-conflicts](../.execution/blockers/PREP-0047-evidence-release-conflicts.md)
+  alongside open `D12-02`, `C45-01`–`C45-03`, and `C46-01`–`C46-02`. All `Tnnn`
+  live statuses and pending owner baseline acceptance remain unchanged.
+
+## 25. Session 10 professional vibe-coding benchmark and success-metrics amendment (PREP-0048, 2026-12-29)
+
+[ADR-024](01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+and redesigned [BENCHMARK_PLAN](06-project-management/BENCHMARK_PLAN.md) (`r4`)
+re-anchor Wolio's evaluation around zero-code-review professional vibe coding
+without adding language syntax, diagnostic codes, wire keys, crates, task IDs,
+or DAG edges:
+
+- **Nineteen mandatory metrics (`S10-01`):** Defines closed, non-gameable
+  formulas over independent pre-frozen denominators for `M01`–`M19` (`business
+  requirement coverage`, `necessary`/`unnecessary`/`repeated questions`,
+  `policy preservation`, `obligation preservation`, `proof success`,
+  `safe fallback to runtime enforcement`, 3-table `false positive` and
+  `false negative`, `escaped defect`, `repair safety`, `evidence completeness`,
+  `unknown handling`, right-censored `time to accepted result`, pinned-price
+  `token/tool cost`, 5-counter `human decision count`, `zero code-review
+  requirement`, and `unsupported capability honesty`).
+- **Seven-arm fair comparison (`S10-02`, `C48-01`):** Supersedes 5-arm `r3`
+  (`250`/`1,200`/`1,500`) with 7-arm `r4` (`WC`, `WD`, `GO`, `RUST`, `TS`,
+  `SPARK` [pinned `GNAT`/`GNATprove`], and `OAC` [best-practice standard
+  coding-agent loop on strict Rust]: `M06` `350`, `M11` `1,680`, `M15` `2,100`
+  primary runs) plus optional non-blocking `formal-r4` (`WF` consuming `M07-F`
+  `T075`–`T079` via `T032` once pinned kernels exist) and `OAC-TS` sensitivity
+  strata, retaining `T034` `M03` descriptive pilot (`36` mandatory runs) and
+  preserving historical `r3` and 4-arm counts as dated history.
+- **Resolution of `C46-02` & anti-gaming gates (`S10-03`–`S10-05`, `C48-02`):**
+  Resolves `C46-02` by keeping `T034` at `3` linear CLI repairs while
+  harmonizing all `M06`/`M11`/`M15` `r4` arms on equal
+  `max_candidate_evaluations = 16` (matching `T044` `max_exploration_nodes = 16`),
+  `600s` active wall-clock budget, frozen numeric `max_tokens`/`max_tool_calls`,
+  and `T025` parent-inclusive quotas; codifies `B-RULE-01` (raw diagnostic
+  counts forbidden as correctness metrics), `B-RULE-02` (Five-Artifact Pre-Claim
+  Freeze Gate over `corpus`, `oracle`, `held-out`, `budget`, and `evidence
+  provenance`), conjunctive non-regression improvement criteria (`C48-02`), and
+  twelve benchmark acceptance fixtures (`S10-01`–`S10-12`).
+- **In-place task synchronization & conflict transparency:** Eight existing
+  task contracts (`T034`, `T044`, `T060`–`T063`, `T215`, `T315`) are amended in
+  place per `ADR-020`. [PREP-0048-benchmark-conflicts](../.execution/blockers/PREP-0048-benchmark-conflicts.md)
+  records the candidate resolutions of `C46-02`, `C48-01`, and `C48-02` while
+  preserving open `D12-02`, `C45-01`–`C45-03`, and `C46-01`. No corpus, run,
+  measured victory, `Tnnn` status change, or owner baseline acceptance follows.

@@ -34,3 +34,23 @@ unrelated scope. Sessions 11–12 are recorded as preparation in PREP-0026/0027;
 the [final audit](../../.execution/reports/PREP-0027.md) retains D12-02 as an
 unresolved semantic conflict and lists owner decisions. It does not declare the
 blueprint complete, frozen or implementation-ready. Owner acceptance is pending.
+
+## Session 9 evidence envelope, five-gate separation, and adversarial completion (`ADR-023`)
+
+Per [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md),
+task and milestone completion additionally enforces:
+- Every required obligation record under `evidence: 3` binds all 18 closed
+  `wolio.evidence-envelope` fields (with non-empty `limitations` and 24-trigger
+  `invalidation_causes`), while closed `evidence: 2` / `policy: 1` compatibility
+  remains intact (`S3-13`, `C47-01`).
+- Passing `cargo test`, compiler/IR checks, `wolio verify --fuzz`, structural
+  schema validation, AI Critic checks, or `POST_REVIEW` business consent never
+  substitutes for any unrun, `unknown`, `blocked`, `stale`, or failed required
+  child across `G2`/`G3` (`generated_application_acceptance`), `G4-PACKAGE`
+  (`package_release`), `G4-TOOLCHAIN` (`toolchain_release`), `G5-ADAPTER`
+  (`production_adapter_activation`), or `G5-FINANCIAL` (`financial_deployment`),
+  nor across adversarial acceptance cases `S9-01`–`S9-12`.
+- Open conflicts `D12-02`, `C45-01`–`C45-03`, `C46-01`–`C46-02`, and
+  `C47-01`–`C47-02`, pinned formal tools, external vendor adapters, and pending
+  owner baseline acceptance remain explicit open items—never declared frozen or
+  implementation-ready prematurely.
