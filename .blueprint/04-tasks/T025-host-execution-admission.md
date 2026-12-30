@@ -99,3 +99,17 @@ controls produce `blocked`/`not_run`, never a simulated pass.
 - **Acceptance impact:** Adds `S9-07` (guest stdout fake-pass ignored; absent host control stays `not_run`/`blocked`), `S9-08` (unsupported target denied before spawn), `S9-10` (failed/ambiguous janitor cleanup blocks gates), and `S9-11` (concurrent epoch revocation aborts admission) to `EXECUTION` (`A10-09`, `S7-09`/`10`/`13`).
 - **Prerequisites:** Accepted revision-3.0 baseline, `T023`, and operator-provisioned Linux isolation/principal controls.
 - **Compatibility rule:** Preserves `crates/wolio-runtime` zero-`verify`/zero-`agent` DAG boundary and supports both `evidence: 2` and `evidence: 3` consumers via shared `wolio-diagnostics` DTOs. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md), [EXECUTION_TRUST_V1](../03-implementation/EXECUTION_TRUST_V1.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T025` (`crates/wolio-runtime` host admission/isolation/janitor, `crates/wolio-diagnostics` admission/cleanup receipt DTOs, `crates/wolio-cli`).
+- **Excluded owner:** Wolio AST interpretation (`T024`), evidence aggregation (`T032`), business authority adoption (`T046`), Stage 2 OCI containers (`T309`), WASI execution (`T318`), actor scheduling (`T320`), and proof replay (`T076`).
+- **Semantic scope:** Pre-effect Linux host admission (`G1`), opened-root FD confinement, default-deny networking, credential scrubbing, positive parent-inclusive quotas (including MCTS branches), isolated trusted collector channel, and `finally` teardown + durable crash janitor.
+- **Diagnostic/response:** Emits `WOLIO-FEATURE-001` on unsupported targets (`S9-08`), config exit `2` on invalid envelope/missing quota, `not_run`/`blocked` on unavailable host controls (`S9-07`), and `fail`/`unknown` on cleanup error/ambiguity (`S9-10`).
+- **Evidence:** Immutable `host_admission_receipt_ref`, `collector_channel_id`, quota-termination, and `cleanup_receipt_ref` DTO records in `.execution/reports/T025.md` consumed by `T032` and `T076`.
+- **Positive acceptance:** Admitted console fixtures run inside opened-root FD and default-deny network namespaces under positive parent-inclusive quotas with verified `cleanup == "pass"` and isolated collector receipts.
+- **Negative acceptance:** Rejects ambient filesystem/network/credential access, swapped executables, writable collector channels, guest stdout fake-pass (`S9-07`), missing host controls/quotas, concurrent epoch revocation (`S9-11`), and failed/ambiguous teardown (`S7-13`, `S9-10`).
+- **Limitations:** Console-stage host boundary (`Plane 2`) only; assumes non-compromised host kernel/admin TCB and supplies no production payment, database isolation, or `G5` deployment authority.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T023`, and operator-provisioned Linux x86_64 namespace/cgroup/principal host controls.
+- **Dependency:** Depends on: `T023`; blocks: `T024`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

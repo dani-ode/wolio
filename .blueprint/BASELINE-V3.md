@@ -193,3 +193,20 @@ measures all 19 metrics (`M01`–`M19`) alongside `W01`–`W16` and `LW-03`–`L
 establish cross-record isolation and `M14` `commit_unknown`/`rollback_failed`/
 actor-restart honesty), enforces `B-RULE-01`, `B-RULE-02`, `C48-02`, and
 `S10-01`–`S10-12`, and preserves `C47-02` `G4-TOOLCHAIN` != `G5` separation.
+
+## Session 11 roadmap migration, conflict dispositions, and 12-element V3 completeness (`ADR-025`)
+
+Under [ADR-025](01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](06-project-management/REVISION-3-MIGRATION.md), all
+20 V3 task contracts (`T301`–`T320`) explicitly carry all twelve mandatory
+contract elements without moving any V3 feature milestone or changing live
+`PLANNED` statuses:
+- **Candidate-resolved non-semantic conflicts (`S11-02`):** `C45-01` (`T302`
+  stale `bounded for loop` prose superseded by `CORE_V2` finite `Stream::fold`)
+  and `C45-02` (`T308` recognizes all 11 normative `CORE_V3` §5 effects
+  including `Actor::Spawn`/`Actor::Send`; `T320` owns actor AST/runtime).
+- **Explicitly quarantined `OPEN` V3 semantic conflicts (`S11-03`):** `D12-02`
+  (`T304` `std::math::clamp` ordinary-mode invalid-range fault vs fuzz-only
+  `WOLIO-CONTRACT-002`) and `C45-03` (`T306` `std::secret::to_bytes` vs
+  `CORE_V3` §3 9-module inventory) remain explicitly `OPEN` with zero invented
+  language semantics pending coordinated V3 language/std-library amendment.

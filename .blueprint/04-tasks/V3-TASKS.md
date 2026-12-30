@@ -73,3 +73,15 @@ resolving `C46-02`) across `W01`–`W16`, `LW-03`–`LW-06`, and all 19 metrics
 (`M01`–`M19`) under `B-RULE-01`, `B-RULE-02`, `C48-02`, and `S10-01`–`S10-12`,
 while preserving `C47-02` protected `T046` `POST_REVIEW` and `G4-TOOLCHAIN` !=
 `G5` separation. Individual `T3nn-*.md` files remain sole normative task contracts.
+
+## Session 11 consolidated migration, conflict dispositions, and 12-element V3 completeness (`ADR-025`)
+
+Under [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md),
+all 20 V3 task contracts (`T301`–`T320`) explicitly declare all twelve mandatory
+contract elements with zero dependency, milestone, or live-status changes:
+`C45-01` (`T302` `Stream::fold`) and `C45-02` (`T308` all 11 `CORE_V3` §5
+effects + `T320` actor runtime) are resolved at candidate-design level, while
+genuine V3 semantic conflicts `D12-02` (`T304` `clamp`) and `C45-03` (`T306`
+`std::secret::to_bytes`) remain explicitly `OPEN`. Individual `T3nn-*.md` files
+remain sole normative task contracts.

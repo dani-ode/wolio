@@ -129,3 +129,17 @@ in `.execution/task-status.md`.
 - **Acceptance impact:** Adds `S9-02` (stale proof blocks `apply`), `S9-05` (policy/epoch change after staging invalidates `apply`), `S9-07` (missing/unrun required evidence blocks `apply`), `S9-10` (fault-injected journal/Spine ambiguity recovers or denies fail-closed without human code review), and `S9-11` (concurrent edit/epoch race aborts cleanly) to `AGENT` (`A10-11`).
 - **Prerequisites:** Accepted revision-3.0 baseline, `T042`, `T032`, and `T025` host admission/cleanup controls.
 - **Compatibility rule:** Preserves closed `LOCAL_PROTOCOL_V1` / `ASSURANCE_PROTOCOL_V4` `apply` payloads, `evidence: 2` and `evidence: 3` support, and `G2` != `G3` != `G4` != `G5` gate separation. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T043` (`crates/wolio-agent` staged workspace verification, exclusive lock, CAS publication, and WAL journal recovery).
+- **Excluded owner:** Scope/tier checks (`T042`), business dialogue (`T047`), MCTS/analyzer/`finalize` (`T044`), evidence aggregation (`T032`), and protected authority state (`T046`).
+- **Semantic scope:** Isolated staging workspace verification, exclusive mutation lock, CAS snapshot check (`base_snapshot`), atomic source + Context Spine schema-2 (`root` + `m-<sha256>.json`) publication (`G2` `source_acceptance`), and crash-recovery replay preserving concurrent user edits.
+- **Diagnostic/response:** Emits `WOLIO-STALE-001` (concurrent edit/snapshot mismatch), `WOLIO-SPINE-001` (mixed/partial Spine generation), `WOLIO-SCOPE-001`, and `WOLIO-ASSURANCE-001` (unverified required set blocking `G2`).
+- **Evidence:** Crash-injection recovery logs, concurrent-edit preservation tests, atomic Spine CAS hashes, and `wolio.release-gate-receipt.v1` (`source_acceptance`) in `.execution/reports/T043.md`.
+- **Positive acceptance:** Verified staged mutations publish source and Context Spine v2 atomically and recover cleanly across simulated crashes at every journal step.
+- **Negative acceptance:** Concurrent workspace edits (`WOLIO-STALE-001`), partial/mixed Spine generations (`WOLIO-SPINE-001`, `S9-10`), missing/failed `T032` required checks (`S8-06`, `S9-07`), and stale `T046` epochs abort without overwriting user edits.
+- **Limitations:** `G2` local workspace publication gate only; never substitutes for `G3` `finalize`, `G4` release, or `G5` deployment, and depends on local filesystem atomic-rename/fsync semantics.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T042`.
+- **Dependency:** Depends on: `T042`; blocks: `T044`, `T047`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

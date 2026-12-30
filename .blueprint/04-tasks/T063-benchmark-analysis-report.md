@@ -81,3 +81,17 @@ Report `.execution/reports/T063.md` with archive links, analysis command and cla
 - **Acceptance impact:** Extends `BENCH` and `A11-12` with `S10-01`, `S10-02`, `S10-04`, `S10-06`, `S10-07`, `S10-08`, `S10-09`, `S10-10`, `S10-11`, and `S10-12` report verification tests.
 - **Prerequisites:** Accepted revision-3.0 baseline and complete, hash-verified `T062` 350-cell raw archive (zero external LLM calls required during deterministic analysis).
 - **Compatibility rule:** Preserves technical-release independence from negative comparative results (`RELEASE_CRITERIA`), zero DAG/schema changes, and historical `r3` lineage (`C48-01`/`C48-02`). Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-024](../01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md), [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md), [PREP-0048-benchmark-conflicts](../../.execution/blockers/PREP-0048-benchmark-conflicts.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T063` (`benchmarks/analysis` pinned statistical scripts & M06 comparative report, `.execution/reports/T063.md`).
+- **Excluded owner:** Corpus freezing (`T060`), runners (`T061`), raw execution (`T062`), V1 toolchain release packaging (`T074`), and V2/V3 analysis (`T215`, `T315`).
+- **Semantic scope:** 10,000-resample task-clustered paired bootstrap 95% confidence intervals across all 19 metrics (`M01`–`M19`) and all predeclared pairwise contrasts across all 7 primary arms, enforcing `B-RULE-01`, `B-RULE-02` (Five-Artifact Pre-Claim Freeze Gate), and `C48-02` conjunctive non-regression + `<= 2x` time/cost rules.
+- **Diagnostic/response:** No new compiler diagnostic code; report validator fails closed on diagnostic-count correctness claims (`B-RULE-01`), missing/mismatched freeze hashes (`B-RULE-02`), incomplete campaigns, cherry-picked baselines, or non-regression failures (`C48-02`, `S10-01`/`02`/`12`).
+- **Evidence:** Reproducible analysis script digest + bootstrap seed, all 5 verified SHA-256 freeze manifests, full pairwise CI tables, baseline wins (including `SPARK` V1 pure-proof wins), and negative-finding register in `.execution/reports/T063.md`.
+- **Positive acceptance:** Publishes complete reproducible 19-metric 95% CI comparisons across all 7 arms with honest baseline wins, negative/inconclusive findings, and verified Five-Artifact Freeze hashes.
+- **Negative acceptance:** Any victory claim violating `B-RULE-01`, `B-RULE-02`, or `C48-02` (e.g., regressing `M05`/`M06`/`M11`/`M14`/`M18`/`M19` or omitting `SPARK`/`OAC` wins) is rejected.
+- **Limitations:** Empirical evaluation of V1 10-task scope only—negative/inconclusive results do not block `G4-TOOLCHAIN` technical release, and positive results never prove soundness or grant `G5` deployment.
+- **External prerequisites:** Accepted Revision 3.0 baseline, completed 100% `T062` raw archive with all 5 verified SHA-256 freeze manifests.
+- **Dependency:** Depends on: `T062`; blocks: `T201` (with `T074` and owner V2 gate acceptance).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

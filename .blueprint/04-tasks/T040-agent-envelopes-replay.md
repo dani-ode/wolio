@@ -133,3 +133,17 @@ No task ID, dependency, milestone or live status change.
 - **Acceptance impact:** Adds `S9-08` (fail-closed rejection of mixed `policy`/`evidence` tuples and `evidence: 3` -> `evidence: 2` downgrade retries) alongside `A10-10`, `S2-10`, `S3-13`, `S8-10`, and `S8-14`.
 - **Prerequisites:** Accepted revision-3.0 baseline and completed `M03` (`T034`).
 - **Compatibility rule:** Keeps `protocol_version: 4` closed request/response keys unchanged, retains `evidence: 2` backward compatibility, and preserves open `C46-01` and `C47-01` pointers. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md), [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T040` (`crates/wolio-agent` local JSONL server, negotiation, query dispatch & `.wolio-log/` replay ledger, `crates/wolio-cli` `wolio agent`).
+- **Excluded owner:** Mutation plan/AST diffing (`T041`), scope/tier enforcement (`T042`), CAS source publication (`T043`), protected authority adoption (`T046`), business dialogue presentation (`T047`), and MCTS/`finalize` (`T044`).
+- **Semantic scope:** Local stdio JSONL protocol (`1 MiB` line limit) supporting legacy `protocol_version: 1` and negotiated `ASSURANCE_PROTOCOL_V4` (`business-authority-only-v1`, `evidence: 2` or coordinated `evidence: 3` + `"evidence-envelope-v3"` + optional `"formal-assurance-v1"`), snapshot-checked `inspect` (incl. Context Spine v2 `m-<sha256>.json`, `C46-01` resolved), `impact`, `verify`, and idempotent `.wolio-log/` replay.
+- **Diagnostic/response:** Emits `WOLIO-STALE-001` (snapshot mismatch), `WOLIO-SPINE-001` (tampered/malformed Spine), and `WOLIO-ASSURANCE-003` (`schema_unsupported`/`feature_unsupported`, exit `2`, `Response.class = "unsupported"`).
+- **Evidence:** Negotiation receipts, Context Spine v2 query logs, and idempotent `.wolio-log/` replay transcripts recorded in `.execution/reports/T040.md`.
+- **Positive acceptance:** Valid `protocol_version: 1` and negotiated profile-4 (`evidence: 2` and coordinated `evidence: 3`) sessions execute `inspect`/`impact`/`verify` and replay identical request IDs without re-executing effects.
+- **Negative acceptance:** Oversized lines (`> 1 MiB`), unknown/mixed schema tuples, unnegotiated downgrades (`S2-10`, `S8-14`, `S9-08`), tampered Spine (`WOLIO-SPINE-001`), and stale snapshots (`WOLIO-STALE-001`) fail closed.
+- **Limitations:** Local single-workspace transport only; `.wolio-log/` is a non-authoritative replay mirror, never replacing `T046` protected authority or `T032` evidence.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T034`.
+- **Dependency:** Depends on: `T034`; blocks: `T041`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

@@ -54,3 +54,17 @@ task and milestone completion additionally enforces:
   `C47-01`–`C47-02`, pinned formal tools, external vendor adapters, and pending
   owner baseline acceptance remain explicit open items—never declared frozen or
   implementation-ready prematurely.
+
+## Session 11 12-element contract completeness and conflict status (`ADR-025`)
+
+Under [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md),
+all 78 standalone task contracts carry explicit 12-element boundaries
+(`objective`, `implementing owner`, `excluded owner`, `authority`, `semantic
+scope`, `diagnostic/response`, `evidence`, `positive acceptance`, `negative
+acceptance`, `limitations`, `external prerequisites`, and exact `dependency`).
+Non-semantic conflicts `C45-01`, `C45-02`, `C46-01`, `C46-02`, `C47-01`,
+`C47-02`, `C48-01`, `C48-02`, and `C49-01` have candidate resolutions; genuine
+V3 semantic conflicts `D12-02` (`T304` `clamp`) and `C45-03` (`T306`
+`std::secret::to_bytes`), pinned `M07-F`/`GNATprove` tools, external vendor
+adapters, owner budget/license choices, and owner baseline acceptance remain
+explicit open prerequisites before freeze or implementation.

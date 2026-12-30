@@ -24,6 +24,7 @@ Those historical sections do not define executable task requirements.
    - [ADR-022](01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md): Session 8 machine-enforced zero-code-review agent workflow, five-way epistemic partition, human interaction firewall, Context Spine boundary, and counterexample MCTS repair loop.
    - [ADR-023](01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md): Session 9 unified 18-field evidence envelope (`wolio.evidence-envelope` v3), coordinated `M07-F` formal wire schemas, five industrial release/activation gates, six-signal non-sufficiency firewall, and `S9-01`–`S9-12` adversarial acceptance fixtures.
    - [ADR-024](01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md): Session 10 professional vibe-coding benchmark redesign (`BENCHMARK_PLAN` `r4`), nineteen metrics (`M01`–`M19`), seven-arm fair comparison (`WC`, `WD`, `GO`, `RUST`, `TS`, `SPARK`, `OAC`) plus optional `WF` (`M07-F`) and `OAC-TS` strata, `C46-02` budget harmonization (`max_candidate_evaluations = 16`), anti-diagnostic-proxy (`B-RULE-01`), Five-Artifact Pre-Claim Freeze Gate (`B-RULE-02`), and `S10-01`–`S10-12` acceptance designs.
+   - [ADR-025](01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md): Session 11 consolidated 10-category roadmap migration (`REVISION-3-MIGRATION.md`), 12-element contract completeness across all 78 tasks (`T001`–`T079`, `T201`–`T216`, `T301`–`T320`), candidate resolutions of `C45-01`, `C45-02`, `C46-01`, and `C49-01`, and explicit quarantine of open V3 semantic conflicts `D12-02` and `C45-03`.
    - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
    - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
    - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
@@ -560,3 +561,41 @@ or DAG edges:
   records the candidate resolutions of `C46-02`, `C48-01`, and `C48-02` while
   preserving open `D12-02`, `C45-01`–`C45-03`, and `C46-01`. No corpus, run,
   measured victory, `Tnnn` status change, or owner baseline acceptance follows.
+
+## 26. Session 11 roadmap, task-contract completeness, and Revision 3.0 migration amendment (PREP-0049, 2026-12-29)
+
+[ADR-025](01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and the consolidated Session 11 section of
+[REVISION-3-MIGRATION](06-project-management/REVISION-3-MIGRATION.md) finalize
+the pre-audit migration register from the predecessor Revision 2.1 baseline
+(68 tasks / 69 edges) to the Revision 3.0 architecture (78 tasks / 88 edges)
+without deleting history, altering live `Tnnn` statuses, or claiming owner
+baseline acceptance:
+
+- **Ten-category migration ledger (`S11-01`):** Consolidates retained features,
+  rewritten/superseded features, zero milestone moves for existing V1–V3
+  language features, zero invalidated task IDs (preserving 7 legacy filenames
+  as stable navigation keys), 10 Revision 3.0 task additions (`T025`, `T035`,
+  `T036`, `T046`, `T047`, plus optional `M07-F` `T075`–`T079`; zero tasks
+  added beyond 78; vendor banking/DB/chain adapters kept external), exact
+  `69 → 77 → 88` DAG edge delta, 5 new acceptance families (`32` total) + `108`
+  expected adversarial/conformance fixture designs, complete `47`-code
+  diagnostic registry (`43` active + `4` retired), multi-axis evidence/formal
+  wire schemas, and the four-category external prerequisite ledger.
+- **Candidate resolution of non-semantic drift (`S11-02`) & open V3 quarantine (`S11-03`):**
+  Resolves `C45-01` (`T302` `Stream::fold`), `C45-02` (`T308` 11 `CORE_V3` §5
+  effects + `T320` actor runtime), `C46-01` (`MUTATION_SCHEMA_V1` §7
+  `m-<sha256>.json`), and `C49-01` (mirror/index cleanup) strictly against
+  existing normative specs with zero invented semantics, while preserving
+  genuine V3 semantic conflicts `D12-02` (`T304` `clamp`) and `C45-03` (`T306`
+  `std::secret::to_bytes`) explicitly `OPEN` in
+  [PREP-0049-session11-migration-audit](../.execution/blockers/PREP-0049-session11-migration-audit.md).
+- **12-element task-contract completeness (`S11-04`–`S11-06`):** All `78/78`
+  standalone task contracts explicitly state `objective`, `implementing owner`,
+  `excluded owner`, `authority`, `semantic scope`, `diagnostic/response`,
+  `evidence`, `positive acceptance`, `negative acceptance`, `limitations`,
+  `external prerequisites`, and exact `dependency` while preserving `T001`
+  `BLOCKED`, `T002`–`T320` `PLANNED`, and pending owner baseline acceptance
+  untouched. Session 12 may execute its adversarial audit and assemble the
+  draft owner review package, keeping the package explicitly pending resolution
+  of `D12-02`, `C45-03`, owner choices, and owner baseline acceptance.

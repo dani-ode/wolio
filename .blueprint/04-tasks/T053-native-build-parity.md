@@ -119,3 +119,17 @@ not_run/unknown and T314 retains full V3 parity ownership.
 - **Acceptance impact:** Adds `S9-01` (`wolio build` / differential parity cannot spoof `A09` `proven`), `S9-02` (changed `.ll`/clang/ABI invalidates parity & `A09` envelopes), `S9-07` (missing LLVM/cleanup blocks parity child), `S9-08` (unsupported target rejected without fallback), and `C47-02` (`M05` independence preserved) to `NATIVE` (`S3-03`).
 - **Prerequisites:** Accepted revision-3.0 baseline, `T052`, `T025` host admission, and pinned LLVM/`clang` + Linux x86_64 linker toolchain.
 - **Compatibility rule:** Preserves `wolio build --json`, `evidence: 2` and `evidence: 3` compatibility, and zero `M05 -> M04` or `M05 -> M07-F` crate dependency. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md), [PREP-0047-evidence-release-conflicts](../../.execution/blockers/PREP-0047-evidence-release-conflicts.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T053` (`crates/wolio-cli` `wolio build`, `tests/native` interpreter-vs-release-native differential harness).
+- **Excluded owner:** M04 agent/`POST_REVIEW` authority (`T044`/`T046`, reconciled via `C47-02`: `M05` stays independent of `M04`), V1 release archive packaging (`T074`), V2/V3 native parity (`T213`, `T314`), and formal translation validation (`T079`).
+- **Semantic scope:** Exposing `wolio build` (human and `--json`), enforcing `T025` host admission + `cleanup == "pass"` on differential runs, verifying 100% observable/fault/refinement-guard parity between interpreter and release-optimized Linux x86_64 binaries, and emitting `wolio.evidence-envelope` v3 / schema-2 `target_artifact_digest` records.
+- **Diagnostic/response:** Emits `WOLIO-FEATURE-001` on unsupported targets/operations (`S9-08`) and preserves `WOLIO-RUNTIME-001` / fuzz-mode `WOLIO-CONTRACT-002`..`004` parity.
+- **Evidence:** Differential parity matrix, exact `verified_ir_digest` / `target_artifact_digest` / `target_capabilities_ref` receipts, and `T025` admission/cleanup records (`S3-03`, `S9-08`) in `.execution/reports/T053.md`.
+- **Positive acceptance:** `wolio build` produces runnable Linux x86_64 binaries matching interpreter outputs, fault categories, and dynamic refinement behavior across 100% of V1 conformance fixtures.
+- **Negative acceptance:** Any interpreter-vs-native behavioral/fault divergence, unsupported target fallback (`S9-08`), failed `T025` cleanup, or attempt to treat empirical parity as `A09` translation proof (`S3-03`) fails.
+- **Limitations:** Empirical differential testing (`A04`) only—does not rule out common-mode interpreter/codegen bugs or prove semantic preservation (`T079` `A09`), and never grants `G4` or `G5` release authority.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T052`, `T025` host admission, and pinned LLVM/`clang` + Linux x86_64 linker toolchain.
+- **Dependency:** Depends on: `T052`; blocks: `T070`, `T079`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

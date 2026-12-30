@@ -297,3 +297,20 @@ edges:
   complete, and the conjunctive non-regression + `<= 2×` time/cost + 10,000-
   resample bootstrap threshold (`C48-02`) passes across all predeclared contrasts
   with full publication of baseline wins and negative findings.
+
+## Session 11 12-element task-contract completeness and migration rule (`ADR-025`)
+
+Under [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md),
+every registered standalone task contract (`78/78`: V1 core `T001`–`T074`,
+optional `M07-F` `T075`–`T079`, V2 `T201`–`T216`, V3 `T301`–`T320`) must
+explicitly state twelve non-optional elements: **(1) objective**,
+**(2) implementing owner**, **(3) excluded owner**, **(4) authority**,
+**(5) semantic scope**, **(6) diagnostic/response**, **(7) evidence**,
+**(8) positive acceptance**, **(9) negative acceptance**, **(10) limitations**,
+**(11) external prerequisites**, and **(12) exact dependency (`Depends on` /
+`Blocks`)**. Writing or normalizing a task contract never promotes its live
+status to `READY` or records owner baseline acceptance. Open V3 semantic
+conflicts `D12-02` (`T304`) and `C45-03` (`T306`) stop only their disputed
+sub-behaviors until coordinated V3 semantic amendment (`C45-01`, `C45-02`, and
+`C46-01` are reconciled at candidate-design level by `ADR-025`).

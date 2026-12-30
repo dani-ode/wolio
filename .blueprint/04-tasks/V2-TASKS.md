@@ -49,7 +49,7 @@ acceptance of the V2 execution start.
 ## M09 — Functional Stream Combinators, Immutable Collections & Exact Decimal (`T204`–`T208`)
 
 ### T204: Parse `CORE_V2` Functional Stream Combinators, pure `fn` lambdas, `NonEmptyList`, and `predicate` declarations
-- **Depends on:** `T203` | **Blocks:** `T205`, `T206`, `T209`
+- **Depends on:** `T203` | **Blocks:** `T205`
 - **Bounded areas:** `crates/wolio-lexer`, `crates/wolio-ast`, `crates/wolio-parser`
 - **Acceptance families:** `V2-STREAM` (syntax)
 - **Self-contained contract:**
@@ -58,7 +58,7 @@ acceptance of the V2 execution start.
   - Reject legacy pre-ADR-010 `bound`/`invariant` loop syntax with `WOLIO-SYNTAX-001`.
 
 ### T205: Implement `UInt`, `Bytes`, exact 128-bit fixed-scale `Decimal` with explicit rounding, and checked bitwise operations
-- **Depends on:** `T204` | **Blocks:** `T206`, `T207`, `T208`
+- **Depends on:** `T204` | **Blocks:** `T206`
 - **Bounded areas:** `crates/wolio-semantic` (submodules `resolver`, `types`), `crates/wolio-runtime`
 - **Acceptance families:** `V2-DATA` (scalars, exact math, bitwise)
 - **Self-contained contract:**
@@ -187,3 +187,12 @@ in place per `ADR-020` to execute 7 primary arms (`1,680` runs, `WC`/`WD`/`GO`/
 across all 19 metrics (`M01`–`M19`) under `B-RULE-01`, `B-RULE-02`, `C48-02`,
 and `S10-01`–`S10-12`. Individual `T2nn-*.md` files remain sole normative task
 contracts.
+
+## Session 11 consolidated migration and 12-element V2 contract completeness (`ADR-025`)
+
+Under [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md),
+all 16 V2 task contracts (`T201`–`T216`) explicitly declare all twelve mandatory
+contract elements and the stale non-immediate `Blocks` mirrors on `T204`/`T205`
+above are reconciled (`C49-01`) with zero dependency, milestone, or live-status
+changes. Individual `T2nn-*.md` files remain sole normative task contracts.

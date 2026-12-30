@@ -101,3 +101,17 @@ unknown/default/conflict, no-main roots and overblocking without future runtime.
 - **Acceptance impact:** Adds `S9-04` (deleted requirement/pointer survival), `S9-05` (policy/epoch change revision drift), and `S9-12` (agent obligation-deletion immunity) to `ASSURANCE` (`A10-01`/`02`/`04`/`05`).
 - **Prerequisites:** Accepted revision-3.0 baseline, `T035`, and provisioned anchor/policy fixtures.
 - **Compatibility rule:** Retains deterministic `1,000,000`-step evaluator bound, schema-1 (`evaluator: 1`) backward compatibility, and zero dependency on `crates/wolio-assurance`. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md), [PREP-0047-evidence-release-conflicts](../../.execution/blockers/PREP-0047-evidence-release-conflicts.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T036` (`crates/wolio-semantic::{graph,contracts}`, `crates/wolio-diagnostics`, `crates/wolio-cli`).
+- **Excluded owner:** Raw byte decoding (`T035`), execution/evidence aggregation (`T032`), authenticated adoption/signing (`T046`), dialogue formatting (`T047`), and `CheckedWolioIr`/`SPO`/proof admission (`T075`–`T079`).
+- **Semantic scope:** Deterministic `req_`/`root_`/`dec_`/`obl_` graph normalization over `T023` storage, five-way epistemic evaluation (`fact`, `policy`, `assumption`, `default`, `unresolved`), bounded 3-valued applicability (`<= 1,000,000` steps), conjunctive contract composition, and required-set derivation across schema 1 (`evaluator: 1`) and schema 2 (`evaluator: 2`).
+- **Diagnostic/response:** Owns `WOLIO-ASSURANCE-001` (incomplete assessment/gaps) and `WOLIO-ASSURANCE-002` (invalid choice, denied/revoked authority, choice/default conflict); consumes `WOLIO-ASSURANCE-003` (`T035`).
+- **Evidence:** Deterministic `required_set_digest` (`wolio.required-set.v1`/`v2`), epistemic applicability/selection derivations, and surviving `obl_` revision identities recorded in `.execution/reports/T036.md`.
+- **Positive acceptance:** Generic/Hello-World modules emit zero domain questions (`S8-01`); exported pure libraries without `main` evaluate only applicable policies; exact diamond dedupe, load-order invariance, and valid `T046` delegations resolve deterministically.
+- **Negative acceptance:** Deleting declarations, tests, attachments, or `[assurance]` pointers leaves anchored `req_`/`obl_` unresolved (`S9-04`, `S9-12`); `closed: false` facts stay undetermined; conflicting defaults, `unsafe_to_default`, expired/revoked/wrong-tenant decisions, and budget exhaustion fail or block (`S8-04`, `S9-05`).
+- **Limitations:** Derivation only—never certifies execution results, adopts business policy, or imports `crates/wolio-assurance`; absent runtime/adapter/formal enforcers stay explicit gaps.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T035`, and provisioned protected anchor/policy fixtures.
+- **Dependency:** Depends on: `T035`; blocks: `T032`, `T046`, `T075`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

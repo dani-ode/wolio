@@ -285,3 +285,17 @@ resolved), `B-RULE-01` (no diagnostic-count correctness proxy), and `B-RULE-02`
 (Five-Artifact Pre-Claim Freeze Gate). Pinned `GNAT`/`GNATprove` provisioning,
 owner budget approval for the 7-arm `r4` matrices, independent corpus labeling,
 and owner baseline acceptance remain open readiness prerequisites.
+
+## Session 11 consolidated migration and 12-element contract completeness (`ADR-025`)
+
+[ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md)
+confirm the complete Revision 3.0 DAG (**78 registered tasks**, **88 immediate
+dependency edges**, **0 cycles**, **0 `Depends on`/`Blocks` mismatches**, **0
+invalidated tasks**, **0 recycled IDs**, no `T045`) and normalize all `78/78`
+standalone contracts to explicit 12-element completeness while preserving
+`T001` `BLOCKED`, `T002`–`T320` `PLANNED`, and pending owner baseline
+acceptance. Non-semantic conflicts `C45-01` (`T302`), `C45-02` (`T308`/`T320`),
+`C46-01` (`MUTATION_SCHEMA_V1`), and `C49-01` (mirrors) are reconciled at
+candidate design; V3 semantic conflicts `D12-02` (`T304`) and `C45-03` (`T306`)
+remain explicitly `OPEN`.

@@ -116,3 +116,17 @@ Depends on: T317; blocks: T319. No owner baseline acceptance is implied.
 - **Acceptance impact:** Adds `S9-06` (changed `.wasm`/`.wit`/quota invalidates envelopes and blocks `G3`/`G5-ADAPTER`), `S9-07` (absent WASI runtime stays `not_run`/`blocked`), `S9-08` (native C-FFI/unsupported target rejected without fallback), and `S9-10` (`[resource-drop]` failure marks `fail`) to `V3-FFI`.
 - **Prerequisites:** Accepted revision-3.0 baseline, `T317`, `T025` host admission, and pinned WASI Component Model runtime.
 - **Compatibility rule:** Supports both `evidence: 2` and coordinated `evidence: 3` envelopes without altering `CORE_V3` WIT type mappings. Authority: [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T318` (`crates/wolio-semantic`, `crates/wolio-runtime`, `crates/wolio-verify`; legacy filename retained per `ADR-010`).
+- **Excluded owner:** WIT parsing/manifest pins (`T316`), WIT static linearity (`T317`), LLVM native lowering (`T319`), actor runtime (`T320`), and native OS/GPU/C-FFI (`ADR-013`).
+- **Semantic scope:** Sandboxed WASI Component Model execution in isolated linear memory with default-deny host imports, mandatory positive `max_memory_mb`/`fuel_limit` quotas, Canonical ABI checked nominal refinement decoding (`WitError::DecodeError`), `UntrustedOrigin` tagging, deterministic `[resource-drop]` unwind cleanup, and `wolio.evidence-envelope` (`stage: wasi`) receipts.
+- **Diagnostic/response:** Returns typed `WitError::{Trap, DecodeError, FuelExhausted, MemoryLimit}`; enforces `WOLIO-WASI-001`/`002`, `WOLIO-EFFECT-001`, `WOLIO-TYPE-001`, and `WOLIO-FEATURE-001` (zero `-l`/`dlopen` fallback).
+- **Evidence:** Component/WIT/engine digests, configured memory/fuel quotas, trap/decode/quota outcomes, and `[resource-drop]` cleanup receipts (`V3-FFI`, `S7-01`/`02`/`12`/`13`, `S9-06`/`08`) in `.execution/reports/T318.md`.
+- **Positive acceptance:** Pinned components round-trip typed values and nested business errors, validate decoded nominal refinements in every mode, enforce fuel/memory caps, and invoke `[resource-drop]` on every exit.
+- **Negative acceptance:** Traps, fuel/memory exhaustion, invalid decoded refinements (`WitError`), unauthorized host imports, unpinned/changed `.wasm`/`.wit` digests (`S9-06`), or missing positive quotas fail closed without crashing the host.
+- **Limitations:** Bounded Wasm sandbox boundary (`Plane 2`) only; sandboxing never proves component business logic correctness, external database ACID, or cryptographic custody.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T317`, `T025` host confinement, and pinned embedded WASI Component Model runtime engine.
+- **Dependency:** Depends on: `T317`; blocks: `T319`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

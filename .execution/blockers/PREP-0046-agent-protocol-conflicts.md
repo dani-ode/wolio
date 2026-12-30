@@ -33,6 +33,16 @@ replacement rule or erasing historical prose.
   `".wolio/context/modules/m-<64-lowercase-hex-sha256>.json"` with an explicit
   revision note.
 
+### Session 11 candidate resolution addendum (`ADR-025`, `PREP-0049`, 2026-12-29)
+
+Resolved at candidate-design level by
+[ADR-025](../../.blueprint/01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+(`S11-02`): `MUTATION_SCHEMA_V1.md` §7 line 199 now matches the sole normative
+formula `".wolio/context/modules/m-<64-lowercase-hex-sha256>.json"` already
+defined in `LOCAL_PROTOCOL_V1.md` §3 and `MUTATION_SCHEMA_V1.md` §7, with
+synchronized Session 11 contract summaries on `T040` and `T044`. Original
+discovery text above is preserved as audit history.
+
 ---
 
 ## C46-02 — MCTS `max_exploration_nodes` (default 16) in `LOCAL_PROTOCOL_V1` / `T044` versus `"maximum three repair attempts"` in `BENCHMARK_PLAN` / `T060` / `T061` / `T215` / `T315`

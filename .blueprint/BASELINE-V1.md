@@ -331,3 +331,16 @@ or DAG edges:
   (`B-RULE-02`: `corpus`, `oracle`, `held-out`, `budget`, `evidence provenance`)
   and conjunctive non-regression (`C48-02`), publishes `SPARK` V1 pure-proof
   wins honestly before `M07-F`, and adds acceptance fixtures `S10-01`–`S10-12`.
+
+## Session 11 roadmap migration and 12-element V1 contract completeness (`ADR-025`)
+
+Under [ADR-025](01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](06-project-management/REVISION-3-MIGRATION.md), all
+42 V1 task contracts (`T001`–`T074` core + optional `M07-F` `T075`–`T079`) carry
+all twelve mandatory contract elements (objective, implementing owner, excluded
+owner, authority, semantic scope, diagnostic/response, evidence, positive and
+negative acceptance, limitations, external prerequisites, and exact dependency),
+with `C46-01` (`MUTATION_SCHEMA_V1` §7 `m-<sha256>.json`) resolved cleanly. Zero
+V1 tasks are invalidated or moved milestone, zero live `Tnnn` statuses are
+promoted to `READY`, and owner baseline acceptance in
+`.execution/baseline-acceptance.md` remains strictly separate from preparation.

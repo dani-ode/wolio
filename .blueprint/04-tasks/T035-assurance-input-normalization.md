@@ -99,3 +99,17 @@ remain explicit configuration/`not_run` outcomes for downstream gates.
 - **Acceptance impact:** Adds `S9-01` (closed method/status DTO validation), `S9-04` (external anchor required even when `[assurance]` pointer is deleted), and `S9-08` (fail-closed `consumer_schema` / mixed-version rejection) to `ASSURANCE-INPUT` (`A10-03`, `S3-13`).
 - **Prerequisites:** Accepted revision-3.0 baseline, `T031`, and provisioned local anchor/descriptor fixtures.
 - **Compatibility rule:** Preserves closed `schema_version: 1` (`policy: 1, contract: 1`, 3-value `Requirement.gates`, 6-value `claims.gate_roles` per `C47-01`) unchanged while gating `schema_version: 2` strictly behind `consumer_schema = 2` / `evidence: 3`. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md), [PREP-0047-evidence-release-conflicts](../../.execution/blockers/PREP-0047-evidence-release-conflicts.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T035` (`crates/wolio-diagnostics` leaf DTOs & canonical codecs for schema 1/2/3 + `M07-F` wire structs, `crates/wolio-semantic` validated local input service, `crates/wolio-cli`).
+- **Excluded owner:** Applicability/required-set/`obl_` evaluation (`T036`), evidence aggregation (`T032`), authenticated adoption (`T046`), Git package resolution (`T070`), and `M07-F` solver/kernel execution (`T075`–`T079`).
+- **Semantic scope:** Closed decoding, limits (`16 MiB`, depth `32`, `4,096` records), canonical 64-bit length-prefixed hashing, local descriptor/source/schema closure, and provisioned anchor validation across schema 1 (`ASSURANCE_INPUTS_V1`) and coordinated schema 2 / leaf `evidence: 3` & `M07-F` DTOs (`ADR-023`, `C47-01`).
+- **Diagnostic/response:** Owns `WOLIO-ASSURANCE-003` (`input_missing`, `input_malformed`, `schema_unsupported`, `feature_unsupported`, `reference_unresolved`, `configuration_limit`, exit `2`); zero new codes beyond registry.
+- **Evidence:** Canonical schema-1/2 input digests, anchor checks, and `ASSURANCE-INPUT` fixture transcripts in `.execution/reports/T035.md`.
+- **Positive acceptance:** Canonical hash vectors and reordered keys produce identical digests; language-only projects without packs stay valid; both `consumer_schema = 1` and coordinated `consumer_schema = 2` / leaf DTOs validate deterministically.
+- **Negative acceptance:** Duplicate/unknown keys, floats, floating `"latest"` tool versions, mixed schema versions, oversized payloads, hash cycles, missing anchors, deleted `[assurance]` pointer bypasses (`S9-04`), and formal spoofing into closed schema-1/2 fields (`S3-13`, `S9-01`) fail `WOLIO-ASSURANCE-003`.
+- **Limitations:** Pure input validation and zero-dependency leaf DTO layer; never evaluates applicability, adopts policy, executes arbitrary hooks, or links solvers/kernels.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T031`, and operator-provisioned local policy/anchor test fixtures.
+- **Dependency:** Depends on: `T031`; blocks: `T036`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

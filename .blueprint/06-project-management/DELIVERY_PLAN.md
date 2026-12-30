@@ -113,3 +113,16 @@ and `OAC-TS` strata, and enforcing `B-RULE-01`, `B-RULE-02`, `C48-02`, and
 `S10-01`–`S10-12`. Owner budget approval for the `r4` matrices (`350`/`1,680`/
 `2,100`), pinned `GNAT`/`GNATprove` provisioning, independent corpus labeling,
 and owner baseline acceptance remain explicit readiness gates.
+
+## Session 11 consolidated roadmap migration and 12-element contract completeness (`ADR-025`)
+
+[ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](REVISION-3-MIGRATION.md) finalize the complete
+Revision 3.0 roadmap migration across V1 (`M01`–`M07` core `T001`–`T074` +
+optional `M07-F` `T075`–`T079`), V2 (`M08`–`M11`, `T201`–`T216`), and V3
+(`M12`–`M15`, `T301`–`T320`): 78 tasks, 88 immediate dependency edges, zero
+milestone moves for existing language features, zero invalidated IDs, 100%
+12-element contract completeness across all 78 standalone contracts, candidate
+resolutions of `C45-01`/`C45-02`/`C46-01`/`C49-01`, and explicit `OPEN`
+quarantine of V3 semantic conflicts `D12-02` (`T304`) and `C45-03` (`T306`).
+All live `Tnnn` states and pending owner baseline acceptance remain unchanged.

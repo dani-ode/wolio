@@ -77,3 +77,17 @@ never fabricate results. Report `.execution/reports/T062.md` with archive manife
 - **Acceptance impact:** Extends `BENCH` and `A11-01`–`12` with `S10-01` (Five-Artifact Freeze), `S10-03` (7-arm 16-eval budget), and `S10-12` (incomplete-campaign & non-omission archive checks).
 - **Prerequisites:** Accepted revision-3.0 baseline, `T061`, all seven pinned toolchains (including `GNAT`+`GNATprove`), protected host/evaluator, real model API credentials, and owner-approved compute/API budget for `350` primary runs (plus optional strata if elected).
 - **Compatibility rule:** Preserves immutable append-only rerun policy (reruns never overwrite originals), zero production credentials in archives, and historical `250`-run `r3` lineage (`C48-01`). Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-024](../01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md), [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md), [PREP-0048-benchmark-conflicts](../../.execution/blockers/PREP-0048-benchmark-conflicts.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T062` (`benchmarks/results` raw paired-run archive & 5th freeze manifest `evidence_provenance_sha256`, `.execution/reports/T062.md`).
+- **Excluded owner:** Corpus design (`T060`), harness implementation (`T061`), statistical bootstrap reporting (`T063`), and V2/V3 measured campaigns (`T215`, `T315`).
+- **Semantic scope:** Randomized execution and immutable archiving of all `10 × 5 × 7 = 350` primary runs (`workflow-v1-r4`, plus optional `formal-r4`/`OAC-TS` if provisioned) verifying pre-run freeze manifests and emitting `evidence_provenance_sha256` (`B-RULE-02`).
+- **Diagnostic/response:** No new compiler diagnostic code; archive validator rejects pre-run manifest hash drift, omitted timeouts/failures, selective seed reruns, or infrastructure `not_run`/`blocked` cells misclassified as passes (`S10-01`, `S10-12`).
+- **Evidence:** Immutable raw JSONL archive of all 350 scheduled cells (retaining every failure, timeout, and `not_run`/`blocked` record) + `evidence_provenance_sha256` in `.execution/reports/T062.md`.
+- **Positive acceptance:** 100% of scheduled cells execute in randomized order against verified `T060` freeze manifests and produce complete redacted per-cell `M01`–`M19` telemetry and `evidence_provenance_sha256`.
+- **Negative acceptance:** Any post-freeze corpus/oracle/budget drift (`S10-01`), selective omission or replacement of failing seeds (`S10-12`), or simulated/mocked execution for missing tools/API fails archive validation.
+- **Limitations:** Raw empirical data collection only—never asserts statistical significance, language soundness, or deployment authority; incomplete campaigns block `T063` improvement claims.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T061`, frozen `T060` manifests, owner 7-arm `r4` compute/LLM API budget approval, and provisioned pinned toolchains + LLM API.
+- **Dependency:** Depends on: `T061`; blocks: `T063`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

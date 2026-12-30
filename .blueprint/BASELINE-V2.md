@@ -205,3 +205,12 @@ supersedes 5-arm `algorithm-v2-r3` (`1,200` runs) with 7-arm `algorithm-v2-r4`
 industrial decimal/validation libraries in baseline arms, measures all 19
 metrics (`M01`–`M19`) across `LW-01`/`LW-02` and the four V2 strata, and
 enforces `B-RULE-01`, `B-RULE-02`, `C48-02`, and `S10-01`–`S10-12`.
+
+## Session 11 roadmap migration and 12-element V2 contract completeness (`ADR-025`)
+
+Under [ADR-025](01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](06-project-management/REVISION-3-MIGRATION.md), all
+16 V2 task contracts (`T201`–`T216`) carry explicit 12-element completeness
+summaries without moving any V2 feature milestone, recycling any ID, or
+changing live `PLANNED` statuses; `V2-TASKS.md` non-immediate `Blocks` mirrors
+on `T204`/`T205` (`C49-01`) are synchronized with the sole normative task files.

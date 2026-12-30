@@ -582,3 +582,36 @@ amended in place per `ADR-020` with zero DAG/ID changes; resolutions of
 is open; all 78 `Tnnn` live statuses, pending owner baseline acceptance, owner
 7-arm `r4` budget & `OAC-TS` choice, pinned `GNAT`/`GNATprove` & `M07-F` tools,
 and absence of measured runs or victory claims remain unchanged.
+
+2026-12-29: [PREP-0049](reports/PREP-0049.md) completes Session 11 (`Roadmap,
+task contract, dan migrasi`) as a documentation-only Revision 3.0 candidate
+migration amendment.
+[ADR-025](../.blueprint/01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and the consolidated Session 11 section of
+[REVISION-3-MIGRATION](../.blueprint/06-project-management/REVISION-3-MIGRATION.md)
+consolidate Sessions 1–10 (`PREP-0028`–`PREP-0048`) across all ten migration
+categories from Revision 2.1 (`68` tasks / `69` immediate edges) to Revision
+3.0 (`78` tasks / `88` immediate edges; `0` cycles, `0` invalidated IDs, `0`
+milestone moves for existing V1–V3 language features, `10` Revision 3.0 task
+additions `T025`/`T035`/`T036`/`T046`/`T047` + optional `M07-F` `T075`–`T079`,
+`32` acceptance families + `108` expected fixture designs, `47` diagnostic
+codes [`43` active + `4` retired], multi-axis evidence/formal wire schemas, and
+4 external prerequisite categories) without deleting history or adding crates/
+IDs/DAG edges. All `78/78` standalone task contracts now explicitly declare all
+12 mandatory Session 11 elements (`objective`, `implementing owner`, `excluded
+owner`, `authority`, `semantic scope`, `diagnostic/response`, `evidence`,
+`positive acceptance`, `negative acceptance`, `limitations`, `external
+prerequisites`, and exact `dependency`). Non-semantic conflicts `C45-01`
+(`T302` `Stream::fold`), `C45-02` (`T308` all 11 `CORE_V3` §5 effects + `T320`
+actor runtime), `C46-01` (`MUTATION_SCHEMA_V1` §7 `m-<sha256>.json`), and
+`C49-01` (mirror/index cleanup across `V1`–`V3-TASKS`, `ACCEPTANCE_MATRIX`,
+`README`, `MAP`, `blueprint`, `GLOSSARY`, `GETTING_STARTED`) are resolved at
+candidate design with zero invented language semantics, while genuine V3
+semantic conflicts `D12-02` (`T304` `clamp`) and `C45-03` (`T306`
+`std::secret::to_bytes`) remain explicitly `OPEN` in
+[PREP-0049-session11-migration-audit](blockers/PREP-0049-session11-migration-audit.md).
+Session 12 may execute its 14-scenario adversarial audit and assemble the draft
+owner review package, keeping the package explicitly pending resolution of
+`D12-02`, `C45-03`, open owner choices, and Revision 3.0 baseline acceptance;
+all 78 live `Tnnn` statuses (`T001` `BLOCKED`, 77 `PLANNED`) and pending
+`.execution/baseline-acceptance.md` remain untouched.

@@ -109,3 +109,16 @@ provisioning remain actual prerequisites, not documentation evidence.
 - **Prerequisites:** Accepted revision-3.0 baseline, `T215`, owner license decision, pinned Rust/LLVM toolchain, and clean Linux x86_64 host with provisioned `T025`/`T046` controls.
 - **Compatibility rule:** Preserves V1 (`[language] version = "1"`) `sym_` hashes and diagnostics unchanged, adds zero `wolio release` CLI subcommand, and never implies `G5` deployment authority. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md), [RELEASE_CRITERIA](../05-quality/RELEASE_CRITERIA.md).
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T216` (V2 Linux x86_64 release packaging, release docs, CI workflow, `.execution/reports/T216.md`).
+- **Excluded owner:** V2 compiler/benchmark implementation (`T201`–`T215`), V3 language/runtime features (`T301`–`T320`), `G4-PACKAGE` Git publishing (`T070`–`T071`), and external operator `G5` deployment (`RELEASE_CRITERIA`).
+- **Semantic scope:** Reproducible V2 Linux x86_64 `.tar.gz` archive (`SHA256SUMS`, pinned `TOOLCHAIN.json`, `LICENSE`, `RELEASE_NOTES_V2.md`, `RELEASE_EVIDENCE.json` `wolio.release-gate-receipt.v1`), clean-machine verification of `version = "1"` and `version = "2"` workflows (finite streams, `Decimal`, legacy-loop rejection, negotiated `evidence: 2`/`3`), protected `T046` `POST_REVIEW` gate (`A12-01`), and six-signal firewall.
+- **Diagnostic/response:** Enforces `WOLIO-ASSURANCE-001`/`003`, `WOLIO-STALE-001`, `WOLIO-SYNTAX-001` (legacy loops), and `WOLIO-FEATURE-001` (higher-version syntax); zero `wolio release` CLI subcommand.
+- **Evidence:** `RELEASE_EVIDENCE.json` (`wolio.release-gate-receipt.v1`), `SHA256SUMS`, `TOOLCHAIN.json`, clean-machine install log (`A12-01`), and `T046` `POST_REVIEW` verification in `.execution/reports/T216.md`.
+- **Positive acceptance:** Clean Linux x86_64 install executes both V1 core and V2 finite-stream/`Decimal` workflows with verified checksums, pinned tools, current `T032` evidence, and accepted `T046` `POST_REVIEW`.
+- **Negative acceptance:** Legacy `for` loops, forged `.wolio-log/` `POST_REVIEW` entries, pending/rejected `T046` dispositions, stale/missing/unknown required evidence, or missing `T025` host admission block `G4-TOOLCHAIN` (`A12-01`, `S9-02`/`04`/`05`/`07`).
+- **Limitations:** V2 `G4-TOOLCHAIN` distribution only—never authorizes live V3 banking adapters (`G5-ADAPTER`) or `G5-FINANCIAL` deployment.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T215`, recorded owner distribution license, clean Linux x86_64 host with `T025`/`T046` controls, and pinned Rust/LLVM toolchain.
+- **Dependency:** Depends on: `T215`; blocks: `T301` (V3 M12 entry).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

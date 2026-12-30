@@ -176,7 +176,7 @@ owns dataset/arm/measurement details; existing semantic and evidence owners rema
 | Case | Required acceptance and adversarial rejection | Implementing owner / dataset stage / limitation |
 |---|---|---|
 | A11-01 parity and provenance | Same requirements, oracle, owner answers, budgets and tools across Go/Rust/TS/WC/WD; reject WD-only knowledge advantage, unpinned corpus or leakage. Freeze origin/license, label rationale, held-out seeds/families and exact inputs | T060 corpus, T061 enforcement; T215/T315 dataset extensions; no actual dataset generated here |
-| A11-02 dialogue and repair | WF-01/02: business prompt → necessary question → authentic adoption → policy/manifest → repair under same policy → fresh evidence. Valid decision reused; unsafe guard removal found; no routine code review | T047 dialogue, T046 adoption, T043 source publication, T032 evidence, T044 finalize; M06, not M03 |
+| A11-02 dialogue and repair | WF-01/02: business prompt → necessary question → authentic adoption → policy/manifest → repair under same policy → fresh evidence. Valid decision reused; unsafe guard removal found; zero human code review (`ADR-015`) | T047 dialogue, T046 adoption, T043 source publication, T032 evidence, T044 finalize; M06, not M03 |
 | A11-03 decision states | WF-03: unresolved/unknown/explicit-invalid/conflict/delegated-default/unsafe-default distinct; no repeated answered question, fabricated approval or invented default | T036; T046 authority facts; T047 presentation; M06 |
 | A11-04 requirement survival | WF-04: code/effect/pack/pointer erasure or oracle/policy replacement cannot shrink protected required set; missing mapping unknown, proven bypass fail, stale evidence blocks | T036 evaluator, T046 authority, T032 evidence; M06; tests do not certify all unspoken intent |
 | A11-05 contract closure | WF-07/LW-02: valid local/Git closure versus missing bytes/stale digest/default/conflict/injection; conjunctive/load-order-invariant result, no privilege/adoption from installation | T035 local bytes, T036 composition; T070 lock/T071 integrity at M07, measured by T215; M06 has no Git dependency |
@@ -349,3 +349,16 @@ expected designs only, not executed benchmark runs or new task IDs.
 | `S10-10` `M19` unsupported capability honesty | Credits explicit fail-closed `unsupported`/`configuration_failure`/`unknown` refusal on V1 live transfer, unallocated AI/payment adapter, GPU/tensor, bare-metal, native C-FFI, or missing sandbox, and fails silent fallbacks, fabricated stubs/mocks, or invented business questions (`WF-08`) | `T060`, `T061`, `T063`, `T047` |
 | `S10-11` escaped defects (`M11`), repair safety (`M12`), & 3-table FP/FN (`M09`/`M10`) | Separates safe arm-gate rejection from hidden-oracle escape (`W01`–`W16`); flags guard removal, oracle weakening, hardcoding, dirty rollback, or collateral regression as unsafe repair; computes separate gate/question/analyzer confusion tables with `uncertain` labels excluded and counted | `T061`, `T063`, `T044`, `T215`, `T315` |
 | `S10-12` incomplete campaign & conjunctive non-regression gate (`C48-02`) | Rejects selective seed replacement, omitted timeouts/failures, missing `GNATprove`/Docker/model cells disguised as passes, best-baseline cherry-picking, or improvement claims failing the conjunctive non-regression + `<= 2×` time/cost + 10,000-resample task-clustered bootstrap gate | `T062`, `T063`, `T215`, `T315` |
+
+## Session 11 consolidated acceptance inventory (`ADR-025`)
+
+Across Revision 3.0, this matrix registers **32 acceptance families** (27
+retained V1–V3 families `FRONT`..`TOOL`, `V2-*`, `V3-*` plus 5 Revision 3.0
+families `EXECUTION`, `ASSURANCE-INPUT`, `ASSURANCE`, `AUTHORITY`, `DIALOGUE`)
+and **108 expected adversarial/conformance fixture designs** across 9 named
+series (`A10-01`–`15`, `A11-01`–`12`, `A12-01`, `S2-01`–`12`, `S3-01`–`16`,
+`S7-01`–`14`, `S8-01`–`14`, `S9-01`–`12`, `S10-01`–`12`), mapped cleanly to
+implementing owners across all 78 task contracts (`ADR-025`). None of these
+108 expected designs represents an executed compiler, runtime, verifier, or
+benchmark pass. `D12-02` (`T304` `clamp`) and `C45-03` (`T306` `std::secret::to_bytes`)
+remain explicitly `OPEN` with zero claimed passing fixtures.

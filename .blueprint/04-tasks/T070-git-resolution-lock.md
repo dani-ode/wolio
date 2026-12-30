@@ -110,3 +110,17 @@ in `.execution/task-status.md`.
 - **Acceptance impact:** Adds `S9-04` / `S9-12` (removing a dependency or attachment preserves anchored owner requirements and invalidates `package_lock_changed`) to `PKG` (`A10-10`, `A11-05`).
 - **Prerequisites:** Accepted revision-3.0 baseline, `T044`, `T053`, and local controlled Git repository fixtures.
 - **Compatibility rule:** Preserves `wolio.lock` schema 1, explicit `1 -> 2` upgrade, unchanged API `contract_hash`, and zero central registry or `wolio publish` CLI. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md), [PACKAGE_MANAGER_SPEC](../02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T070` (`crates/wolio-package`, `crates/wolio-semantic::resolver` package closure, `crates/wolio-cli` `add`/`remove`/`list`/`info`/`graph`).
+- **Excluded owner:** Cache tamper checks and `--locked --offline` install (`T071`), canonical formatting (`T072`), LSP (`T073`), release distribution (`T074`), and authenticated policy adoption (`T046`).
+- **Semantic scope:** Deterministic Git-native dependency resolution (zero central registry, zero `wolio publish` CLI), lockfile schema 1 + explicit `1 -> 2` migration preserving API `contract_hash`, flat module collision rejection, and `G4-PACKAGE` dependency/attachment closure checks.
+- **Diagnostic/response:** Emits `WOLIO-RESOLVE-001` (module collision/conflict/cycle) and `WOLIO-ASSURANCE-003` (invalid/unsupported lock-2 or attachment descriptor, `S9-04`/`S9-08`).
+- **Evidence:** Controlled local Git repository resolution, conflict/cycle rejection, and `wolio.lock` schema-1/2 fixture transcripts in `.execution/reports/T070.md`.
+- **Positive acceptance:** Deterministic Git dependency graphs resolve reproducibly, preserve unchanged API `contract_hash`, migrate lock 1 -> 2 explicitly, and expose `add`/`remove`/`list`/`info`/`graph`.
+- **Negative acceptance:** Conflicting version ranges, dependency cycles, module collisions (`WOLIO-RESOLVE-001`), build scripts/submodules/symlinks, unnegotiated lock-2 downgrade (`A10-10`), and automatic default/capability adoption on install fail.
+- **Limitations:** Git resolution and lock closure only; lockfile integrity never implies behavioral trust, policy adoption (`T046`), or capability grants (`T308`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T044`, `T053`, and controlled local Git fixture repositories (no public internet required).
+- **Dependency:** Depends on: `T044`, `T053`; blocks: `T071`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).
